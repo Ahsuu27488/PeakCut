@@ -296,6 +296,73 @@ def preview(url: str, deep: bool = True) -> dict:
     return out
 
 
+_FRAMES = {}
+
+
+def preview_frames(url: str, n: int = 12) -> dict:
+    """A link's length and a few small pictures from along it, for picking the part to clip before it starts. The
+    pictures come from the site's own seek-bar previews where it has them (nothing of the video is downloaded), and
+    come back inline, since the page may only load images from this site. Cached."""
+    url = url.strip()
+    if url in _FRAMES:
+        return _FRAMES[url]
+
+    def work(x):
+        with _ydl(x) as ydl:
+            return ydl.extract_info(url, download=False, process=False)
+    i = _yt(url, work)
+    dur = float(i.get("duration") or 0)
+    out = {"duration": dur, "frames": []}
+    boards = sorted((f for f in i.get("formats") or [] if f.get("format_note") == "storyboard"
+                     and f.get("fragments") and f.get("rows") and f.get("columns") and f.get("width") and f.get("height")),
+                    key=lambda f: f["width"])
+    sb = next((f for f in boards if f["width"] >= 120), boards[-1] if boards else None)
+    if sb and dur > 0:
+        import base64
+        import tempfile
+        import urllib.request
+        from concurrent.futures import ThreadPoolExecutor
+        per, frags, w, h = sb["rows"] * sb["columns"], sb["fragments"], int(sb["width"]), int(sb["height"])
+        step = float(frags[0].get("duration") or dur / len(frags)) / per        # seconds a small picture stands for
+        want = []
+        for k in range(n):
+            at = int((k + 0.5) * dur / n / step)
+            fi = min(len(frags) - 1, at // per)
+            want.append((fi, min(per - 1, at - fi * per)))
+
+        def get(fi):
+            u = str(frags[fi].get("url") or "")
+            if not u.startswith("https://"):
+                return fi, b""
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=8) as r:
+                    return fi, r.read(4_000_000)
+            except Exception:  # noqa: BLE001
+                return fi, b""
+        with ThreadPoolExecutor(6) as ex:
+            sheets = dict(ex.map(get, sorted({fi for fi, _ in want})))
+        with tempfile.TemporaryDirectory() as td:
+            for k, (fi, c) in enumerate(want):
+                if not sheets.get(fi):
+                    continue
+                src, dst = Path(td) / f"s{fi}.img", Path(td) / f"f{k}.jpg"
+                if not src.exists():
+                    src.write_bytes(sheets[fi])
+                x, y = c % sb["columns"] * w, c // sb["columns"] * h
+                try:
+                    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", f"crop={w}:{h}:{x}:{y}",
+                         "-frames:v", "1", "-q:v", "6", str(dst)], timeout=20)
+                    out["frames"].append("data:image/jpeg;base64," + base64.b64encode(dst.read_bytes()).decode())
+                except Exception:  # noqa: BLE001 - one picture less on the strip
+                    pass
+    if len(_FRAMES) > 60:
+        _FRAMES.pop(next(iter(_FRAMES)))
+    if dur:
+        _FRAMES[url] = out
+    return out
+
+
 def save_thumb(job_dir: Path, url: str = "", video: Path = None) -> bool:
     """A small picture for the video list: the link's own thumbnail, or a frame from an uploaded file."""
     import base64

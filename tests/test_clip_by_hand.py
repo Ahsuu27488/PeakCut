@@ -38,8 +38,8 @@ def refused(a, b, **kw):
 
 
 check("too short is refused", "at least 3" in refused(10, 11))
-job["duration"] = 600.0
-check("too long is refused", "3 minutes" in refused(0, 500))
+job["duration"] = 20000.0
+check("too long is refused", "3 hours" in refused(0, 12000))
 job["duration"] = 60.0
 check("bad times are refused", "valid" in refused("x", 5))
 cid = jobs.add_range("h1", 30, 12.5, hook="  My  own heading ")

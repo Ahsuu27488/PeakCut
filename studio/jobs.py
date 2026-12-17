@@ -116,7 +116,7 @@ DEFAULTS = {"max_clips": 6, "min_len": 15, "max_len": 60, "style": "bounce", "la
 AUTO_LEN = (10, 90)      # Length on Auto: each clip as long as its moment, inside these
 
 
-LIMITS = {"max_clips": (1, 50), "min_len": (5, 120), "max_len": (10, 180), "quality": (360, 2160)}
+LIMITS = {"max_clips": (1, 50), "min_len": (5, 10800), "max_len": (10, 10800), "quality": (360, 2160)}
 
 
 def clean_options(options) -> dict:
@@ -186,8 +186,12 @@ def public(job) -> dict:
     """What the browser may see: no server paths, no owner id."""
     out = {k: v for k, v in job.items() if k not in HIDDEN}
     out["source"] = {k: v for k, v in job["source"].items() if k != "path"}
-    out["clips"] = [{k: v for k, v in c.items() if k not in ("src", "fixed_words", "fixed_for", "heard", "trans_words", "trans_for")}
+    out["clips"] = [{k: v for k, v in c.items() if k not in ("src", "fixed_words", "fixed_for", "heard", "trans_words", "trans_for", "layers")}
                     for c in job["clips"] if c.get("status") != "dropped"]
+    for o in out["clips"]:                  # the Studio's layer: only whether it's there (its words come with /studio/layers)
+        c = next((x for x in job["clips"] if x["id"] == o["id"]), {})
+        if c.get("layers"):
+            o["layers"] = {"file": c["layers"].get("file"), "ok": layers_ready(job, c)}
     if job.get("kind") != "live" and job.get("status") == "done":
         out["kept"] = kept(job)
     ai = job.get("ai") or {}
@@ -572,8 +576,8 @@ def request_render(jid, cid, changes: dict):
         raise ValueError("Those times aren't valid.")
     if "src_offset" in clip and new["end"] - new["start"] < 3 and "start" not in changes and "end" not in changes:
         raise ValueError("This moment was not in the saved part of the stream, so it can't be made again.")
-    if not 3 <= new["end"] - new["start"] <= 180:
-        raise ValueError("A clip can be 3 to 180 seconds long.")
+    if not 3 <= new["end"] - new["start"] <= 10800:
+        raise ValueError("A clip can be 3 seconds to 3 hours long.")
     for k in ("hook", "title", "description", "style", "layout"):
         if k in changes:
             new[k] = str(changes[k])[:{"hook": 60, "title": 100, "description": 2000}.get(k, 20)]
@@ -592,8 +596,15 @@ def request_render(jid, cid, changes: dict):
     if new.get("layout") not in render.LAYOUTS:
         new["layout"] = DEFAULTS["layout"]
     new.pop("draft", None)
+    old_start, old_end = clip["start"], clip["end"]
     clip.update(new, status="queued")
     clip.pop("draft", None)
+    if clip.get("studio") and (old_start != clip["start"] or old_end != clip["end"]):
+        from . import clipstudio                   # the Studio's work kept: everything moved for the new start
+        clip["studio"] = clipstudio.shift(clip, clip["start"] - old_start, clip["end"] - clip["start"])
+    st = clip.get("studio") or {}
+    if "hook" in changes and st.get("over"):       # the big text changed here: the Studio's heading says it too
+        st["hook"] = {**(st.get("hook") or {}), "text": clip.get("hook") or ""}
     save(job)
     _q.put(("clip", jid, cid))
 
@@ -804,6 +815,215 @@ def _cut_from_full(job, clip):
 
 
 def render_one(job, clip, words):
+    """Make the clip; then, when it was edited in the Studio, put that work back on it."""
+    try:
+        _render_one(job, clip, words)
+    finally:
+        clip.pop("hook_y", None)
+        clip.pop("cap_y", None)
+    if clip.get("status") == "done":
+        from . import clipstudio
+        try:
+            if clipstudio.has_work(clip):
+                _studio_layer(job, clip)
+                clipstudio.apply(job, clip, fresh=True)
+            else:
+                clipstudio.base(job, clip).unlink(missing_ok=True)
+        except Exception as e:  # noqa: BLE001 - the clip itself is made; the Studio's work can be saved again
+            traceback.print_exc()
+            clip["studio_error"] = safe.friendly(e, 300)
+        save(job)
+
+
+# ---------------------------------------------------------------- the Studio (studio/clipstudio.py)
+_layering, _layer_lock = set(), threading.Lock()
+_LAYER_SLOTS = threading.BoundedSemaphore(2)
+
+
+def _clip_of(jid, cid):
+    job = _jobs.get(jid)
+    return job, next((c for c in (job or {}).get("clips", []) if c["id"] == cid), None)
+
+
+def layer_key(clip):
+    """What the Studio's raw layer depends on: the clip's moment and its picture (not its captions or heading)."""
+    look = clip.get("look") if isinstance(clip.get("look"), dict) else {}
+    pic = {k: look.get(k) for k in ("layout", "cam", "cam_src", "cam_style", "game_src", "video")}
+    return [round(clip["start"], 2), round(clip["end"], 2), clip.get("template"), json.dumps(pic, sort_keys=True), "L2"]
+
+
+def layers_ready(job, clip) -> bool:
+    lay = clip.get("layers") or {}
+    return bool(lay.get("file")) and lay.get("key") == layer_key(clip) and (Path(job["dir"]) / "clips" / lay["file"]).is_file()
+
+
+def _drawn_words(job, clip) -> list:
+    """The caption words on a made clip, on the video's clock: translated, heard or tidied where they were kept."""
+    a, b = clip["start"], clip["end"]
+    inside = lambda ws: [w for w in ws if a - 0.3 <= w["s"] < b]                                  # noqa: E731
+    span = [round(a, 2), round(b, 2), "en2"]
+    tf = clip.get("trans_for") or []
+    if clip.get("trans_words") and tf[:2] == span[:2]:
+        return inside(clip["trans_words"])
+    heard = clip.get("heard")
+    if heard and heard["a"] - 0.5 <= a and b <= heard["b"] + 0.5:
+        return inside(heard["words"])
+    if clip.get("fixed_words") and clip.get("fixed_for") == span:
+        return inside(clip["fixed_words"])
+    f = Path(job["dir"]) / "words.json"
+    return inside(json.loads(f.read_text(encoding="utf-8"))) if f.is_file() else []
+
+
+def _draw_layer(job, clip, progress=lambda p: None):
+    """The clip's plain picture (no captions, heading or campaign extras), kept as <id>-raw.mp4 for the Studio to
+    draw over, with the words and the places the captions and heading go."""
+    d = Path(job["dir"]) / "clips"
+    off = clip.get("src_offset", 0.0)
+    src = Path(clip["src"]) if clip.get("src") else Path(job.get("source_path") or "")
+    if not src.is_file():
+        raise RuntimeError("The original video is no longer kept, so this clip's captions and heading can't be edited.")
+    lk = templates.clean_look(clip["look"]) if isinstance(clip.get("look"), dict) else \
+        templates.legacy(clip.get("style") if clip.get("style") in render.STYLES else "bounce", clip.get("layout") if clip.get("layout") in render.LAYOUTS else "blur")
+    plain = {**lk, "cap": {**lk["cap"], "show": False}, "hook": {**lk["hook"], "show": False}, "frame": None}
+    a, b = max(0.0, clip["start"] - off), clip["end"] - off
+    local = dict(clip, start=a, end=b, hook="", look=plain, title="", description="")
+    who = creators.get(job["creator"]) if job.get("creator") else None
+    extras = {}
+    if lk.get("cam"):
+        box = lk.get("cam_src") or _cam_box(job, who, src)
+        if box:
+            extras["cam"] = box
+    info = media.probe(src)
+    progress(0.15)
+    name = f"{clip['id']}-rawdraw"
+    out = render.render_clip(src, d, name, local, [], info["width"], info["height"], extras)
+    raw_f = d / f"{clip['id']}-raw.mp4"
+    (d / out["file"]).replace(raw_f)
+    for x in (".jpg", ".ass"):
+        (d / f"{name}{x}").unlink(missing_ok=True)
+    ws = _drawn_words(job, clip)
+    text = " ".join(w["w"] for w in ws)
+    script = render.script_of(text) if text and hasattr(render, "script_of") else ""
+    tf = clip.get("trans_for") or []
+    if tf[-1:] in (["ur"], ["hi"]):
+        script = tf[-1]
+    else:
+        ws = roman.words(ws)
+        script = "" if script in ("hi", "ur") else script
+    s0 = clip["start"]
+    clip["layers"] = {"file": raw_f.name, "key": layer_key(clip), "hook_y": out.get("hook_y"), "cap_y": out.get("cap_y"), "script": script,
+                      "words": [{"w": w["w"], "s": round(max(0.0, w["s"] - s0), 3), "e": round(w["e"] - s0, 3)} for w in ws]}
+
+
+def request_layers(jid, cid) -> str:
+    """The Studio's layers for a clip: "ready", "making" (in the background), or "no" (nothing to make them from)."""
+    job, clip = _clip_of(jid, cid)
+    if not clip or clip.get("status") != "done":
+        return "no"
+    if layers_ready(job, clip):
+        return "ready"
+    if not (clip.get("src") and Path(clip["src"]).is_file()) and not (job.get("source_path") and Path(job["source_path"]).is_file()):
+        return "no"
+    key = (jid, cid)
+    with _layer_lock:
+        if key in _layering:
+            return "making"
+        _layering.add(key)
+    clip["layer_prog"] = {"p": 0.02, "step": "Drawing the video"}
+
+    def work():
+        try:
+            with _LAYER_SLOTS, ctx.as_user(job["user"]):
+                _draw_layer(job, clip, lambda p: clip.__setitem__("layer_prog", {"p": p, "step": "Drawing the video"}))
+        except Exception:  # noqa: BLE001 - the Studio shows the clip as it is
+            traceback.print_exc()
+        finally:
+            clip.pop("layer_prog", None)
+            with _layer_lock:
+                _layering.discard(key)
+            save(job)
+    threading.Thread(target=work, daemon=True, name=f"layers-{cid}").start()
+    return "making"
+
+
+def layer_prog(jid, cid) -> dict:
+    _job, clip = _clip_of(jid, cid)
+    return dict((clip or {}).get("layer_prog") or {"p": 0.02, "step": ""})
+
+
+def campaign_extras(job) -> dict:
+    if not job:
+        return {}
+    try:
+        who = creators.get(job["creator"]) if job.get("creator") else None
+        return creators.clip_extras(who, job.get("campaign")) if (who or job.get("campaign")) else {}
+    except Exception:  # noqa: BLE001 - no campaign things
+        return {}
+
+
+def layers_info(jid, cid) -> dict:
+    """What the Studio draws its caption and heading layers from: the words, and where they and the heading go."""
+    job, clip = _clip_of(jid, cid)
+    lay = (clip or {}).get("layers") or {}
+    ex = campaign_extras(job)
+    lg = ex.get("logo") if ex.get("logo") and Path(ex["logo"].get("path", "")).is_file() else None
+    camp = {**({"logo": {"pos": lg.get("pos"), "size": lg.get("size"), "box": lg.get("box"), "ext": Path(lg["path"]).suffix.lower()}} if lg else {}),
+            **({"note": ex["note"], "note_box": ex.get("note_box")} if ex.get("note") else {})}
+    return {"file": lay.get("file"), "hook_y": lay.get("hook_y"), "cap_y": lay.get("cap_y"), "words": lay.get("words") or [],
+            "words_made": lay.get("words") or [], "hook_edit": {}, "campaign": camp}
+
+
+def studio_look(clip, lay) -> bool:
+    """The captions' and heading's look as set in the Studio, kept on the clip. True when it changed."""
+    lk = templates.clean_look(clip.get("look")) if isinstance(clip.get("look"), dict) else None
+    if not lk or not isinstance(lay, dict) or not any(k in lay for k in ("cap", "hook_style", "frame", "game_src")):
+        return False
+    new_look = templates.clean_look({**lk, "cap": {**lk["cap"], **(lay.get("cap") or {})}, "hook": {**lk["hook"], **(lay.get("hook_style") or {})},
+                                     **({"frame": lay["frame"]} if "frame" in lay else {}),
+                                     **({"game_src": lay["game_src"]} if "game_src" in lay else {})})
+    if new_look == lk:
+        return False
+    clip["look"] = new_look
+    return True
+
+
+def _studio_layer(job, clip):
+    """The plain picture, made first when the Studio draws over it and it isn't there (or is old)."""
+    if (clip.get("studio") or {}).get("over") and not layers_ready(job, clip):
+        _draw_layer(job, clip)
+
+
+def studio_export(jid, cid, settings):
+    """The Studio's settings kept on the clip and drawn onto it."""
+    job, clip = _clip_of(jid, cid)
+    if not clip:
+        raise ValueError("That clip isn't there any more.")
+    from . import clipstudio
+    st = dict(clip.get("studio") or {})
+    for k in clipstudio.SETTINGS:
+        st.pop(k, None)
+    st.update(clipstudio.clean(settings, clip))
+    clip["studio"] = st
+    clip["status"] = "rendering"
+    clip.pop("studio_error", None)
+    save(job)
+
+    def work():
+        with ctx.as_user(job["user"]):
+            try:
+                with _LAYER_SLOTS:
+                    _studio_layer(job, clip)
+                    clipstudio.apply(job, clip)
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                clip["studio_error"] = safe.friendly(e, 300)
+            clip.update(status="done", version=clip.get("version", 0) + 1)
+            save(job)
+    threading.Thread(target=work, daemon=True, name=f"studio-{cid}").start()
+    return job
+
+
+def _render_one(job, clip, words):
     d = Path(job["dir"])
     clip["status"] = "rendering"
     save(job)
@@ -1884,8 +2104,8 @@ def add_range(jid, a, b, hook=""):
     a, b = max(0.0, min(a, b)), min(dur or max(a, b), max(a, b))
     if b - a < 3:
         raise ValueError("Mark at least 3 seconds.")
-    if b - a > 180:
-        raise ValueError("A clip can be 3 minutes at most.")
+    if b - a > 10800:
+        raise ValueError("A clip can be 3 hours at most.")
     d = Path(job["dir"])
     piece = None
     if not _source_files(job) and (job.get("source") or {}).get("type") != "url":

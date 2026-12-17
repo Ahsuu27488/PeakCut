@@ -465,8 +465,59 @@ def _placed(groups, places, start):
     return out, spots
 
 
+def _shift(event, by):
+    """An ASS line moved later by `by` seconds."""
+    def t(v):
+        h, m, s = v.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(s)
+    head, a, b, rest = event.split(",", 3)
+    return f"{head},{_ts(t(a) + by)},{_ts(t(b) + by)},{rest}"
+
+
+def _move_x(event, dx):
+    """An ASS line moved dx pixels across: its \\pos and \\move places."""
+    def pos(m):
+        return "\\pos(%.0f,%s)" % (float(m.group(1)) + dx, m.group(2))
+
+    def mov(m):
+        g = m.groups()
+        return "\\move(%.0f,%s,%.0f,%s%s)" % (float(g[0]) + dx, g[1], float(g[2]) + dx, g[3], g[4] or "")
+    event = re.sub(r"\\pos\(([-\d.]+),([-\d.]+)\)", pos, event)
+    return re.sub(r"\\move\(([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+)((?:,[-\d.]+){0,2})\)", mov, event)
+
+
+def text_layers_ass(texts, times):
+    """The Studio's own text layers as a subtitle file: each drawn like a heading (its font, colours, box, size, place
+    and animation), from when it comes in, for as long as it stays. times(t): the finished clip's moment for t."""
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Hook,{HOOK['font']},{HOOK['size']},&H00{HOOK['ink']},&H00{HOOK['ink']},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = []
+    for t in texts:
+        a, b = times(t["at"]), times(t["at"] + t["dur"])
+        if b - a < 0.1:
+            continue
+        look = templates.clean_look({"hook": {**t, "out": t.get("out") if t.get("out") not in (None, "none") else "fade", "after": max(1, round(b - a - 0.25))}})["hook"]
+        look["after"] = max(0.3, b - a - HOOK_SPEED.get(look.get("speed"), 0.25) - 0.1)     # gone by its end, with its way out
+        dx = int(round(W * (t.get("x", 50) - 50) / 100))      # moved left or right of the middle
+        for e in _hook_events(_clean(t["text"]), b - a, int(H * t.get("y", 50) / 100), None, look):
+            ev.append(_shift(_move_x(e, dx) if dx else e, a))
+    return head + "\n".join(ev) + "\n"
+
+
 def build_ass(words, start, end, hook, style_name, highlight, hook_y, cap_y, note="", info=None, show_hook=True, hook_look=None,
-              script="", places=None) -> str:
+              script="", places=None, hook_at=0.0) -> str:
     """style_name: a template's caption settings (dict), or one of the old style names. script: "ur" or "hi" when the
     captions are in Urdu or Hindi script. places: where the captions go over time, when the layout changes."""
     st = _cap_style(style_name)
@@ -495,7 +546,9 @@ Style: Note,{HOOK['font']},46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     dur = end - start
-    ev = _hook_events(_clean(hook), dur, hook_y, info, hook_look) if show_hook else []
+    ev = _hook_events(_clean(hook), dur - hook_at, hook_y, info, hook_look) if show_hook else []
+    if hook_at > 0:
+        ev = [_shift(e, hook_at) for e in ev]
     note = _clean(note)[:60]
     if note:                            # the campaign's fixed line (a tag, a link), small, just under the heading
         nf, ns = _Font.get(HOOK["font"]), 46
@@ -858,7 +911,7 @@ def render_clip(src: Path, out_dir: Path, name: str, clip: dict, words: list, sr
         meta = {"title": clip.get("title") or "", "description": clip.get("description") or "", "comment": clip.get("description") or ""}
         got = _render_in(work, src, out_dir, name, start, end, layout, fg_h, ass, look, cam, crop, face, info, extras, meta,
                          picture=split.graph(podcast, crop) if podcast else "")
-        return dict(got, layout=layout)
+        return dict(got, layout=layout, hook_y=hook_y, cap_y=cap_y)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

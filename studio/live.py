@@ -1202,8 +1202,8 @@ class Session:
         a, b = max(0.0, float(a)), min(end, float(b))
         if b - a < 3:
             raise ValueError("Mark at least 3 seconds.")
-        if b - a > 180:
-            raise ValueError("A clip can be 3 minutes at most.")
+        if b - a > 10800:
+            raise ValueError("A clip can be 3 hours at most.")
         if self.segments and a < self.segments[0][1] - 1:
             raise ValueError("That part is no longer kept. Mark something more recent.")
         self.manual.append({"start": round(a, 2), "end": round(b, 2), "why": "Marked on the timeline",

@@ -38,6 +38,9 @@ def delete_clip(jid: str, cid: str) -> bool:
     for stem in {cid, Path(str(clip.get("file") or cid)).stem}:     # the captions and the notes kept beside the clip
         for ext in ("ass", "json"):
             (d / "clips" / f"{stem}.{ext}").unlink(missing_ok=True)
+    from . import clipstudio
+    for name in clipstudio.files_of(clip) + [f"{cid}-raw.mp4"]:      # the Studio's: the plain clip, its song and pictures
+        (d / "clips" / Path(str(name)).name).unlink(missing_ok=True)
     src = clip.get("src")
     if src:                                        # the piece of video fetched or recorded just for this clip
         p = Path(src)

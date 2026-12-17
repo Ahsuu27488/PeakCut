@@ -130,6 +130,7 @@ def main() -> int:
                 ("Tell AI: a note on a video or a live recording steers which moments are clipped", ["tests/test_tell_ai.py"]),
                 ("The live timeline: a part marked by hand is clipped; Pause AI", ["tests/test_live_timeline.py"]),
                 ("Clip it yourself: a part of a finished video marked by hand becomes a clip", ["tests/test_clip_by_hand.py"]),
+                ("the Studio: music, cuts, text and captions drawn onto a made clip", ["tests/test_studio.py"]),
                 ("Full videos deleted after a set time, keeping each clip's stretch", ["tests/test_keep_videos.py"]),
                 ("Clips ready sooner: drawn in pieces on idle processors, the same as in one go", ["tests/test_pieces.py"])]
         for name, args in runs:

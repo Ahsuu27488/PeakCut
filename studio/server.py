@@ -22,6 +22,9 @@ from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFil
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 
+import asyncio
+import tempfile
+from . import clipstudio
 from . import admin as admins
 from . import campaigns, discover, rising
 from . import account, load, shortcut, updates
@@ -137,6 +140,8 @@ class Gate:
                 if path == "/api/upload" or piece else 256 * 1024
             if method == "POST" and path.endswith("/logo") and path.startswith(("/api/my-campaigns/", "/api/creators/")):
                 cap = 26 * 1024 * 1024          # a campaign's logo: a picture, a GIF or a short video (MAX_LOGO_MB)
+            if method == "POST" and path.startswith("/api/jobs/") and path.endswith(("/studio/music", "/studio/image")):
+                cap = 42 * 1024 * 1024          # a song or a picture for a clip's Studio
             try:
                 if int(req.headers.get("content-length") or 0) > cap:
                     return await deny(413, f"That file is too big. The limit is {config.MAX_UPLOAD_MB} MB." if path == "/api/upload"
@@ -943,6 +948,23 @@ def link_preview(request: Request, url: str = ""):
         raise HTTPException(422, "Couldn't open that video. Check the link is public and complete.")
 
 
+@app.get("/api/preview/frames")
+def link_frames(request: Request, url: str = ""):
+    """A link's length and pictures from along it, for the bar that picks the part to clip. Without them the video
+    is simply clipped whole, so a failure here is an empty answer."""
+    url = url.strip()[:500]
+    if not media.site_allowed(url):
+        raise HTTPException(400, "Paste a full link to a YouTube, Twitch or Kick video.")
+    try:
+        auth.throttle(f"frames:{_me(request).id}", 20, 60)
+    except auth.AuthError:
+        raise HTTPException(429, "Too many links at once. Wait a moment.")
+    try:
+        return _lookup(media.preview_frames, url)
+    except Exception:  # noqa: BLE001
+        return {"duration": 0, "frames": []}
+
+
 def _need_ai():
     """No working AI key, no clipping."""
     try:
@@ -1469,9 +1491,146 @@ def delete_my_account(request: Request, body: dict = Body(...)):
     return resp
 
 
+def _clip_or_404(jid, cid):
+    job = _job_or_404(jid)
+    clip = next((c for c in job["clips"] if c["id"] == cid), None)
+    if not clip:
+        raise HTTPException(404, "No such clip")
+    return job, clip
+
+
+async def _studio_upload(job, file: UploadFile, max_mb: int, too_big: str) -> Path:
+    fd, tmp = tempfile.mkstemp(prefix="studio-", suffix=".tmp", dir=str(Path(job["dir"]) / "clips"))
+    size = 0
+    try:
+        with os.fdopen(fd, "wb") as out:
+            while chunk := await file.read(1 << 20):
+                size += len(chunk)
+                if size > max_mb * 1024 * 1024:
+                    raise HTTPException(413, too_big)
+                out.write(chunk)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+    return Path(tmp)
+
+
+@app.post("/api/jobs/{jid}/clips/{cid}/studio/music")
+async def studio_music(jid: str, cid: str, file: UploadFile = File(...)):
+    """A song for this clip's background, kept beside it (the one before it is deleted)."""
+    _throttle("studiomusic:" + ctx.uid(), 30, 600)
+    job, clip = _clip_or_404(jid, cid)
+    tmp = await _studio_upload(job, file, clipstudio.MUSIC_MAX_MB, f"That song is too big. Songs can be up to {clipstudio.MUSIC_MAX_MB} MB.")
+    try:
+        await asyncio.to_thread(clipstudio.put_music, job, clip, tmp, file.filename or "song.mp3")
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    finally:
+        tmp.unlink(missing_ok=True)
+    jobs.save(job)
+    return jobs.public(job)
+
+
+@app.post("/api/jobs/{jid}/clips/{cid}/studio/image")
+async def studio_image(jid: str, cid: str, file: UploadFile = File(...)):
+    """A picture for this clip's Studio (a sticker, a logo): kept beside the clip."""
+    _throttle("studioimg:" + ctx.uid(), 40, 600)
+    job, clip = _clip_or_404(jid, cid)
+    tmp = await _studio_upload(job, file, clipstudio.IMG_MAX_MB, f"That picture is too big. Pictures can be up to {clipstudio.IMG_MAX_MB} MB.")
+    try:
+        name = await asyncio.to_thread(clipstudio.put_image, job, clip, tmp, file.filename or "picture.png")
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    finally:
+        tmp.unlink(missing_ok=True)
+    return {"file": name}
+
+
+@app.get("/api/jobs/{jid}/clips/{cid}/campaign-logo")
+def clip_campaign_logo(jid: str, cid: str):
+    """The logo of the campaign this clip's video is in (the Studio shows it as a layer)."""
+    job, _clip = _clip_or_404(jid, cid)
+    lg = jobs.campaign_extras(job).get("logo") or {}
+    f = Path(lg.get("path", "")) if lg else None
+    if not f or not f.is_file():
+        raise HTTPException(404, "This clip has no campaign logo.")
+    return FileResponse(f, headers={"Cache-Control": "private, max-age=600"})
+
+
+@app.delete("/api/jobs/{jid}/clips/{cid}/studio/music")
+def studio_music_drop(jid: str, cid: str):
+    """The song taken off this clip (the clip goes back to its own sound)."""
+    job, clip = _clip_or_404(jid, cid)
+    if clip.get("status") != "done":
+        raise HTTPException(409, "This clip is being made. Wait a moment.")
+    had = bool((clip.get("studio") or {}).get("music"))
+    clipstudio.drop_music(job, clip)
+    if had:                    # drawn again without it: the rest of the Studio's work stays
+        jobs.studio_export(jid, cid, {k: v for k, v in (clip.get("studio") or {}).items() if k in clipstudio.SETTINGS})
+    else:
+        jobs.save(job)
+    return jobs.public(job)
+
+
+@app.get("/api/studio/library")
+def studio_library():
+    """The Studio's music and sound effects, free for anyone to use (CC0)."""
+    lib = clipstudio.library()
+    return {k: [{**x, "url": f"/api/studio/lib/{x['file']}"} for x in lib.get(k, [])] for k in ("music", "sounds")}
+
+
+@app.get("/api/studio/lib/{kind}/{name}")
+def studio_lib_file(kind: str, name: str):
+    if kind not in ("music", "sounds") or not re.fullmatch(r"[a-z0-9\-]+\.mp3", name):
+        raise HTTPException(404)
+    f = clipstudio.LIB / kind / name
+    if not f.is_file():
+        raise HTTPException(404)
+    return FileResponse(f, media_type="audio/mpeg", headers={"Cache-Control": "public, max-age=604800"})
+
+
+@app.post("/api/jobs/{jid}/clips/{cid}/studio/music/lib")
+def studio_music_lib(jid: str, cid: str, body: dict = Body(default={})):
+    """A track from the library under this clip."""
+    job, clip = _clip_or_404(jid, cid)
+    try:
+        clipstudio.use_library_music(job, clip, str((body or {}).get("id", "")))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    jobs.save(job)
+    return jobs.public(job)
+
+
+@app.post("/api/jobs/{jid}/clips/{cid}/studio")
+def studio_export(jid: str, cid: str, body: dict = Body(default={})):
+    """Save: the Studio's settings drawn onto the clip."""
+    job, clip = _clip_or_404(jid, cid)
+    _throttle("studio:" + ctx.uid(), 40, 600)
+    body = dict(body or {})
+    lay = body.pop("layers", None)
+    if clip.get("status") != "done":
+        raise HTTPException(409, "This clip is being made. Wait a moment.")
+    try:
+        if lay:
+            jobs.studio_look(clip, lay)
+        return jobs.public(jobs.studio_export(jid, cid, body))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/jobs/{jid}/clips/{cid}/studio/layers")
+def studio_layers(jid: str, cid: str):
+    """The Studio's layers (the picture without captions or heading, and the caption words): made in the
+    background the first time, then kept."""
+    _clip_or_404(jid, cid)
+    _throttle("studiolayers:" + ctx.uid(), 60, 600)
+    state = jobs.request_layers(jid, cid)
+    return {"state": state, **(jobs.layers_info(jid, cid) if state == "ready" else jobs.layer_prog(jid, cid) if state == "making" else {})}
+
+
 @app.get("/media/{jid}/{name}")
 def media_file(jid: str, name: str, download: int = 0):
-    if not re.fullmatch(r"[\w\-]+\.(mp4|jpg)", name):
+    if not re.fullmatch(r"[\w\-]+(\.base)?\.(mp4|jpg)|[\w\-]+\.music\.(mp3|m4a|aac|wav|ogg|opus|flac|webm)|[\w\-]+\.img-[a-z0-9]+\.(png|jpg|webp|gif)", name):
         raise HTTPException(404)
     job = _job_or_404(jid)
     f = Path(job["dir"]) / "clips" / name

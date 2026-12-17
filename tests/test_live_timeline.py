@@ -30,7 +30,7 @@ def refused(a, b):
 
 
 check("too short is refused", "at least 3" in refused(500, 501))
-check("too long is refused", "3 minutes" in refused(300, 500))
+check("there is no 3 minute limit", refused(300, 560) == "")
 check("a part no longer kept is refused", "no longer kept" in refused(30, 60))
 s.manual.clear()
 s.clip_range(540, 575.5, "  The   best  bit ")
