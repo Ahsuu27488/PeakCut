@@ -761,7 +761,7 @@ def status(request: Request):
     from . import notices
     me_ = _me(request)
     return {"user": auth.public(me_), "update": updates.latest() if me_.is_admin else None, "updater": updates.state() if me_.is_admin and (updates.latest() or updates.auto_on()) else None,
-            "updated": updates.updated() if me_.is_admin else None, "accounts": config.ACCOUNTS, "disk_full": load.disk_full(), "no_ffmpeg": bool(_tools.missing()), "links": {"repo": config.REPO_URL, "follow": config.FOLLOW_URL}, "ai": usage.brief(), "unread": notices.unread(),
+            "updated": updates.updated() if me_.is_admin else None, "accounts": config.ACCOUNTS, "disk_full": load.disk_full(), "no_ffmpeg": bool(_tools.missing()), "links": {"repo": config.REPO_URL, "follow": config.FOLLOW_URL, "support": config.SUPPORT_URL}, "ai": usage.brief(), "unread": notices.unread(),
             "tour": not accounts.settings()["tour_done"], "ask_rating": _ask_rating(),
             "youtube": accounts.youtube_ready(), "connect": {p: accounts.can_connect(p) and (accounts.app_open(p) or bool(getattr(me_, "is_admin", False))) for p in accounts.PLATFORM_NAMES}, "open": {p: accounts.can_connect(p) and accounts.app_open(p) for p in accounts.PLATFORM_NAMES}, "max_upload_mb": config.MAX_UPLOAD_MB, "upload_part_mb": config.UPLOAD_PART_MB, "max_batch": config.MAX_ACTIVE_JOBS_PER_USER,
             "styles": {k: v["label"] for k, v in render.STYLES.items()}, "layouts": render.LAYOUTS, "speech": _speech_brief(),
@@ -1225,6 +1225,62 @@ def cancel_job(jid: str):
         raise HTTPException(404, "No such video")
     try:
         return jobs.public(jobs.cancel(job))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/jobs/{jid}/range")
+def clip_by_hand(jid: str, body: dict = Body(...)):
+    """A clip of the part marked by hand on a finished video's timeline."""
+    job = _job_or_404(jid)
+    _throttle("range:" + ctx.uid(), 20, 600, "That's a lot of clips in a short time. Wait a few minutes.")
+    body = body if isinstance(body, dict) else {}
+    try:
+        cid = jobs.add_range(jid, body.get("start"), body.get("end"), str(body.get("hook") or "")[:80])
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return {"job": jobs.public(job), "clip": cid}
+
+
+@app.post("/api/jobs/{jid}/sb")
+def job_storyboard_make(jid: str):
+    """The pictures on a video's timeline, made once (in a moment: only key frames are read)."""
+    job = _job_or_404(jid)
+    _throttle("sb:" + ctx.uid(), 20, 600, "Too many at once. Wait a minute.")
+    return {"sb": jobs.storyboard(job)}
+
+
+@app.get("/api/jobs/{jid}/said")
+def job_said(jid: str, a: float = 0, b: float = 0):
+    """What was said between a and b (seconds) of a video, for the part marked on its timeline."""
+    job = _job_or_404(jid)
+    a, b = max(0.0, a), min(max(a, b), a + 300)
+    try:
+        words = json.loads((Path(job["dir"]) / "words.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"text": ""}
+    return {"text": " ".join(w["w"] for w in words if a <= w["s"] < b)[:3000]}
+
+
+@app.get("/api/jobs/{jid}/sb/{i}.jpg")
+def job_storyboard_pic(jid: str, i: int):
+    """One mosaic of a video's timeline pictures."""
+    job = _job_or_404(jid)
+    if not 0 <= i < min(int((job.get("sb") or {}).get("n") or 0), 400):
+        raise HTTPException(404)
+    f = Path(job["dir"]) / "sb" / f"{i}.jpg"
+    if not f.is_file():
+        raise HTTPException(404)
+    return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
+
+
+@app.post("/api/jobs/{jid}/ask")
+def live_ask(jid: str, body: dict = Body(default={})):
+    """Tell the AI what to look for on a live recording: used from its next check."""
+    if not jobs.get(jid):
+        raise HTTPException(404, "No such recording")
+    try:
+        return jobs.public(jobs.set_live_ask(jid, (body or {}).get("ask", "")))
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -2170,6 +2226,32 @@ def stop_live(jid: str, body: dict = Body(default={})):
     return {"ok": True}
 
 
+@app.post("/api/live/{jid}/mark")
+def clip_live_range(jid: str, body: dict = Body(...)):
+    """A clip of the part marked on the live timeline (start and end on the recording's clock, in seconds)."""
+    s = live.mine(jid)
+    if not s or s.ended:
+        raise HTTPException(404, "This recording has already ended")
+    _throttle("clipnow:" + ctx.uid(), 6, 60, "Give it a moment: your last clips are still being made.")
+    if len(s.manual) >= 3:
+        raise HTTPException(429, "Give it a moment: your last clips are still being made.")
+    try:
+        s.clip_range(body.get("start"), body.get("end"), str(body.get("hook") or "")[:80])
+    except (TypeError, ValueError) as e:
+        raise HTTPException(400, str(e) if isinstance(e, ValueError) else "Mark where the clip starts and ends.")
+    return {"ok": True}
+
+
+@app.post("/api/live/{jid}/pause")
+def pause_live_ai(jid: str, body: dict = Body(default={})):
+    """Pause AI on a recording ({"on": true}), or carry on ({"on": false}). The recording itself goes on."""
+    s = live.mine(jid)
+    if not s or s.ended:
+        raise HTTPException(404, "This recording has already ended")
+    s.set_ai_paused(bool((body or {}).get("on", True)))
+    return jobs.public(s.job)
+
+
 @app.post("/api/live/{jid}/clip")
 def clip_now(jid: str, body: dict = Body(...)):
     s = live.mine(jid)
@@ -2334,13 +2416,25 @@ def list_accounts():
     return accounts.list_accounts()
 
 
+@app.get("/api/accounts/{aid}/tiktok")
+def tiktok_account(aid: str):
+    """Who a TikTok post would go to and what it may choose, asked of TikTok as the posting screen opens."""
+    try:
+        return accounts.tiktok_info(aid)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except Exception as e:  # noqa: BLE001
+        print(f"TikTok account check failed: {str(e)[:300]}", flush=True)
+        raise HTTPException(502, "TikTok didn't answer about this account. Try again in a moment, or connect it again.")
+
+
 @app.delete("/api/accounts/{aid}")
 def remove_account(aid: str):
     accounts.remove(aid)
     return {"ok": True}
 
 
-# ---------------------------------------------------------------- connecting YouTube, Instagram and TikTok
+# ---------------------------------------------------------------- connecting YouTube, Instagram, TikTok, X, LinkedIn and Threads
 # Connect sends the browser to the platform's own sign-in page; the platform sends it back here, and the person lands
 # on Settings, Connected apps, with the account added (or a message saying what went wrong).
 def _back(**q):
@@ -2367,7 +2461,7 @@ def connect_callback(platform: str, code: str = "", state: str = "", error: str 
         raise HTTPException(404)
     name = accounts.PLATFORM_NAMES[platform]
     if error or not code:
-        why = "you cancelled" if error in ("access_denied",) or error_reason == "user_denied" else (error_description or error or "no sign-in code came back")
+        why = "you cancelled" if error in ("access_denied", "user_cancelled_login", "user_cancelled_authorize") or error_reason == "user_denied" else (error_description or error or "no sign-in code came back")
         return _back(connect_error=f"{name} was not connected: {why[:160]}.")
     try:
         _throttle("connect:" + ctx.uid(), 30, 600)
@@ -2411,7 +2505,30 @@ def _on_this_computer(request: Request) -> bool:
 def storage_get(request: Request):
     from . import storage
     _admin(request)
-    return storage.info(_on_this_computer(request))
+    return {**storage.info(_on_this_computer(request)), "keep_hours": jobs.keep_hours()}
+
+
+@app.put("/api/storage/keep")
+def storage_keep(request: Request, body: dict = Body(...)):
+    """How long a finished video is kept whole once its clips are made (0: for good)."""
+    _admin(request)
+    try:
+        return {"keep_hours": jobs.set_keep_hours(body.get("hours"))}
+    except (TypeError, ValueError) as e:
+        raise HTTPException(400, str(e) if isinstance(e, ValueError) else "Pick one of the choices.")
+
+
+@app.post("/api/jobs/{jid}/slim")
+def job_slim(jid: str):
+    """Delete a finished video's full file now, keeping each clip with a few seconds around it."""
+    job = _job_or_404(jid)
+    if job.get("status") != "done" or any(c.get("status") in ("queued", "rendering") for c in job.get("clips", [])):
+        raise HTTPException(409, "Wait until its clips are made.")
+    if not job.get("clips"):
+        raise HTTPException(400, "This video has no clips to keep. Delete the video instead.")
+    if not jobs.slim(job, force=True):
+        raise HTTPException(409, "The full video couldn't be deleted right now. Try again in a minute.")
+    return jobs.public(job)
 
 
 @app.post("/api/storage/open")
@@ -2473,7 +2590,7 @@ def add_posts(body: dict = Body(...)):
     if not clip or clip.get("status") != "done":
         raise HTTPException(404, "That clip is not ready")
     try:
-        made = posting.enqueue(job, clip, [str(a) for a in body.get("accounts", [])][:20], now=bool(body.get("now")), at=body.get("at"), day=body.get("day"))
+        made = posting.enqueue(job, clip, [str(a) for a in body.get("accounts", [])][:20], now=bool(body.get("now")), at=body.get("at"), day=body.get("day"), tiktok=body.get("tiktok"))
     except ValueError as e:
         raise HTTPException(400, str(e))
     if not made:

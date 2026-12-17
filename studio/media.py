@@ -506,6 +506,17 @@ def find_offset(full: np.ndarray, part: np.ndarray, expected: float, search=20.0
     return (a0 + int(np.argmax(corr))) / 16000
 
 
+def frames(video: Path, n: int = 12) -> list:
+    """n small frames spread evenly over a video file, as JPEG bytes (only key frames are read, so this is quick)."""
+    import tempfile
+    d = max(1.0, probe(video)["duration"])
+    with tempfile.TemporaryDirectory() as t:
+        run(["ffmpeg", "-y", "-loglevel", "error", "-skip_frame", "nokey", "-i", str(video), "-an",
+             "-vf", f"fps={n / d:.6f}:start_time={d / n / 2:.3f},scale=-2:240", "-frames:v", str(n), "-q:v", "4",
+             str(Path(t) / "f%02d.jpg")], timeout=90)
+        return [f.read_bytes() for f in sorted(Path(t).glob("f*.jpg"))]
+
+
 def probe(path: Path) -> dict:
     out = run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(path)])
     data = json.loads(out)
@@ -553,3 +564,14 @@ def loudness_per_second(audio: np.ndarray) -> np.ndarray:
         x = audio[a * 16000: b * 16000].reshape(b - a, 16000).astype(np.float32) / 32768.0
         out[a:b] = 20 * np.log10(np.sqrt((x ** 2).mean(axis=1) + 1e-10))
     return out
+
+
+def mosaics(video: Path, out_dir: Path, duration: float) -> dict:
+    """A storyboard of a video file for its timeline: 5 x 5 frames of 160 x 90 a picture, one frame every few seconds
+    (only key frames are read, so it is quick). Returns its layout."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    iv = max(2.0, duration / 400)
+    run(["ffmpeg", "-y", "-loglevel", "error", "-skip_frame", "nokey", "-i", str(video), "-an",
+         "-vf", f"fps={1 / iv:.6f},scale=160:90:force_original_aspect_ratio=decrease,pad=160:90:(ow-iw)/2:(oh-ih)/2,tile=5x5",
+         "-q:v", "5", "-start_number", "0", str(out_dir / "%d.jpg")], timeout=900)
+    return {"n": len(list(out_dir.glob("*.jpg"))), "rows": 5, "cols": 5, "fps": 1 / iv, "w": 160, "h": 90}

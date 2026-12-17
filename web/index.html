@@ -290,7 +290,7 @@ label.ck input{accent-color:var(--brand);margin:0}
 #view{position:relative;z-index:1}
 .hero h2{font-size:clamp(21px,5.2vw,28px);font-weight:700;letter-spacing:-.03em;color:var(--brand-ink);line-height:1.2;text-wrap:balance}
 .hero>p{color:var(--dim);margin:8px auto 22px;max-width:520px;font-size:15px}
-.composer{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-lg);text-align:left;transition:background-color .15s ease,border-color .15s ease}
+.composer{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-lg);text-align:left;transition:background-color .15s ease,border-color .15s ease}
 .composer:has(#url:focus){border-color:#FFB27A}
 .composer.compact{max-width:none;margin-bottom:28px;background:var(--muted)}
 .composer.over{background:var(--brand-soft);border-color:var(--brand)}
@@ -541,6 +541,7 @@ a.ai-link{text-decoration:none}
 .applogo svg{width:30px;height:30px}
 .apptx{flex:1;min-width:0}.apptx>b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;color:var(--brand-ink)}.apptx>span{display:block;margin-top:2px;font-size:13px;color:var(--dim)}
 .appn{font-size:12px;font-weight:600;color:var(--good);background:var(--good-soft);border-radius:999px;padding:1px 9px}
+.applogo .sch-plat.big{width:30px;height:30px;border-radius:8px}.applogo .sch-plat.big svg{width:17px;height:17px}
 .appcard .pill.soon{background:var(--muted);color:var(--dim)}.appcard .pill.soon svg{width:13px;height:13px}
 .stor-path{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .speech-list{display:flex;flex-direction:column;gap:10px}
@@ -749,9 +750,9 @@ dialog::backdrop{background:rgba(14,12,11,.42);animation:fadein .16s ease}
 .pop-empty{padding:28px 20px 34px;text-align:center;color:var(--faint);font-size:13px}
 .pop-empty svg{width:28px;height:28px;color:var(--line-2);display:block;margin:0 auto 8px}
 .pop.menu{width:240px;padding:6px}
-.pop.menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:14px;cursor:pointer;text-align:left;transition:background-color .15s ease}
-.pop.menu button:hover{background:var(--muted)}
-.pop.menu button svg{width:16px;height:16px;color:var(--dim)}
+.pop.menu button,.pop.menu a{display:flex;text-decoration:none;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:14px;cursor:pointer;text-align:left;transition:background-color .15s ease}
+.pop.menu button:hover,.pop.menu a:hover{background:var(--muted)}
+.pop.menu button svg,.pop.menu a svg{width:16px;height:16px;color:var(--dim)}
 .pop.menu .who2{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .pop.menu .who2 b{display:block;font-size:13px;color:var(--brand-ink)}.pop.menu .who2 span{font-size:12px;color:var(--faint);overflow-wrap:anywhere}
 .pop.menu .danger{color:#C53030}.pop.menu .danger svg{color:#C53030}
@@ -1624,6 +1625,32 @@ dialog[open]{animation:fadein .16s ease}
 .cw-r>svg{width:12px;height:12px;color:var(--faint);flex:none}
 a.cw-r:hover{background:#EDE3DB}a.cw-r:hover>svg{color:var(--text)}
 .cw-r.ok{background:#EEF8F2}.cw-r.bad{background:#FDF0F0}
+.cw-sum{display:flex;align-items:center;gap:10px;width:100%;margin-top:4px;padding:6px 10px 6px 6px;border:0;border-radius:999px;background:var(--muted);font:inherit;text-align:left;color:var(--text);cursor:pointer;transition:background-color .15s ease}
+.cw-sum:hover{background:#EDE3DB}
+.cw-sum.run{background:var(--brand-soft)}.cw-sum.ok{background:#EEF8F2}.cw-sum.bad{background:#FDF0F0}.cw-sum.warn{background:#FFF7E0}
+.apk{display:flex;flex-direction:column;gap:6px}
+.apk-h{display:flex;align-items:center;justify-content:space-between;min-height:24px;font-size:12px;font-weight:600;color:var(--dim)}
+.apk-h button{border:0;border-radius:999px;background:none;padding:4px 10px;font:inherit;color:var(--brand-deep);cursor:pointer;transition:background-color .15s ease}
+.apk-h button:hover{background:var(--brand-soft)}
+.apk-l{display:flex;flex-direction:column;gap:4px}
+.apk-r{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-width:0;transition:border-color .15s ease,background-color .15s ease}
+.apk-r:hover{background:var(--muted)}
+.apk-r:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.apk-r:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:1px}
+.apk-r input{position:absolute;opacity:0;width:0;height:0;margin:0}
+.apk-r .sch-plat{width:30px;height:30px;border-radius:9px;flex:none}.apk-r .sch-plat svg{width:15px;height:15px}
+.apk-t{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}
+.apk-t b,.apk-t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apk-t b{font-size:13px;font-weight:600;color:var(--text)}.apk-t small{font-size:11px;color:var(--dim)}
+.apk-ck{display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--line-2);color:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.apk-ck svg{width:12px;height:12px}
+.apk-r:has(input:checked) .apk-ck{background:var(--brand);border-color:var(--brand);color:#fff}
+.cw-ics{display:flex;flex:none;padding:2px;border-radius:999px;background:#fff}
+.cw-ics .sch-plat{width:27px;height:27px;border-radius:50%;border:2px solid #fff;position:relative}.cw-ics .sch-plat+.sch-plat{margin-left:-10px}.cw-ics .sch-plat svg{width:12px;height:12px}
+.cw-t{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}
+.cw-t b,.cw-t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-t b{font-size:12.5px;font-weight:700;color:var(--brand-deep)}.cw-t small{font-size:11px;color:var(--dim)}
+.cw-sum.ok .cw-t b{color:var(--good)}.cw-sum.bad .cw-t b{color:var(--bad)}.cw-sum.warn .cw-t b{color:#B07F00}.cw-sum.wait .cw-t b{color:var(--text)}
 .cdots{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;z-index:2;line-height:0}
 .cpb{position:relative;display:inline-flex;border-radius:7px}
 .cpb .sch-plat{width:24px;height:24px;border-radius:7px}.cpb .sch-plat svg{width:14px;height:14px}
@@ -1720,6 +1747,71 @@ a.cw-r:hover{background:#EDE3DB}a.cw-r:hover>svg{color:var(--text)}
 .ce2-draft{position:sticky;bottom:0;display:flex;align-items:center;gap:5px;background:var(--brand-soft);border-radius:9px;padding:6px 6px 6px 10px;z-index:2}
 .ce2-draft[hidden]{display:none}.ce2-draft>span{flex:1;font-size:12px;font-weight:600;color:var(--brand-ink);min-width:0}
 .ce2-accs{display:flex;gap:6px;flex-wrap:wrap}
+.ltl{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:8px}
+.ltl-head{display:flex;align-items:center;gap:10px;font-size:13px}.ltl-head .seg button{padding:4px 10px;font-size:12px;white-space:nowrap}.ltl-len{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.ltl-bar{position:relative;height:64px;background:var(--muted);border-radius:8px;overflow:hidden;touch-action:none;cursor:pointer;user-select:none}
+.ltl-wave{position:absolute;inset:6px 4px;display:flex;align-items:flex-end;gap:1px}.ltl-wave span{flex:1;background:var(--faint);border-radius:1px;min-width:1px}
+.ltl-sel{position:absolute;top:0;bottom:0;background:rgba(255,139,51,.22);border:2px solid var(--brand);border-radius:6px;cursor:grab}
+.ltl-h{position:absolute;top:0;bottom:0;width:12px;background:var(--brand);cursor:ew-resize}.ltl-h.a{left:-7px;border-radius:5px 0 0 5px}.ltl-h.b{right:-7px;border-radius:0 5px 5px 0}
+.ltl-h:hover{background:var(--brand-press)}
+.ltl-foot{display:flex;gap:8px;align-items:center}.ltl-hook{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;outline:0}.ltl-hook:focus{border-color:var(--brand)}
+.lc-paused{margin:8px 0 0}
+.ask-ic{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;border:0;background:#fff;color:var(--dim);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.ask-ic svg{width:14px;height:14px}.ask-ic:hover,.ask-ic[aria-expanded=true]{color:var(--brand-ink);background:var(--brand-soft)}.ask-ic.on{color:var(--brand-deep);background:var(--brand-soft)}
+.lp.has-ask{flex-wrap:wrap;row-gap:0}
+.lp-askw{flex-basis:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+.lp-askw.open{grid-template-rows:1fr}.lp-askw>div{overflow:hidden;min-height:0}
+.lp-askw.open>div{padding:8px 0 0 124px}
+@media (max-width:640px){.lp-askw.open>div{padding-left:0}}
+.lp-ask{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:#fff;cursor:text;transition:border-color .15s ease}
+.lp-ask:focus-within{border-color:var(--brand)}
+.lp-ask input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13px;color:var(--text)}.lp-ask input::placeholder{color:var(--faint)}
+.og.og6{grid-template-columns:repeat(6,minmax(0,1fr))}.og6>.ob{grid-column:span 3}.og6 .o2{grid-column:span 2}.og6>.ob{display:flex;flex-direction:column}
+.og6 .ob .f{flex:1;display:flex;flex-direction:column}.og6 #o_desc{flex:1;min-height:44px;resize:vertical}
+.og6 .seg{flex:1}.og6 .range{gap:6px}.og6 .range>svg{display:none}.og6 .range label{padding:0 9px;gap:5px}.og6 .nstep{padding:8px 8px 6px}.og6 .nstep input{font-size:18px}
+@media (max-width:760px){.og.og6{grid-template-columns:1fr 1fr}.og6>.ob{grid-column:1/-1}.og6>.ob.o2{grid-column:span 1}}
+.tpc-auto svg{width:16px;height:16px;color:var(--brand-deep)}
+/* the timeline under a finished video: folds open from its Timeline button */
+.vtlw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}.vtlw.open{grid-template-rows:1fr}.vtlw>div{overflow:hidden;min-height:0}
+.vtl{margin:2px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.vtl-top{display:flex;align-items:center;gap:10px;font-size:13px;min-height:28px}.vtl-top>b{font-size:14px}.vtl-hint{color:var(--dim);font-size:12.5px}
+.vtl-keep{display:inline-flex;align-items:center;gap:6px;color:var(--dim);font-size:12.5px}.vtl-keep svg{width:14px;height:14px}
+.vtl-cd{font-variant-numeric:tabular-nums;color:var(--text)}
+.keep-seg{flex-wrap:wrap}
+.vtl-keep button{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--brand-deep);cursor:pointer}.vtl-keep button:hover{color:var(--brand-press)}
+.vtl-zoom{display:inline-flex;gap:2px}.vtl-zoom button{width:28px;height:28px;border:0;border-radius:8px;background:var(--muted);color:var(--dim);cursor:pointer;display:grid;place-items:center;font-size:16px;font-weight:700;line-height:1}
+.vtl-zoom button:hover{background:var(--brand-soft);color:var(--brand-ink)}
+.vtl-box{position:relative;height:68px;border-radius:10px;overflow:hidden;background:#1d1713;cursor:crosshair;touch-action:none;user-select:none}
+.vtl-strip{position:absolute;inset:0;display:flex}.vtl-strip span{flex:1;min-width:0;background-color:#2a221d;background-repeat:no-repeat;border-right:1px solid rgba(0,0,0,.35)}
+.vtl-gone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(14,12,11,.78) 0 6px,rgba(14,12,11,.6) 6px 12px)}
+.vtl-clip{position:absolute;top:0;bottom:0;border:2px solid rgba(255,255,255,.9);border-radius:6px;background:rgba(255,255,255,.12);cursor:pointer}
+.vtl-clip span{position:absolute;left:4px;top:3px;font-size:10.5px;font-weight:700;color:#1d1713;background:#fff;border-radius:4px;padding:0 4px}
+.vtl-clip:hover{background:rgba(255,255,255,.24)}
+.vtl-sel{position:absolute;top:0;bottom:0;background:rgba(255,139,51,.28);border:2px solid var(--brand);border-radius:6px;cursor:grab}
+.vtl-sel i{position:absolute;top:0;bottom:0;width:12px;background:var(--brand);cursor:ew-resize}.vtl-sel i.a{left:-7px;border-radius:5px 0 0 5px}.vtl-sel i.b{right:-7px;border-radius:0 5px 5px 0}
+.vtl-sel i:hover{background:var(--brand-press)}
+.vtl-tip{position:absolute;bottom:72px;transform:translateX(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3}
+.vtl-tip span{width:144px;height:81px;border-radius:8px;background:#2a221d no-repeat;border:2px solid #fff}.vtl-tip b{font-size:11.5px;color:#fff;background:#1d1713;border-radius:5px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.vtl-wrapbox{position:relative}
+.vtl-ticks{position:relative;height:14px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}.vtl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.vtl-ticks span:first-child{transform:none}.vtl-ticks span:last-child{transform:translateX(-100%)}
+.vtl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--brand-soft)}
+.vtl-bar .len{font-size:13px;font-variant-numeric:tabular-nums}.vtl-bar .len em{font-style:normal;color:#b3261e}
+.vtl-bar input{flex:1;min-width:160px;height:32px;border:1.5px solid var(--brand-line);border-radius:9px;padding:0 10px;font:inherit;font-size:13px;outline:0;background:#fff}.vtl-bar input:focus{border-color:var(--brand)}
+.vtl-said{margin:0;font-size:12.5px;color:var(--dim);max-height:54px;overflow:auto;flex-basis:100%}
+.vtl-tg .chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease;margin-left:2px}
+.vtl-tg.on .chev{transform:rotate(-135deg) translate(-2px,0)}.vtl-tg.on{color:var(--brand-ink);background:var(--brand-soft)}
+.lc-ask{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.lc-ask label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--dim);white-space:nowrap}.lc-ask svg{width:16px;height:16px}
+.lc-ask input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:14px;background:transparent}
+.tt-box{display:flex;flex-direction:column;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;min-width:0}#cdtt:empty{display:none}
+.tt-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}.tt-box .seg button{flex:1;justify-content:center}
+.tt-who{margin:0;font-size:13px}.tt-note{margin:0;font-size:12px;line-height:1.45;color:var(--dim)}.tt-note.bad{color:var(--bad)}.tt-note a{color:var(--brand-press);font-weight:600}
+.tt-f{display:flex;flex-direction:column;gap:4px;min-width:0}.tt-f>span{font-size:12px;font-weight:600;color:var(--dim)}
+.tt-f textarea,.tt-f select{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;background:#fff;outline:0;resize:vertical}.tt-f textarea:focus,.tt-f select:focus{border-color:var(--brand)}
+.tt-row,.tt-sub{display:flex;gap:14px;flex-wrap:wrap}.tt-sub .tt-note{flex-basis:100%}
+.tt-ck{display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}.tt-ck input{accent-color:var(--brand)}.tt-ck.off{color:var(--faint);cursor:default}
+.tt-dis{align-items:flex-start}.tt-dis span{display:flex;flex-direction:column}.tt-dis small{font-size:11.5px;color:var(--faint)}
 .sch-acc.done{opacity:.75;cursor:default;background:#EEF8F2;border-color:#CBE9D7}.sch-acc.done>svg{width:13px;height:13px;color:var(--good)}
 .ce2-when{width:100%}.ce2-when button{flex:1;justify-content:center}
 .ce2-note{margin:0;font-size:12px;color:var(--faint)}
@@ -1998,6 +2090,28 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .wn-art.play{background:linear-gradient(135deg,#3B2416,#6B3A1E)}
 .wn-art.cam{background:linear-gradient(135deg,#FFF1E2,#FFD9B8)}
 .wn-art.lang{background:linear-gradient(135deg,#FFF7EF,#FFE6CF)}
+.wn-art.ask,.wn-art.auto{background:linear-gradient(135deg,#FFF4EA,#FFE2C8)}
+.wn-art.tl,.wn-art.trim{background:linear-gradient(135deg,#3B2416,#6B3A1E)}
+.wn-art.kits{background:linear-gradient(135deg,#FFE2C8,#FFF4EA)}
+.wa-tl{display:flex;flex-direction:column;align-items:center;gap:10px}
+.wa-wave{position:relative;width:250px;height:56px;border-radius:9px;background:#1d1713;display:flex;align-items:flex-end;gap:3px;padding:6px 8px}.wa-wave i{flex:1;border-radius:2px;background:#7A6A5E}
+.wa-sel{position:absolute;top:0;bottom:0;left:56%;width:24%;border:2px solid var(--brand);border-radius:7px;background:rgba(255,139,51,.28)}
+.wa-pause{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 system-ui,sans-serif;color:#2A1A10;background:#fff;border-radius:999px;padding:7px 13px}.wa-pause svg{width:13px;height:13px}
+.wa-ask{display:flex;flex-direction:column;align-items:center;gap:10px}
+.wa-ask span{display:inline-flex;align-items:center;gap:8px;width:250px;height:40px;padding:0 12px;border:1.5px solid var(--brand);border-radius:12px;background:#fff;font:500 13px/1 system-ui,sans-serif;color:#2A1A10}
+.wa-ask span svg,.wa-ask b svg{width:15px;height:15px;color:var(--brand-deep)}
+.wa-ask b{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 system-ui,sans-serif;color:var(--brand-deep);background:#FFF2E8;border:1px solid #FBD3B4;border-radius:999px;padding:7px 13px}
+.wa-ph.fill{background:#FFC83D}
+.wa-hook.t1{transform:translateX(-50%) rotate(-8deg);background:var(--brand);color:#fff;border-radius:7px}
+.wa-hook.t2{transform:translateX(-50%) rotate(4deg);border-radius:9px;font-size:9px}
+.wa-hook.t3{transform:translateX(-50%) rotate(-4deg);background:#2A1A10;color:#fff;font-style:italic;border-radius:8px}
+.wa-trim{display:flex;flex-direction:column;align-items:center;gap:10px}
+.wa-strip{position:relative;display:flex;gap:2px;width:250px;height:52px;border-radius:9px;overflow:hidden}.wa-strip>i{flex:1;background:linear-gradient(180deg,#8C6A52,#4A3326)}
+.wa-cut{position:absolute;top:0;bottom:0;left:22%;width:50%;border:2px solid var(--brand);border-radius:7px}
+.wa-cut i{position:absolute;top:0;bottom:0;width:9px;background:var(--brand)}.wa-cut i:first-child{left:-5px;border-radius:5px 0 0 5px}.wa-cut i:last-child{right:-5px;border-radius:0 5px 5px 0}
+.wa-trim b{font:700 13px/1 system-ui,sans-serif;color:#2A1A10;background:#fff;border-radius:999px;padding:7px 13px}
+.wa-auto{display:flex;gap:8px}.wa-auto span{display:grid;place-items:end center;width:58px;height:96px;padding-bottom:8px;border-radius:11px;background:linear-gradient(180deg,#6B4A35,#2E1C12);border:3px solid #2A1A10;font:800 10px/1 system-ui,sans-serif;color:#fff}
+.wa-auto span.on{background:linear-gradient(180deg,#FFB37A,var(--brand));border-color:#2A1A10;color:#2A1A10;transform:translateY(-6px)}
 .wa-phones{display:flex;gap:12px;align-items:center}
 .wa-ph{position:relative;width:62px;height:110px;border-radius:12px;background:linear-gradient(180deg,#6B4A35,#2E1C12);border:3px solid #2A1A10;display:block}
 .wa-ph.mid{width:72px;height:128px}
@@ -2039,6 +2153,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .tp9-cap{position:absolute;left:3%;right:3%;transform:translateY(-50%);text-align:center;line-height:1.1;white-space:nowrap;paint-order:stroke fill;letter-spacing:0}
 .tp9-cap span{display:inline-block;transform-origin:center}
 .tp9-hook{position:absolute;left:50%;transform:translate(-50%,-50%);background:#fff;color:#14100E;border-radius:2.4cqw;padding:1.8cqw 3.4cqw;font:800 5.2cqw/1.15 "pcf Poppins ExtraBold",Poppins,sans-serif;white-space:nowrap;min-width:30cqw;min-height:5cqw}
+.tpe-sel{border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;background:#fff;outline:0;transition:border-color .15s ease}.tpe-sel:hover,.tpe-sel:focus{border-color:var(--brand)}
 .tp9.mini .tp9-hook{padding:0;min-width:34cqw;min-height:7cqw;border-radius:2cqw}
 .tp9 .drag{cursor:ns-resize;touch-action:none;outline:1px dashed transparent;outline-offset:1.4cqw;transition:outline-color .15s ease}
 .tp9 .drag:hover,.tp9.dragging .drag{outline-color:rgba(255,255,255,.75)}
@@ -2106,6 +2221,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .tpd-pv{display:block;border-radius:10px;overflow:hidden}
 .tpd-same{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:9/16;background:var(--muted);color:var(--dim);font-size:13px;font-weight:600;text-align:center;padding:12px}
 .tpd-same svg{width:24px;height:24px}
+.tpd-auto{background:var(--brand);color:var(--brand-ink);font-weight:500;line-height:1.35}.tpd-auto b{font-size:17px;font-weight:800}
 .tpd-n{display:flex;align-items:center;gap:6px;padding:0 4px;min-width:0}.tpd-n b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tpd-n em{font-style:normal;font-size:11px;font-weight:700;color:var(--brand-deep);flex:none}
 .tpd-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
@@ -2243,6 +2359,31 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .tp9-cam.styled::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--cb,none);z-index:1;pointer-events:none}
 /* the cam's picture fills its box a hair past the edge, so no gap shows between it and a rounded edge or border */
 .tp9-cam.real video,.tp9-cam.real img{inset:-2%;width:104%;height:104%}
+.live-tip{position:fixed;z-index:60;display:flex;gap:11px;align-items:flex-start;width:290px;padding:13px 12px 13px 14px;border-radius:14px;color:var(--brand-ink);
+  background:radial-gradient(70% 90% at 0% 0%,#FFE600 0%,transparent 65%),radial-gradient(80% 110% at 100% 100%,#FF3D8B 0%,transparent 70%),linear-gradient(120deg,#FFC400 0%,#FF8A00 45%,#FF4F7B 100%);animation:ltin .25s ease-out}
+.live-tip::before{content:"";position:absolute;left:-6px;top:var(--ay,30px);width:12px;height:12px;background:#FFAE00;transform:rotate(45deg)}
+.live-tip.under::before{left:var(--ax,50%);top:-6px}
+@keyframes tl-ring{50%{outline-color:#FF5A00}}
+.live-tip b{font-size:15px;font-weight:800}.live-tip p{margin:3px 0 11px;font-size:13px;line-height:1.45;color:#3A2014;font-weight:500}
+.live-tip .btn.primary{background:var(--brand-ink);color:#fff;border-color:var(--brand-ink)}.live-tip .btn.primary:hover{background:#000}
+.live-tip .lt-x{flex:none;background:none;border:0;color:#5A2A14;padding:2px;cursor:pointer}.live-tip .lt-x:hover{color:#000}
+.live-tip.lefty::before{left:auto;right:-6px;background:#FF6A5A}
+.clip.clip-tipped{outline:3px solid #FFAE00;outline-offset:2px;animation:tl-ring 1.4s ease-in-out infinite}
+.live-tip.post-tip{padding:14px}
+.post-tip b{display:block}
+.post-tip .lt-nets{display:inline-flex;padding:3px;border-radius:999px;background:#fff;margin-bottom:12px}
+.post-tip .lt-nets .sch-plat{width:31px;height:31px;border-radius:50%;border:2px solid #fff;position:relative}.post-tip .lt-nets .sch-plat+.sch-plat{margin-left:-9px}.post-tip .lt-nets .sch-plat svg{width:14px;height:14px}
+.post-tip .lt-x{position:absolute;top:14px;right:12px}
+.live-tip.post-tip::before{left:-10px;width:10px;height:20px;transform:none;background:#FFBC00;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.live-tip.post-tip.lefty::before{left:auto;right:-10px;background:#FF7245;clip-path:polygon(0 0,100% 50%,0 100%)}
+/* a phone, or no room beside the clip: under the clip, over it when there's no room under, or on its lower part */
+.live-tip.post-tip{display:flex}
+.live-tip.post-tip.below::before,.live-tip.post-tip.above::before{left:var(--ax,40px);right:auto;width:20px;height:10px}
+.live-tip.post-tip.below::before{top:-10px;background:#FF9400;clip-path:polygon(50% 0,0 100%,100% 100%)}
+.live-tip.post-tip.above::before{top:auto;bottom:-10px;background:#FF7040;clip-path:polygon(0 0,100% 0,50% 100%)}
+.live-tip.post-tip.on::before{display:none}
+@keyframes ltin{from{opacity:0;transform:translateX(-6px)}}
+@media (max-width:860px){.live-tip{display:none}}
 </style>
 </head>
 <body>
@@ -2282,6 +2423,8 @@ const I = {
  "search": "<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>",
  "chat": "<path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Zm12-88a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm-44,0a12,12,0,1,1-12-12A12,12,0,0,1,96,128Zm88,0a12,12,0,1,1-12-12A12,12,0,0,1,184,128Z\"/>",
  "bug": "<path d=\"M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z\"/>",
+ "palette": "<path d=\"M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z\"/>",
+ "heart": "<path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/>",
  "bulb": "<path d=\"M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Z\"/>",
  "caret": "<path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/>",
  "minus": "<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z\"/>",
@@ -2544,8 +2687,8 @@ const PLAT = {
 // the posting apps in the top bar: each one's status at a glance, one click to connect or open it
 const APPS_BAR = {youtube: ["YouTube", "#FF0000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>'], instagram: ["Instagram", "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>'],
                   tiktok: ["TikTok", "#000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13v-3.5a6.37 6.37 0 0 0-.86-.05A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.3 6.3 0 0 0 1.81-4.43V8.73a8.2 8.2 0 0 0 4.77 1.52V6.8a4.85 4.85 0 0 1-1-.11z"/></svg>']};
-function appsBar() {      // one small button: the three apps' icons overlapping, and how many are connected
-  const accs = S.accounts || [], n = Object.keys(APPS_BAR).filter(k => accs.some(a => a.platform === k)).length;
+function appsBar() {      // one small button: three apps' icons overlapping, and how many accounts are connected (any network)
+  const accs = S.accounts || [], n = accs.length;
   const icons = Object.entries(APPS_BAR).map(([k, [name, bg, svg]]) =>
     `<span class="ab-logo${accs.some(a => a.platform === k) ? " on" : ""}" style="background:${bg}" title="${name}">${svg}</span>`).join("");
   return `<button class="btn appsbtn" data-act="go" data-v="settings" data-t="apps" title="Connected apps"><span class="ab-stack">${icons}</span>${n ? `${n} connected` : "Connect apps"}</button>`;
@@ -2598,7 +2741,7 @@ const getVid = j => `<div class="getvid"><span class="nc-ic">${ic("down")}</span
     <button class="btn primary" data-act="regetfile" data-j="${esc(j.id)}">${ic("up")}Upload it</button></div></div>`;
 // Posting needs at least one platform's app set up on this server (Settings, Connected apps, by an admin). Until then
 // people who aren't admins see a short note instead of posting controls; the admin sees how to set it up.
-const postSoon = () => !S.status.user?.is_admin && !Object.values(S.status.connect || {}).some(Boolean);
+const postSoon = () => !S.status.user?.is_admin && !Object.values(S.status.connect || {}).some(Boolean) && !(S.accounts || []).length;
 const soonBox = (t = "Posting straight to YouTube, TikTok and Instagram isn't set up on this server yet. An admin can set it up in Settings, Connected apps. For now, download the clip and copy its post text.") => `<div class="soonbox"><span class="pill">Not set up</span><span>${esc(t)}</span></div>`;
 const since = ts => { const m = Math.max(0, Math.round((Date.now() / 1000 - ts) / 60)); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`; };
 function drawStream() {
@@ -2689,7 +2832,7 @@ function openAcct() {
   const u = S.status.user;
   const on = S.status.accounts !== false;
   p.innerHTML = `${on ? `<div class="who2"><b>${esc(u.name)}</b><span>${esc(u.email)}</span></div>` : ""}
-    <button data-act="go" data-v="usage">${ic("bolt")}AI</button><button data-act="tour">${ic("play")}Take the tour</button>${S.status.links?.follow ? `<button data-act="feedback">${ic("chat")}Send feedback</button>` : ""}
+    <button data-act="go" data-v="usage">${ic("bolt")}AI</button><button data-act="tour">${ic("play")}Take the tour</button>${S.status.links?.support ? `<a class="pop-a" href="${esc(S.status.links.support)}" target="_blank" rel="noopener">${ic("heart")}Support my project</a>` : ""}${S.status.links?.follow ? `<button data-act="feedback">${ic("bulb")}Send feedback</button>` : ""}
     ${on ? `<button class="danger" data-act="logout">${ic("signout")}Sign out</button>` : ""}`;
   openPop(p, $("[data-act=acctmenu]"));
 }
@@ -2861,7 +3004,7 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   if (S.view === "overview" || S.view === "library") {
     const L = S.status.links || {};
     act = (L.repo ? `<a class="btn" href="${esc(L.repo)}" target="_blank" rel="noopener" title="Star PeakCut on GitHub">${ic("github")}<span>Star<span class="long"> on GitHub</span></span></a>` : "")
-        + (L.follow ? `<a class="btn primary" href="${esc(L.follow)}" target="_blank" rel="noopener" title="Follow the maker of PeakCut on Instagram">${ic("instagram")}Follow me</a>` : "");
+        + (L.support ? `<a class="btn primary" href="${esc(L.support)}" target="_blank" rel="noopener" title="Support PeakCut: it stays free and open source">${ic("heart")}<span>Support<span class="long"> my project</span></span></a>` : "");
   }
   act = `${appsBar()}${act}`;   // on every page, before the page's own buttons
   const me = S.status.user;
@@ -2874,7 +3017,7 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   const done = S.status.updated;
   let doneSeen = "";
   try { doneSeen = localStorage.getItem("peakcut_updated_seen") || ""; } catch {}
-  const upBar = done && done.version !== doneSeen ? `<div class="vb ok" role="status">${ic("check")}<span><b>PeakCut is updated</b> to the latest version (${esc(done.version)}).</span><button class="btn sm primary" data-act="updseen">Got it</button></div>`
+  const upBar = done && done.version !== doneSeen ? `<div class="vb ok" role="status">${ic("check")}<span><b>PeakCut is updated</b> to the latest version (${esc(done.version)}).</span><button class="btn sm" data-act="updnew">See what's new</button><button class="btn sm primary" data-act="updseen">Got it</button></div>`
     : up && !upd?.doing && up.latest !== upSeen ? `<div class="vb" role="status">${ic("up")}<span>${up.restart ? "<b>The new version is downloaded.</b> Close PeakCut and start it again to use it." : `A new version of PeakCut is out${up.behind ? `: <b>${up.behind} update${up.behind === 1 ? "" : "s"}</b> since yours` : ""}.`}</span>
     ${upd?.can ? `<button class="btn sm primary" data-act="updnow">Update now</button><button class="btn sm" data-act="updhow">What's new</button>` : `<button class="btn sm primary" data-act="updhow">${up.restart ? "What's new" : "How to update"}</button>`}<button class="btn sm ghost" data-act="updlater" aria-label="Hide until the next version">Later</button></div>` : "";
   const toolBar = S.status.no_ffmpeg ? `<div class="vb" role="alert">${ic("warn")}<span><b>PeakCut can't make clips yet: ffmpeg isn't installed on this computer.</b> Open a terminal, run <code>winget install Gyan.FFmpeg</code> (Mac: <code>brew install ffmpeg</code>, Linux: <code>sudo apt install ffmpeg</code>), then close PeakCut and start it again.</span></div>` : "";
@@ -3020,24 +3163,31 @@ document.addEventListener("keydown", e => {      // the suggestion rows are not 
 /* ---------------------------------------------------------------- What's new
    The updates of this release: a card above the Home heading, the Updates page with all of them, and a pop-up shown
    once per release. Plain and formal. */
-const WN_VER = "2026-11-26";                 // the same string as config.RELEASE on the server
-const WN_TITLE = "Your AI key";
+const WN_VER = "2026-12-12";                 // the same string as config.RELEASE on the server
+const WN_TITLE = "New in PeakCut";
 // post: only shown to people who can post from PeakCut yet
 const WN = [
-  {ic: "bolt", t: "A working AI key is needed", tag: "Important", d: "Without one PeakCut makes no clips and records nothing. It no longer picks moments by sound."},
-  {ic: "sliders", t: "A simpler AI page", tag: "New", d: "Pick a service, paste your key and choose a model. For Gemini, only models your key can use are listed."},
-  {ic: "user", t: "More AI services", tag: "New", d: "DeepSeek, Mistral, Together, Kimi, Qwen, LM Studio and more. Get a key shows the free ones."},
-  {ic: "up", t: "Update from the dashboard", tag: "New", d: "Press Update now on the notice, or switch on automatic updates in Settings, Updates (off by default)."},
+  {ic: "radio", art: "tl", t: "Live timeline and Pause AI", tag: "New", d: "Mark any part of a live stream and clip it. Pause AI stops its checks while the stream keeps recording."},
+  {ic: "bulb", art: "ask", t: "Tell AI what to clip", tag: "New", d: "Say which moments you want, in your own words. On videos and on live streams."},
+  {ic: "sliders", art: "kits", t: "12 new styles and moving headings", tag: "New", d: "Headings can slide, bounce, tilt and have rounded corners. Put a plain colour behind the video."},
+  {ic: "scissors", art: "trim", t: "Re-trim in seconds", d: "Small changes to a clip's start or end are ready almost at once, with more room to make it longer."},
+  {ic: "eye", art: "auto", t: "Auto style", d: "Pick Auto and the AI picks the style that suits each video."},
+  {ic: "chat", art: "lang", t: "Headings in your captions' language", d: "Translated captions get a translated heading. Bolder fonts for Urdu and Hindi."},
 ];
 const wnList = () => WN.filter(x => !x.post || !postSoon());
 const WN_ART = {
   styles: `<div class="wa-phones"><i class="wa-ph"><b class="wa-cap a">THIS IS</b></i><i class="wa-ph mid"><b class="wa-hook">BIG MOMENT</b><b class="wa-cap b">INSANE</b></i><i class="wa-ph"><b class="wa-cap c">no way</b></i></div>`,
   play: `<div class="wa-phones"><i class="wa-ph play"><span class="wa-tri"></span><b class="wa-cap a">WAIT</b><span class="wa-bar"><i></i></span></i></div>`,
   cam: `<div class="wa-game"><span class="wa-hud"></span><span class="wa-cam"><i></i></span></div>`,
-  lang: `<div class="wa-langs"><span>Hinglish</span><span>English</span><span dir="rtl">اردو</span><span>हिंदी</span><span>Español</span></div>`,
+  lang: `<div class="wa-langs"><span>English</span><span dir="rtl">اردو</span><span>हिंदी</span><span dir="rtl">العربية</span><span>Español</span></div>`,
+  tl: `<div class="wa-tl"><div class="wa-wave">${Array.from({length: 26}, (_, i) => `<i style="height:${18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%"></i>`).join("")}<span class="wa-sel"></span></div><b class="wa-pause">${ic("pause")}Pause AI</b></div>`,
+  ask: `<div class="wa-ask"><span>${ic("bulb")}the moment he talks about his dad</span><b>${ic("bulb")}Tell AI</b></div>`,
+  kits: `<div class="wa-phones"><i class="wa-ph"><b class="wa-hook t1">NO WAY</b></i><i class="wa-ph mid fill"><b class="wa-hook t2">HE DID IT</b><b class="wa-cap b">INSANE</b></i><i class="wa-ph"><b class="wa-hook t3">wait…</b></i></div>`,
+  trim: `<div class="wa-trim"><div class="wa-strip">${Array.from({length: 6}, () => "<i></i>").join("")}<span class="wa-cut"><i></i><i></i></span></div><b>Ready in 2 s</b></div>`,
+  auto: `<div class="wa-auto"><span class="on">Auto</span><span>Bounce</span><span>Clean</span><span>Hype</span></div>`,
 };
 const updRows = () => wnList().map(x => x.art
-  ? `<div class="wn-big"><div class="wn-art ${x.art}">${WN_ART[x.art] || ""}</div><div class="wn-big-t"><h3><span class="wn-ic">${ic(x.ic)}</span>${esc(x.t)}${x.tag ? `<em>${esc(x.tag)}</em>` : ""}</h3><p>${esc(x.d)}</p></div></div>`
+  ? `<div class="wn-big"><div class="wn-art ${x.art}">${typeof WN_ART[x.art] === "function" ? WN_ART[x.art]() : WN_ART[x.art] || ""}</div><div class="wn-big-t"><h3><span class="wn-ic">${ic(x.ic)}</span>${esc(x.t)}${x.tag ? `<em>${esc(x.tag)}</em>` : ""}</h3><p>${esc(x.d)}</p></div></div>`
   : `<div class="wn-tile"><span class="wn-ic">${ic(x.ic)}</span><div><h3>${esc(x.t)}${x.tag ? `<em>${esc(x.tag)}</em>` : ""}</h3><p>${esc(x.d)}</p></div></div>`).join("");
 // the pills above the Home heading: GTA live now, and connecting a posting account
 const updCard = () => {
@@ -3122,7 +3272,7 @@ function whatsNewOnce(force, after) {   // the pop-up, once per release; `after`
   if (!force) { try { if (localStorage.getItem("wn_seen") === WN_VER) return then(); } catch { return then(); } }
   const d = $("#formdlg"); if (d.open) return;
   d.innerHTML = `<form method="dialog" class="dlg wn-dlg"><div class="wn-hero"><span class="wn-k">${ic("bolt")}${esc(WN_TITLE)}</span><h2>What's new in PeakCut</h2>
-      <p>Your clips, your look: ${wnList().length} big new things.</p><button class="wn-x" value="ok" aria-label="Close">${ic("x")}</button></div>
+      <p>${wnList().length} big new things.</p><button class="wn-x" value="ok" aria-label="Close">${ic("x")}</button></div>
     <div class="wn-body"><div class="wn-grid">${updRows()}</div></div>
     <div class="dlg-foot wn-foot"><button class="btn ghost sm" value="see">See all on one page ${ic("arrowr")}</button><button class="btn primary" value="ok" autofocus>Got it</button></div></form>`;
   d.onclose = () => { if (d.open) return; const v = d.returnValue; d.innerHTML = ""; try { localStorage.setItem("wn_seen", WN_VER); } catch {}
@@ -3381,7 +3531,7 @@ function campPage(e, u) {
         ${step(4, "Small text", "Optional. A handle or a line under the big text.", `<input class="cpg-in" data-mcf="overlay_text" data-key="${k}" maxlength="60" value="${esc(e.overlay_text)}" placeholder="@brand · link in bio">`, !!e.overlay_text)}
         ${step(5, "Auto-post", "Optional. Clips made for this campaign post themselves.", cpgAuto(e), !!e.autopost?.on)}
         <details class="cpg-adv"><summary>${ic("sliders")}Clip settings<span>${r.min_len}–${r.max_len} s · up to ${r.max_clips} a video</span></summary>
-          <div class="cpg-nums">${num("min_len", "Shortest", "s", 5, 120)}${num("max_len", "Longest", "s", 10, 180)}${num("max_clips", "Per video", "clips", 1, 20)}${num("live_per_hour", "Per hour live", "clips", 1, 60)}${num("min_score", "Lowest score", "", 0, 100)}</div>
+          <div class="cpg-nums">${num("min_len", "Shortest", "s", 5, 120)}${num("max_len", "Longest", "s", 10, 180)}${num("max_clips", "Per video", "clips", 1, 50)}${num("live_per_hour", "Per hour live", "clips", 1, 60)}${num("min_score", "Lowest score", "", 0, 100)}</div>
           <label class="cpg-row cpg-focus"><span>Look for</span><textarea class="cpg-in" data-mcr="focus" data-key="${k}" rows="2" maxlength="300" placeholder="e.g. clutch plays and big reactions">${esc(r.focus)}</textarea></label>
         </details>
         <div class="cpg-bar" id="cpgbar"${S.cpg[e.key] ? "" : " hidden"}><span>You have unsaved changes</span><button class="btn sm ghost" data-act="cpgundo" data-key="${k}">Discard</button><button class="btn primary" data-act="cpgsave" data-key="${k}">${ic("check")}Save changes</button></div>
@@ -3609,7 +3759,7 @@ function setTab(t) {
 function drawAdd(variant) {
   const c = creator(), cr = c ? campRules(c, camps(c).find(e => e.key === c.campaign_use)) : null;     // the campaign in use sets the starting options
   $("#add").innerHTML = `<form class="composer ${variant === "hero" ? "big" : "compact"}" id="addform">
-    <div class="composer-input">${ic("link")}<input id="url" placeholder="Paste a YouTube, Twitch or Kick video link" autocomplete="off" aria-label="Video link"></div>
+    <div class="composer-input">${ic("link")}<input id="url" placeholder="Paste a video link: YouTube, Twitch, Kick, TikTok and more" autocomplete="off" aria-label="Video link"></div>
     <div class="att" id="att"><div><div class="att-in" id="attIn"></div></div></div>
     <div class="composer-bar">
       <button type="button" class="chip" data-act="pickfile" title="Upload a video file (or drop it here)">${ic("up")}Upload</button>
@@ -3621,23 +3771,23 @@ function drawAdd(variant) {
       <button class="btn primary" id="goBtn">${ic("scissors")}Make clips</button>
     </div>
     <p class="hq-note" id="hqnote" hidden>${ic("bolt")}This style zooms in, so its clips are fetched in high quality. They take a little longer.</p>
-    ${c ? "" : `<div class="composer-opts" inert><div class="og">
-      ${langSeg(c?.lang || "en")}
-      <div class="ob wide"><div class="ot">Clips</div><div class="nsteps">
-        ${stepper("o_max", "How many", cr?.max_clips ?? 6, 1, 20, 1, "")}
+    ${c ? "" : `<div class="composer-opts" inert><div class="og og6">
+      <div class="ob o3"><div class="ot">Clips</div><div class="nsteps">
+        ${stepper("o_max", "How many", cr?.max_clips ?? 6, 1, 50, 1, "")}
         ${stepper("o_min", "Shortest", cr?.min_len ?? 15, 5, 120, 5, "s")}
         ${stepper("o_maxlen", "Longest", cr?.max_len ?? 60, 10, 180, 5, "s")}
       </div></div>
-      <div class="ob wide"><label class="f"><span class="ot" style="margin:0">Big text on every clip <span style="font-weight:400">(optional)</span></span>
+      ${langSeg(c?.lang || "en")}
+      <div class="ob o3"><label class="f"><span class="ot" style="margin:0">Big text on every clip <span style="font-weight:400">(optional)</span></span>
         <input id="o_hook" maxlength="60" autocomplete="off" value="${esc(c?.hook_text || "")}" placeholder="Left empty, the AI writes a different one for each clip" aria-label="Big text on every clip"></label></div>
-      <div class="ob wide"><label class="f"><span class="ot" style="margin:0">Description for every clip <span style="font-weight:400">(optional)</span></span>
-        <textarea id="o_desc" rows="3" maxlength="2000" placeholder="Left empty, the AI writes a different one for each clip. Write it once here and it is the description of every clip, exactly as typed." aria-label="Description for every clip">${esc(c?.description_text || "")}</textarea></label></div>
-      <div class="ob"><div class="ot cap-head"><span>Captions</span>
+      <div class="ob o3"><label class="f"><span class="ot" style="margin:0">Description for every clip <span style="font-weight:400">(optional)</span></span>
+        <textarea id="o_desc" rows="1" maxlength="2000" placeholder="Left empty, the AI writes a different one for each clip. Write it once here and it is the description of every clip, exactly as typed." aria-label="Description for every clip">${esc(c?.description_text || "")}</textarea></label></div>
+      <div class="ob o2"><div class="ot cap-head"><span>Captions</span>
         <label><input type="checkbox" id="o_captions" data-caption-toggle checked>Generate captions</label></div></div>
-      <div class="ob"><div class="ot">Part of the video</div><div class="range">
+      <div class="ob o2"><div class="ot">Part of the video</div><div class="range">
         <label>From<input id="o_from" type="number" min="0" placeholder="start" aria-label="From minute">min</label>${ic("arrowr")}
         <label>To<input id="o_to" type="number" min="0" placeholder="end" aria-label="Up to minute">min</label></div></div>
-      <div class="ob"><div class="ot">Caption language</div><label class="lang-sel">${ic("chat")}<select id="o_caplang" aria-label="Caption language">${langItems().map(x => `<option value="${esc(x.v)}">${esc(x.label)}</option>`).join("")}</select>${ic("caret")}</label></div>
+      <div class="ob o2"><div class="ot">Caption language</div><label class="lang-sel">${ic("bulb")}<select id="o_caplang" aria-label="Caption language">${langItems().map(x => `<option value="${esc(x.v)}">${esc(x.label)}</option>`).join("")}</select>${ic("caret")}</label></div>
     </div></div>`}</form>`;
   drawAtt(); hqNote();
 }
@@ -3781,11 +3931,17 @@ function attach(list) {
 function canGo(A = att()) { return !A.busy && (A.files.length > 0 || A.links.some(l => l.state === "ok")); }
 
 /* one row style for everything: picture on the left, name and details, state on the right */
-function rowHtml(A, {id, kind, thumb, len, title, sub, side, bar}) {
-  return `<div class="lp" data-row="${id}"><div class="th">${thumb}${len ? `<span class="du">${len}</span>` : ""}</div>
-    <div class="tx"><b title="${esc(title)}">${esc(title)}</b><span>${sub}</span></div>${side || ""}
+function rowHtml(A, {id, kind, thumb, len, title, sub, side, bar, ask}) {
+  const x = [...A.links, ...A.files].find(y => y.id === id), has = !!(ask || "").trim(), open = !!x?.askOpen;
+  const askBtn = ask == null ? "" : `<button type="button" class="ask-ic${has ? " on" : ""}" data-act="askopen" data-id="${id}"${A.busy ? " disabled" : ""}
+      aria-expanded="${open}" title="${has ? esc(ask) : "Tell the AI which moments to clip"}">${ic("bulb")}<span>Tell AI</span></button>`;
+  const askRow = ask == null ? "" : `<div class="lp-askw${open ? " open" : ""}" data-askw="${id}"><div><label class="lp-ask">
+      <input data-ask="${id}" maxlength="300" value="${esc(ask)}"${A.busy ? " disabled" : ""}${open ? "" : ' tabindex="-1"'}
+      placeholder="Which moments should the AI clip? e.g. make a clip of the moment he talks about his dad" aria-label="Tell the AI which moments to clip"></label></div></div>`;
+  return `<div class="lp${ask == null ? "" : " has-ask"}" data-row="${id}"><div class="th">${thumb}${len ? `<span class="du">${len}</span>` : ""}</div>
+    <div class="tx"><b title="${esc(title)}">${esc(title)}</b><span>${sub}</span></div>${askBtn}${side || ""}
     ${A.busy ? "" : `<button type="button" class="rm" data-rm="${kind}" data-id="${id}" aria-label="Remove ${esc(title)}">${ic("x")}</button>`}
-    ${bar != null ? `<i class="pbar" style="width:${bar}%"></i>` : ""}</div>`;
+    ${askRow}${bar != null ? `<i class="pbar" style="width:${bar}%"></i>` : ""}</div>`;
 }
 function drawAtt() {
   const box = $("#attIn"); if (!box) return;
@@ -3799,27 +3955,30 @@ function drawAtt() {
     const i = l.info;
     return rowHtml(A, {id: l.id, kind: "link", thumb: i.thumb ? `<img src="${i.thumb}" alt="">` : "", len: i.duration && !i.is_live ? fmtLen(i.duration) : "",
       title: i.title, sub: esc(i.uploader || "Video link"),
-      side: l.sending ? `<span class="ok up">Sending</span>` : i.is_live ? `<span class="ok live"><i></i>Live now</span>` : `<span class="ok">${ic("check")}Ready</span>`});
+      side: l.sending ? `<span class="ok up">Sending</span>` : i.is_live ? `<span class="ok live"><i></i>Live now</span>` : `<span class="ok">${ic("check")}Ready</span>`,
+      ask: i.is_live ? null : l.ask || ""});
   }).join("");
   h += A.files.map(f => rowHtml(A, {id: f.id, kind: "file", thumb: `<video src="${f.src}#t=1" muted preload="metadata" playsinline></video>`,
     len: f.dur ? fmtLen(f.dur) : "", title: f.file.name,
     sub: f.state === "error" ? `<em>${esc(f.err)}</em>` : fmtSize(f.file.size) + " · uploaded file",
     side: f.state === "up" ? `<span class="ok up">${f.pct < 100 ? f.pct + "%" : "Starting"}</span>` : f.state === "error" ? "" : `<span class="ok">${ic("check")}Ready</span>`,
-    bar: f.state === "up" ? f.pct : null})).join("");
+    bar: f.state === "up" ? f.pct : null, ask: f.state === "error" ? null : f.ask || ""})).join("");
   const n = batchUsed(A);
   if (n && !A.busy && n < batchMax())
     h += `<button type="button" class="addrow" data-act="addmore">${ic("plus")}Add another video<span>${n} of ${batchMax()}</span></button>`;
   // compare with what was last built, not box.innerHTML: the browser writes attributes back differently
   // (muted -> muted=""), so that check always failed and every redraw rebuilt the video previews
   if (box._built !== h) {
+    const typing = document.activeElement?.dataset?.ask, sel = typing ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
     box._built = h; box.innerHTML = h;
+    if (typing) { const i = box.querySelector(`[data-ask="${typing}"]`); if (i) { i.focus(); try { i.setSelectionRange(...sel); } catch {} } }
     box.querySelectorAll("video").forEach(v => v.addEventListener("loadedmetadata", () => {
       const f = att().files.find(x => x.id === v.closest(".lp").dataset.row);
       if (f && !f.dur) { f.dur = v.duration; const th = v.parentElement; if (!th.querySelector(".du")) th.insertAdjacentHTML("beforeend", `<span class="du">${fmtLen(f.dur)}</span>`); }
     }, {once: true}));
   }
   $("#att")?.classList.toggle("has", !!h);
-  const u = $("#url"); if (u) u.placeholder = A.links.length || A.files.length ? "Paste another link" : "Paste a YouTube, Twitch or Kick video link";
+  const u = $("#url"); if (u) u.placeholder = A.links.length || A.files.length ? "Paste another link" : "Paste a video link: YouTube, Twitch, Kick, TikTok and more";
   const b = $("#goBtn");
   if (b) { b.disabled = A.busy;
     const k = A.files.length + A.links.filter(l => l.state === "ok").length;
@@ -4013,14 +4172,14 @@ async function makeClipsRun() {
   };
   for (const {l, ph} of links2) {
     l.sending = true; drawAtt();
-    try { const j = await send("/api/jobs", {url: l.url, options: opts, creator: who}); l.state = "done"; started++; done(ph, j); }
+    try { const j = await send("/api/jobs", {url: l.url, options: {...opts, ...(l.ask?.trim() ? {ask: l.ask.trim()} : {})}, creator: who}); l.state = "done"; started++; done(ph, j); }
     catch (e) { l.state = "bad"; l.msg = e.message; failed++; done(ph); }
     l.sending = false; drawAtt();
   }
   for (const {f, ph} of files2) {
     f.state = "up"; f.pct = 0; drawAtt();
     const up = setInterval(() => { ph.progress = Math.max(0.01, (f.pct || 0) / 100 * 0.08); ph.stage = `Uploading ${Math.round(f.pct || 0)}%`; }, 300);
-    try { await sendFile(f, who, opts); f.state = "done"; started++; clearInterval(up); ph.stage = "Starting"; await tick(); done(ph); }
+    try { await sendFile(f, who, {...opts, ...(f.ask?.trim() ? {ask: f.ask.trim()} : {})}); f.state = "done"; started++; clearInterval(up); ph.stage = "Starting"; await tick(); done(ph); }
     catch (e) { clearInterval(up); f.state = "error"; f.err = e.message; failed++; done(ph); }
     drawAtt();
   }
@@ -4046,13 +4205,41 @@ function postPills(c) {
     return p.url ? `<a class="pill ${cls}" href="${esc(p.url)}" target="_blank" rel="noopener">${txt}</a>` : `<span class="pill ${cls}" title="${esc(p.error || "")}">${txt}</span>`;
   }).join("");
 }
-function clipWhere(c, full) {      // where a clip went; `full` (the clip window) also says what went wrong and offers to retry
+const platOf = k => APPS_BAR[k] || PLAT_MORE[k];
+function accPick(accs, attr, on) {      // the accounts to post to: a row each, with Select all when there are several
+  return `<div class="apk"><div class="apk-h"><span>Post to</span>${accs.length > 1 ? `<button type="button" data-apkall>${accs.every(on) ? "Clear" : "Select all"}</button>` : ""}</div>
+    <div class="apk-l">${accs.map(a => `<label class="apk-r"><input type="checkbox" ${attr} value="${esc(a.id)}"${on(a) ? " checked" : ""}>${schPlat(a.platform)}<span class="apk-t"><b>${esc(a.name)}</b><small>${esc(platOf(a.platform)?.[0] || a.platform)}</small></span><i class="apk-ck">${ic("check")}</i></label>`).join("")}</div></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest?.("[data-apkall]"); if (!b) return;
+  const all = $$(".apk-r input", b.closest(".apk")), to = !all.every(i => i.checked);
+  all.forEach(i => { if (i.checked !== to) { i.checked = to; i.dispatchEvent(new Event("change", {bubbles: true})); } });
+});
+document.addEventListener("change", e => {
+  const box = e.target.closest?.(".apk"), b = box && $("[data-apkall]", box);
+  if (b) b.textContent = $$(".apk-r input", box).every(i => i.checked) ? "Clear" : "Select all";
+});
+function clipSum(ps, a) {      // a clip going to several accounts: one row on its card, the clip window has each of them
+  const n = ps.length, soon = Date.now() + 5000, is = f => ps.filter(f).length;
+  const ok = is(p => p.status === "posted"), bad = is(p => p.status === "failed");
+  const wait = ps.filter(p => p.status === "scheduled" && (p.due_at || 0) * 1000 > soon), retry = wait.filter(p => p.error).length;
+  const [k, t, s] = n - ok - bad - wait.length > 0 ? ["run", "Posting…", ok ? `${ok} of ${n} done` : `${n} accounts`]
+    : bad ? ["bad", bad === n ? "Failed" : `${bad} failed`, ok ? `${ok} posted` : `${n} accounts`]
+    : retry ? ["warn", "Trying again", `${retry} of ${n}`]
+    : wait.length ? ["wait", "Scheduled", clock(Math.min(...wait.map(p => p.due_at)))]
+    : ["ok", "Posted", `${n} accounts`];
+  const pf = [...new Set(ps.map(p => p.platform))];
+  return `<button type="button" class="cw-sum ${k}" data-act="openclip" ${a} title="See each account">
+    <span class="cw-ics">${pf.slice(0, 5).map(x => schPlat(x)).join("")}</span><span class="cw-t"><b>${t}</b><small>${esc(s)}</small></span>${k === "run" ? `<i class="cw-spin"></i>` : ""}</button>`;
+}
+function clipWhere(c, full, a) {      // where a clip went; `full` (the clip window) also says what went wrong and offers to retry
   const ps = Object.entries(c.posts || {}).map(([id, p]) => ({...p, id})).filter(p => p.status !== "cancelled").sort((a, b) => (a.due_at || 0) - (b.due_at || 0));
   if (!ps.length) return `<div class="cw none">${ic("send")}<span>Not posted yet</span></div>`;
+  if (!full && ps.length > 1) return clipSum(ps, a);
   return `<div class="cw">${ps.map(p => {
     const due = p.status === "scheduled" && (p.due_at || 0) * 1000 <= Date.now() + 5000;     // "now", or its time has come: going out
     const retry = p.status === "scheduled" && p.error && !due;                              // it failed and tries again by itself
-    const [k, l] = p.status === "posted" ? ["ok", "Posted"] : p.status === "failed" ? ["bad", "Failed"] : p.status === "posting" && p.processing ? ["run", "Processing on YouTube…"] : p.status === "posting" || due ? ["run", "Posting…"]
+    const [k, l] = p.status === "posted" ? ["ok", p.draft ? "In your TikTok drafts" : "Posted"] : p.status === "failed" ? ["bad", "Failed"] : p.status === "posting" && p.processing ? ["run", `Processing on ${platOf(p.platform)?.[0] || "the platform"}…`] : p.status === "posting" || due ? ["run", "Posting…"]
       : retry ? ["warn", `Failed · retry ${clock(p.due_at)}`] : ["wait", `${clock(p.due_at)}`];
     const inner = `${schPlat(p.platform)}<span class="cw-a">${esc(p.account_name)}</span><span class="cw-s ${k}">${k === "run" ? `<i class="cw-spin"></i>` : ""}${esc(l)}</span>${p.url ? ic("upright") : ""}`;
     const row = p.url ? `<a class="cw-r ${k}" href="${esc(p.url)}" target="_blank" rel="noopener" title="Open on ${esc(APPS_BAR[p.platform]?.[0] || "")}">${inner}</a>`
@@ -4066,7 +4253,7 @@ function clipWhere(c, full) {      // where a clip went; `full` (the clip window
 const clipDots = c => {
   const by = {}, rank = {posted: 3, posting: 2, scheduled: 2, failed: 1};
   Object.values(c.posts || {}).filter(p => p.status !== "cancelled").forEach(p => { if (!by[p.platform] || (rank[p.status] || 0) > (rank[by[p.platform].status] || 0)) by[p.platform] = p; });
-  const ps = Object.values(by); if (!ps.length) return "";
+  const ps = Object.values(by); if (!ps.length || Object.values(c.posts).filter(p => p.status !== "cancelled").length > 1) return "";   // several: the card's own row shows them
   return `<span class="cdots">${ps.map(p => `<span class="cpb ${p.status === "posted" ? "ok" : p.status === "failed" ? "bad" : "wait"}" title="${esc(`${APPS_BAR[p.platform]?.[0] || ""} · ${p.status}`)}">${schPlat(p.platform)}</span>`).join("")}</span>`; };
 function clipHtml(j, c) {
   const m = `/media/${j.id}/`, a = `data-j="${j.id}" data-c="${esc(c.id)}"`;
@@ -4079,7 +4266,7 @@ function clipHtml(j, c) {
       <span class="badge l ${scoreCls(c.score)}" title="${c.score ? "AI score" : "Made by hand"}">${c.score ? `Score ${c.score}` : "By hand"}</span><span class="badge r">${fmt(c.end - c.start)}</span>${clipDots(c)}</button>
     <div class="clip-body">
       <div class="ttl2" title="${esc(c.title || c.hook || "")}">${esc(c.title || c.hook || "Untitled clip")}</div>
-      ${c.status === "done" ? clipWhere(c) : ""}
+      ${c.status === "done" ? clipWhere(c, false, a) : ""}
       <div class="clip-foot">
         ${busyClip ? "" : `<label class="selck" title="Select this clip"><input type="checkbox" data-sel="${key}" ${sel().has(key) ? "checked" : ""} aria-label="Select this clip"></label>`}
         ${c.status === "done" ? `<a class="btn sm icon ghost" href="${m}${esc(c.file)}?download=1" title="Download" aria-label="Download">${ic("down")}</a>` : ""}
@@ -4122,7 +4309,7 @@ const liveOf = j => j.live || {elapsed:0, lines:[], level:[], chat:null, checks:
 function liveShell(j) {
   const L = liveOf(j), ce = campOf(j);
   return [j.id, j.title, j.source.name, j.uploader, j.stage, j.error, ce ? ce.key + ce.color + ce.name : "", L.every_min, L.review_min, L.every_min === 0 ? [!!L.auto?.warming, !!L.auto?.waiting, L.auto?.spikes] : "",
-    !!L.chat, !!L.pending_clips].join("|");
+    !!L.chat, !!L.pending_clips, !!L.ai_paused].join("|");
 }
 function liveRender(top, j) {
   const key = liveShell(j);
@@ -4144,7 +4331,241 @@ function liveFill(top, j) {
   if (L.chat) sparkFill(top.querySelector('[data-l="chat"]'), L.chat, 0, Math.max(4, ...L.chat));
   put(top.querySelector('[data-l="verdicts"]'), (L.verdicts || []).length ? L.verdicts.slice(0, 4).map(v => `<div>${fmt(v.t)} · ${v.transcript != null ? (v.trigger === "Buffered review" ? "score " : "words ") + v.transcript : ""}${v.reaction != null ? " · reaction " + v.reaction : ""} · <span class="sub">${esc(v.result)}</span></div>`).join("") : `<div class='sub'>${L.review_min ? `First review after ${L.review_min} minutes of stream.` : "First check soon…"}</div>`);
   put(top.querySelector('[data-l="said"]'), (L.lines || []).length ? L.lines.map(x => `<div>${esc(x)}</div>`).join("") : "<div>Listening…</div>");
+  ltlDraw(top, j);
 }
+// ---------------- Clip it yourself: a finished video's timeline, folded under it. Its pictures, its clips (click one to
+// see it), the parts no longer kept greyed out. Drag on it to mark a part (a click marks 30 s), drag the ends or the
+// part to fine-tune, then Clip this. The bar under it shows the mark, a heading of your own and what is said in it.
+S.vtl ||= {};
+const VT = {};
+const vtlS = jid => S.vtl[jid] ||= {open: false, a: null, b: null, z: 1, off: 0, hook: ""};
+const vtlShows = j => j.kind !== "live" && j.status === "done" && Number(j.duration) > 0 && (!j.video_deleted || (j.kept?.parts || []).length);
+const vtlKeptAt = (j, t) => !j.kept || j.kept.whole || (j.kept.parts || []).some(([a, b]) => a - 0.5 <= t && t <= b + 0.5);
+function vtlWin(jid) {
+  const j = VT[jid], st = vtlS(jid), D = Number(j?.duration) || 1, zMax = Math.max(1, D / 40);
+  st.z = Math.min(zMax, Math.max(1, st.z)); const span = D / st.z;
+  st.off = Math.max(0, Math.min(D - span, st.off));
+  return {D, span, from: st.off, to: st.off + span, zMax};
+}
+function vtlZoom(jid, z, at) {           // `at` (seconds) stays where it is on screen; default: the mark, else the middle
+  const st = vtlS(jid), w = vtlWin(jid), t = at ?? (st.a != null ? (st.a + st.b) / 2 : w.from + w.span / 2), f = (t - w.from) / w.span;
+  st.z = z; const w2 = vtlWin(jid); st.off = t - f * w2.span; vtlWin(jid);
+}
+function vtlPic(jid, t) {                // [url, x, y, w, h] of moment t's small picture in the mosaics, or null
+  const sb = vtlS(jid).sb || VT[jid]?.sb; if (!sb?.n) return null;
+  const per = sb.rows * sb.cols, k = Math.max(0, Math.floor(t * sb.fps)), i = Math.floor(k / per);
+  if (i >= sb.n) return null;
+  const r = k % per;
+  return [`/api/jobs/${encodeURIComponent(jid)}/sb/${i}.jpg`, (r % sb.cols) * sb.w, Math.floor(r / sb.cols) * sb.h, sb.w, sb.h];
+}
+function vtlBg(p, W, H, cols, rows) {    // a mosaic picture filling a W x H box (cropped to the middle)
+  if (!p) return "";
+  const k = Math.max(W / p[3], H / p[4]), dx = (W - p[3] * k) / 2, dy = (H - p[4] * k) / 2;
+  return `background-image:url('${p[0]}');background-size:${cols * p[3] * k}px ${rows * p[4] * k}px;background-position:${dx - p[1] * k}px ${dy - p[2] * k}px`;
+}
+function vtlKeepHtml(j) {
+  const k = j.kept || {};
+  if (!k.whole) return `<span class="vtl-keep">${ic("clock")}Only the parts around your clips are kept</span>`;
+  const del = `<button type="button" data-act="vtldrop" data-j="${esc(j.id)}">${k.until ? "Delete it now" : "Delete it, keep the clips"}</button>`;
+  if (k.here && k.until) return `<span class="vtl-keep" title="Your clips stay, with a few seconds around each. After that, only those parts can be clipped.">${ic("clock")}Full video deleted in <b class="vtl-cd" data-cd="${k.until}">${vtlLeft(k.until)}</b> · ${del}</span>`;
+  if (k.here) return `<span class="vtl-keep">${ic("clock")}${k.tidy ? "Full video kept for now" : "Full video kept"}${j.clips.length ? ` · ${del}` : ""}</span>`;
+  return "";
+}
+function vtlLeft(until) {               // "23:59:03" under a day, "6 d 4 h" above
+  const s = Math.max(0, Math.floor(until - Date.now() / 1000)), dd = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return dd ? `${dd} d ${h} h` : `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`;
+}
+setInterval(() => $$(".vtl-cd[data-cd]").forEach(el => { const t = vtlLeft(Number(el.dataset.cd)); if (el.textContent !== t) el.textContent = t; }), 1000);
+function vtlRender(w, j) {
+  if (!vtlShows(j)) { if (w.innerHTML) w.innerHTML = ""; w.classList.remove("open"); return; }
+  const st = vtlS(j.id);
+  VT[j.id] = j;
+  w.classList.toggle("open", st.open);
+  if (!st.open && !w.firstElementChild) return;            // built the first time it is opened
+  if (!w.firstElementChild) {
+    w.innerHTML = `<div><div class="vtl" data-vtl="${esc(j.id)}">
+      <div class="vtl-top"><b>Timeline</b><span class="vtl-hint">Drag to mark a clip · click a clip to see it</span><span class="grow"></span><span data-v="keep"></span>
+        <span class="vtl-zoom" data-v="zoom"><button type="button" data-act="vtlzoom" data-j="${esc(j.id)}" data-z="0" aria-label="Zoom out" title="Zoom out">−</button><button type="button" data-act="vtlzoom" data-j="${esc(j.id)}" data-z="1" aria-label="Zoom in" title="Zoom in (or Ctrl + scroll)">+</button></span></div>
+      <div class="vtl-wrapbox"><div class="vtl-tip" hidden><span></span><b></b></div>
+        <div class="vtl-box"><div class="vtl-strip"></div><div data-v="gone"></div><div data-v="clips"></div><div class="vtl-sel" hidden><i class="a" data-h="a"></i><i class="b" data-h="b"></i></div></div></div>
+      <div class="vtl-ticks"></div><div data-v="bar"></div></div></div>`;
+    if (!j.sb && !st.sbAsk) {          // its pictures, made once from the video while it is here
+      st.sbAsk = true;
+      send(`/api/jobs/${encodeURIComponent(j.id)}/sb`, {}).then(r => { if (r.sb?.n) { st.sb = r.sb; st.sig = ""; vtlDraw(j.id); } }).catch(() => {});
+    }
+  }
+  const ke = w.querySelector('[data-v="keep"]'), kh = vtlKeepHtml(j);
+  if (ke.dataset.h !== kh) { ke.dataset.h = kh; ke.innerHTML = kh; }
+  vtlDraw(j.id);
+}
+function vtlDraw(jid) {
+  const box = $(`[data-vtl="${CSS.escape(jid)}"]`), j = VT[jid]; if (!box || !j) return;
+  const st = vtlS(jid), w = vtlWin(jid), X = t => ((t - w.from) / w.span * 100).toFixed(3) + "%", bx = box.querySelector(".vtl-box");
+  box.querySelector('[data-v="zoom"]').hidden = w.D < 120;
+  const W = bx.clientWidth || 800, n = Math.max(4, Math.min(16, Math.round(W / 110)));
+  const sb = st.sb || j.sb, sig = [w.from.toFixed(2), w.span.toFixed(2), n, !!sb?.n].join("|");
+  if (st.sig !== sig) {                // the pictures and the times under them: only when the view moves
+    st.sig = sig;
+    box.querySelector(".vtl-strip").innerHTML = Array.from({length: n}, (_, i) =>
+      `<span style="${vtlBg(vtlPic(jid, w.from + w.span * (i + 0.5) / n), W / n, 68, sb?.cols || 5, sb?.rows || 5)}"></span>`).join("");
+    const m = Math.max(3, Math.min(8, Math.round(W / 150)));
+    box.querySelector(".vtl-ticks").innerHTML = Array.from({length: m + 1}, (_, i) => `<span style="left:${(i / m * 100).toFixed(2)}%">${fmt(w.from + w.span * i / m)}</span>`).join("");
+  }
+  const inView = (a, b) => b > w.from && a < w.to;
+  const clips = j.clips.filter(c => c.status !== "error" && c.status !== "dropped" && inView(c.start, c.end));
+  put(box.querySelector('[data-v="clips"]'), clips.map(c => `<div class="vtl-clip" data-c="${esc(c.id)}" style="left:${X(c.start)};width:${((c.end - c.start) / w.span * 100).toFixed(3)}%" title="${esc(c.title || c.hook || "")}"><span>${esc(c.id.replace(/\D/g, "").replace(/^0+(?=\d)/, ""))}</span></div>`).join(""));
+  let gone = "";
+  if (j.kept && !j.kept.whole) {       // the parts no longer kept: greyed, and can't be marked
+    let t = 0;
+    for (const [a, b] of [...(j.kept.parts || []), [w.D, w.D]]) {
+      const l = Math.max(t, w.from), r = Math.min(a, w.to);
+      if (r > l) gone += `<div class="vtl-gone" style="left:${X(l)};width:${((r - l) / w.span * 100).toFixed(3)}%"></div>`;
+      t = Math.max(t, b);
+    }
+  }
+  put(box.querySelector('[data-v="gone"]'), gone);
+  const sel = box.querySelector(".vtl-sel");
+  sel.hidden = st.a == null;
+  if (st.a != null) { sel.style.left = X(st.a); sel.style.width = ((st.b - st.a) / w.span * 100).toFixed(3) + "%"; }
+  vtlBar(jid);
+}
+function vtlBar(jid) {
+  const box = $(`[data-vtl="${CSS.escape(jid)}"]`), st = vtlS(jid); if (!box) return;
+  const el = box.querySelector('[data-v="bar"]');
+  if (st.a == null) { if (el.innerHTML) el.innerHTML = ""; return; }
+  const len = st.b - st.a, bad = len < 3 ? " (at least 3 s)" : len > 180 ? " (3 min at most)" : "";
+  const len_ = `<b>${fmt(st.a)} → ${fmt(st.b)}</b> · ${Math.round(len)} s${bad ? `<em>${bad}</em>` : ""}`;
+  if (!el.firstElementChild) {
+    el.innerHTML = `<div class="vtl-bar"><span class="len"></span>
+      <input maxlength="80" placeholder="Heading (optional: the AI writes one)" aria-label="Heading for this clip" data-vhook="${esc(jid)}" value="${esc(st.hook)}">
+      <button type="button" class="btn sm ghost" data-act="vtlclear" data-j="${esc(jid)}">Clear</button>
+      <button type="button" class="btn sm primary" data-act="vtlclip" data-j="${esc(jid)}">${ic("scissors")}Clip this</button>
+      <p class="vtl-said"></p></div>`;
+  }
+  const l = el.querySelector(".len"); if (l.innerHTML !== len_) l.innerHTML = len_;
+  el.querySelector("[data-act=vtlclip]").disabled = !!bad;
+  const key = st.a.toFixed(1) + "|" + st.b.toFixed(1);
+  if (st.saidKey !== key) {            // what is said in the marked part, once the mark stops moving
+    st.saidKey = key; clearTimeout(st.saidT);
+    st.saidT = setTimeout(async () => {
+      try {
+        const r = await api(`/api/jobs/${encodeURIComponent(jid)}/said?a=${st.a.toFixed(2)}&b=${st.b.toFixed(2)}`);
+        const p = $(`[data-vtl="${CSS.escape(jid)}"] .vtl-said`); if (p && st.saidKey === key) p.textContent = r.text ? "“" + r.text + "”" : "Nothing is said in this part.";
+      } catch {}
+    }, 300);
+  }
+}
+async function vtlClip(jid) {
+  const st = vtlS(jid);
+  if (st.a == null) return;
+  await send(`/api/jobs/${encodeURIComponent(jid)}/range`, {start: st.a, end: st.b, hook: st.hook.trim()});
+  toast(`Making a clip of ${fmt(st.a)} – ${fmt(st.b)}. It appears with the others.`, "ok");
+  st.a = st.b = null; st.hook = ""; const el = $(`[data-vtl="${CSS.escape(jid)}"] [data-v="bar"]`); if (el) el.innerHTML = "";
+  vtlDraw(jid);
+}
+document.addEventListener("input", e => { const jid = e.target.dataset?.vhook; if (jid) vtlS(jid).hook = e.target.value; });
+document.addEventListener("pointerdown", e => {
+  const bx = e.target.closest?.(".vtl-box"); if (!bx || e.button) return;
+  const jid = bx.closest("[data-vtl]").dataset.vtl, j = VT[jid], st = vtlS(jid); if (!j) return;
+  const c = e.target.closest(".vtl-clip");
+  if (c && !e.target.closest(".vtl-sel")) {                  // a clip: show its card
+    const card = $(`[data-k="${CSS.escape(jid + ":" + c.dataset.c)}"]`);
+    if (card) { card.scrollIntoView({behavior: "smooth", block: "center"}); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1200); }
+    return;
+  }
+  const w = vtlWin(jid), r = bx.getBoundingClientRect(), at = ev => w.from + Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * w.span;
+  const h = e.target.dataset?.h, t0 = at(e), a0 = st.a, b0 = st.b, x0 = e.clientX;
+  const inside = !h && st.a != null && t0 >= st.a && t0 <= st.b && e.target.closest(".vtl-sel");
+  if (!h && !inside && !vtlKeptAt(j, t0)) return toast("That part of the video is no longer kept. Mark inside one of your clips.");
+  e.preventDefault();
+  let moved = false;
+  const move = ev => {
+    const t = at(ev); if (Math.abs(ev.clientX - x0) > 4) moved = true;
+    if (h === "a") st.a = Math.max(0, st.b - 180, Math.min(t, st.b - 3));
+    else if (h === "b") st.b = Math.min(w.D, st.a + 180, Math.max(t, st.a + 3));
+    else if (inside) { const d = Math.max(-a0, Math.min(w.D - b0, t - t0)); st.a = a0 + d; st.b = b0 + d; }
+    else if (moved) { st.a = Math.max(0, Math.min(t0, t)); st.b = Math.min(w.D, Math.max(t0, t)); if (st.b - st.a > 180) { if (t < t0) st.a = st.b - 180; else st.b = st.a + 180; } }
+    vtlDraw(jid);
+  };
+  const up = () => {
+    window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
+    if (!h && !inside && !moved) { st.a = Math.max(0, Math.min(w.D - 3, t0)); st.b = Math.min(w.D, st.a + 30); }   // a click: 30 s from there
+    else if (st.a != null && st.b - st.a < 3) st.b = Math.min(w.D, st.a + 3);
+    vtlDraw(jid);
+  };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+});
+document.addEventListener("pointermove", e => {                 // the picture and time under the pointer
+  const bx = e.target.closest?.(".vtl-box"), tips = $$(".vtl-tip");
+  if (!bx) { tips.forEach(t => t.hidden = true); return; }
+  const jid = bx.closest("[data-vtl]").dataset.vtl, w = vtlWin(jid), r = bx.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), t = w.from + f * w.span;
+  const tip = bx.parentElement.querySelector(".vtl-tip"), sb = vtlS(jid).sb || VT[jid]?.sb;
+  tip.hidden = false; tip.style.left = Math.max(74, Math.min(r.width - 74, f * r.width)) + "px";
+  tip.querySelector("span").style.cssText = vtlBg(vtlPic(jid, t), 144, 81, sb?.cols || 5, sb?.rows || 5);
+  tip.querySelector("span").hidden = !sb?.n;
+  tip.querySelector("b").textContent = fmt(t);
+});
+document.addEventListener("wheel", e => {                       // Ctrl + scroll zooms; scroll moves along when zoomed in
+  const bx = e.target.closest?.(".vtl-box"); if (!bx) return;
+  const jid = bx.closest("[data-vtl]").dataset.vtl, st = vtlS(jid), w = vtlWin(jid);
+  if (e.ctrlKey) { e.preventDefault(); const r = bx.getBoundingClientRect(); vtlZoom(jid, st.z * (e.deltaY < 0 ? 1.25 : 0.8), w.from + (e.clientX - r.left) / r.width * w.span); }
+  else if (st.z > 1 && Math.abs(e.deltaX || e.deltaY) > 0) { e.preventDefault(); st.off += (e.deltaX || e.deltaY) / 600 * w.span; vtlWin(jid); }
+  else return;
+  vtlDraw(jid);
+}, {passive: false});
+// ---------------- the live timeline: the last minutes' loudness, a part marked with two ends to drag, Clip this.
+// The marked part is kept per recording (on the recording's clock); untouched, it follows the live end (last 30 s).
+const LSEL = new Map();
+function ltlSel(j) {
+  let x = LSEL.get(j.id);
+  if (!x) { x = {zoom: 5, follow: true, a: 0, b: 0}; LSEL.set(j.id, x); }
+  return x;
+}
+function ltlWin(j) {             // [from, to] shown: the zoom's minutes up to now, never before what is kept
+  const L = liveOf(j), to = Number(L.tl_end) || Number(L.elapsed) || 0, x = ltlSel(j);
+  return [Math.max(Number(L.tl_from) || 0, to - x.zoom * 60, to - (L.tl_db || []).length), to];
+}
+function ltlDraw(top, j) {
+  const bar = top.querySelector('[data-l="tl"]'); if (!bar) return;
+  const L = liveOf(j), x = ltlSel(j), [from, to] = ltlWin(j), span = Math.max(1, to - from);
+  if (x.follow) { x.b = to; x.a = Math.max(from, to - 30); }
+  x.a = Math.max(from, Math.min(x.a, to - 3)); x.b = Math.min(to, Math.max(x.b, x.a + 3));
+  const db = L.tl_db || [], end = Number(L.tl_end) || db.length, n = Math.min(120, Math.ceil(span));
+  const wave = bar.querySelector(".ltl-wave"), bars = [];
+  for (let i = 0; i < n; i++) {
+    const t0 = from + span * i / n, t1 = from + span * (i + 1) / n;
+    let m = -60;
+    for (let t = Math.floor(t0); t < Math.max(t0 + 1, t1); t++) { const v = db[db.length - (end - t)]; if (v != null && v > m) m = v; }
+    bars.push(`<span style="height:${Math.max(4, Math.min(100, (m + 55) / 47 * 100)).toFixed(0)}%"></span>`);
+  }
+  const sig = bars.join("");
+  if (wave.dataset.sig !== sig) { wave.innerHTML = sig; wave.dataset.sig = sig; }
+  const sel = bar.querySelector(".ltl-sel");
+  sel.style.left = ((x.a - from) / span * 100) + "%"; sel.style.width = ((x.b - x.a) / span * 100) + "%";
+  const len = top.querySelector('[data-l="tlsel"]');
+  if (len) len.textContent = `${fmt(x.a)} – ${fmt(x.b)} · ${Math.round(x.b - x.a)} s`;
+}
+document.addEventListener("pointerdown", e => {
+  const bar = e.target.closest?.(".ltl-bar"); if (!bar) return;
+  const box = bar.closest("[data-ltl]"), j = S.jobs.find(v => v.id === box.dataset.ltl); if (!j) return;
+  const x = ltlSel(j), [from, to] = ltlWin(j), r = bar.getBoundingClientRect(), span = Math.max(1, to - from);
+  const at = ev => from + Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * span;
+  const h = e.target.dataset?.h, start = at(e), a0 = x.a, b0 = x.b;
+  const inside = !h && start >= x.a && start <= x.b;
+  if (!h && !inside) { x.a = Math.max(from, start - 15); x.b = Math.min(to, x.a + 30); }       // a click elsewhere: 30 s there
+  x.follow = false; e.preventDefault();
+  const card = box.closest(".livecard")?.parentElement || document;
+  const move = ev => {
+    const t = at(ev);
+    if (h === "a") x.a = Math.max(from, x.b - 180, Math.min(t, x.b - 3));
+    else if (h === "b") x.b = Math.min(to, x.a + 180, Math.max(t, x.a + 3));
+    else if (inside) { const d = Math.max(from - a0, Math.min(to - b0, t - start)); x.a = a0 + d; x.b = b0 + d; }
+    ltlDraw(card, j);
+  };
+  const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+  ltlDraw(card, j);
+});
 function liveHtml(j) {
   const L = liveOf(j);
   return `<div class="livecard">
@@ -4152,7 +4573,18 @@ function liveHtml(j) {
         <h3>${esc(j.title || j.source.name)}</h3><p class="sub">${esc(j.uploader)}${j.uploader ? " · " : ""}${esc(j.stage)}</p></div>
       <div class="lc-acts"><button class="btn primary" data-act="clipnow" data-j="${j.id}" data-s="30">${ic("scissors")}Clip last 30s</button>
         <button class="btn" data-act="clipnow" data-j="${j.id}" data-s="60">Last 60s</button>
+        <button class="btn" data-act="pauseai" data-j="${j.id}" data-on="${L.ai_paused ? 0 : 1}">${L.ai_paused ? "Resume AI" : "Pause AI"}</button>
         <button class="btn danger" data-act="stoplive" data-j="${j.id}">${ic("stop")}Stop</button></div></div>
+    ${L.ai_paused ? `<p class="sub lc-paused">AI checks are paused. The stream is still recorded, and you can clip it yourself.</p>` : ""}
+    <div class="ltl" data-ltl="${esc(j.id)}">
+      <div class="ltl-head"><b>Timeline</b><div class="seg" role="group" aria-label="How much to show">${[2, 5, 10].map(m => `<button type="button" data-act="ltlzoom" data-j="${esc(j.id)}" data-m="${m}" aria-pressed="${ltlSel(j).zoom === m}">${m} min</button>`).join("")}</div>
+        <span class="grow"></span><span class="ltl-len" data-l="tlsel"></span></div>
+      <div class="ltl-bar" data-l="tl"><div class="ltl-wave"></div><div class="ltl-sel"><i class="ltl-h a" data-h="a"></i><i class="ltl-h b" data-h="b"></i></div></div>
+      <div class="ltl-foot"><input class="ltl-hook" maxlength="80" placeholder="Heading (optional: the AI writes one)" aria-label="Heading for this clip">
+        <button type="button" class="btn sm" data-act="ltllive" data-j="${esc(j.id)}">Follow live</button>
+        <button type="button" class="btn sm primary" data-act="ltlclip" data-j="${esc(j.id)}">${ic("scissors")}Clip this</button></div></div>
+    <form class="lc-ask" data-ask="${esc(j.id)}"><label>${ic("bulb")}<span>Tell AI</span></label><input name="ask" maxlength="120" value="${esc(j.options?.ask || "")}" placeholder="What should the AI clip? e.g. every clutch play" aria-label="Tell the AI what to clip on this stream">
+      <button class="btn sm" type="submit">Save</button></form>
     <div class="stats"><div class="stat"><b data-l="el" data-lel="${esc(j.id)}">${fmt(L.elapsed)}</b><span>Recorded</span></div><div class="stat"><b data-l="buf"></b><span>Kept in buffer</span></div>
       <div class="stat">${L.review_min ? `<b>${L.review_min} min</b>` : everyPick(j.creator, L.every_min ?? 1)}<span>${L.review_min ? "Quality review every" : L.every_min === 0 ? (L.auto?.warming ? "AI checks: learning the stream" : L.auto?.waiting ? "AI checks: jump spotted, checking soon" : `AI checks on jumps · ${L.auto?.spikes || 0} so far`) : "AI checks every"}</span></div>
       <div class="stat"><b data-l="calls"></b><span data-l="callsub">AI calls</span></div><div class="stat"><b data-l="clips"></b><span>Clips so far</span></div>
@@ -4185,10 +4617,11 @@ function putClips(box, j, list) {
 function putJob(el, j) {
   const live = j.status === "live", ce = campOf(j);
   el.className = el.className.replace(/\s*\bcc(t|\d)\b/g, "") + (ce ? ` cct cc${ce.color}` : "");      // a light tint of its campaign's colour
-  if (!el.querySelector(":scope > .jtop")) { el.innerHTML = `<div class="jtop"></div><div class="grid"></div>`; cache.delete(el); }
+  if (!el.querySelector(":scope > .jtop")) { el.innerHTML = `<div class="jtop"></div><div class="vtlw"></div><div class="grid"></div>`; cache.delete(el); }
   const top = el.querySelector(":scope > .jtop");
   if (live) liveRender(top, j);           // drawn once; its numbers, bars and lines then change in place
   else { if (top.dataset.shell) { delete top.dataset.shell; LIVE_T.delete(j.id); } put(top, jobHtml(j)); }
+  const vw = el.querySelector(":scope > .vtlw"); vw.dataset.vtlw = j.id; vtlRender(vw, j);
   const g = el.querySelector(":scope > .grid"); g.classList.toggle("lgrid", live);
   putClips(g, j, live ? [...j.clips].reverse() : j.clips);
 }
@@ -4214,6 +4647,7 @@ function jobHtml(j) {
   const pic = j.thumbUrl ? `<img src="${esc(j.thumbUrl)}" alt="" loading="lazy">` : j.thumb ? `<img src="/media/${esc(j.id)}/thumb.jpg" alt="" loading="lazy">` : ic(j.source?.type === "file" ? "film" : "link");
   return `<div class="job-head"><div class="jt"><span class="jthumb">${pic}${j.duration ? `<span class="du">${fmt(j.duration)}</span>` : ""}</span><div style="min-width:0"><h3>${esc(j.title || j.source.name)}</h3><p class="sub">${campChip(campOf(j))}${j.video_deleted ? `<span class="pill">Video deleted · clips kept</span> ` : ""}${meta}</p></div></div>
       <div class="row" style="flex-wrap:nowrap;gap:4px">${busy ? "" : `
+        ${vtlShows(j) ? `<button class="btn sm ghost vtl-tg${vtlS(j.id).open ? " on" : ""}" data-act="vtltoggle" data-j="${j.id}" aria-expanded="${vtlS(j.id).open}" title="Mark a part of this video and make it a clip">${ic("scissors")}Clip it yourself<i class="chev"></i></button>` : ""}
         ${j.clips.some(c => c.status === "done") ? `<button class="btn sm icon ghost" data-act="dlall" data-j="${j.id}" title="Download all clips of this video" aria-label="Download all clips of this video">${ic("down")}</button>` : ""}
         <button class="btn sm icon ghost" data-act="deljob" data-j="${j.id}" title="Delete" aria-label="Delete this video and its clips">${ic("trash")}</button>
         <label class="selck" title="Select this video and its clips"><input type="checkbox" data-sel="j:${j.id}" ${sel().has("j:" + j.id) ? "checked" : ""} aria-label="Select this video"></label>`}</div></div>
@@ -4222,7 +4656,7 @@ function jobHtml(j) {
       ? `<div class="noclips"><span class="nc-ic">${ic("scissors")}</span><div><b>No clip-worthy moments found</b><span>The AI didn't rate any moment highly enough. Press Clip anyway and it looks again, closely, and makes clips from the best moments there are.</span></div>
           <button class="btn primary" data-act="clipanyway" data-j="${esc(j.id)}">${ic("scissors")}Clip anyway</button></div>`
       : j.status === "done" && !j.clips.length ? `<p class="sub">${esc(j.stage)}</p>` : ""}
-    ${j.error && isYtRefused(j) ? getVid(j) : j.error ? `<div class="err">${esc(j.error)}<button class="rep" data-act="report" data-ctx="${esc("Video failed: " + (j.title || j.source.name || "") + " | " + j.error)}">Report this</button></div>` : ""}${j.ai?.note ? `<p class="sub">${esc(j.ai.note)}</p>` : ""}`;
+    ${j.error && isYtRefused(j) ? getVid(j) : j.error ? `<div class="err">${esc(j.error)}<button class="rep" data-act="report" data-ctx="${esc("Video failed: " + (j.title || j.source.name || "") + " | " + j.error)}">Report this</button></div>` : ""}${j.ai?.note ? `<p class="sub">${esc(j.ai.note)}</p>` : ""}${j.options?.ask && j.kind !== "live" ? `<p class="sub">You told the AI: “${esc(j.options.ask)}”${j.ask_result === "none" ? ". Nothing in the video matched it, so these are its best moments." : ""}</p>` : ""}`;
 }
 /* ---- selecting several videos and clips: delete or download them together */
 const sel = () => (S.sel = S.sel || new Set());
@@ -4270,6 +4704,77 @@ function askTyped(title, text, mustType, okLabel) {
     d.onclose = () => res(d.returnValue === "yes" ? i.value.trim() : null); d.returnValue = "no"; d.showModal(); i.focus();
   });
 }
+// the tips this browser has had, each shown once
+const tipSeen = () => { try { return JSON.parse(localStorage.getItem("tips_seen") || "[]"); } catch { return []; } };
+function tipMark(id) {
+  try { localStorage.setItem("tips_seen", JSON.stringify([...new Set([...tipSeen(), id])])); } catch {}
+}
+// Once per account, on the first finished clip they see while no app is connected: a clip that has just been made
+// (others may still be being made), or one they already had. That clip is ringed, with a note beside it that it can be
+// published in one click.
+function tipPost(list) {
+  S.postTipList = list;
+  S.postTipT ||= setInterval(() => { if (!document.hidden && !S.postTipShown) tipPost(S.postTipList); }, 1200);   // its clip may only scroll into view later
+  if (S.postTipShown || !S.status || !S.accounts || $(".live-tip") || S.status.tour || $("#tour") || $("dialog[open]")) return;
+  if (postSoon() || S.accounts.length || tipSeen().includes("postclip")) return;
+  let cid = "", jid = "";
+  for (const j of list) {
+    const c = j.clips.find(c => c.status === "done" && !c.locked);
+    if (c) { jid = j.id; cid = c.id; break; }
+  }
+  if (!jid) return;
+  const card = () => $$(`.shot[data-c="${CSS.escape(cid)}"][data-j="${CSS.escape(jid)}"]`).map(e => e.closest(".clip")).find(e => e?.getBoundingClientRect().height) || null;
+  const r0 = card()?.getBoundingClientRect();
+  if (!r0 || r0.bottom < 120 || r0.top > innerHeight - 120) return;       // not on screen yet
+  S.postTipShown = true;
+  tipMark("postclip");
+  const t = document.createElement("div");
+  t.className = "live-tip post-tip"; t.setAttribute("role", "status");
+  t.innerHTML = `<div><span class="lt-nets" aria-hidden="true">${["tiktok", "instagram", "youtube", "linkedin", "twitter"].map(k => schPlat(k)).join("")}</span>
+    <b>Publish it in one click</b><p>Connect an app and post this clip straight from here. No description to write, no thumbnail to make, it's all set up.</p>
+    <button type="button" class="btn sm primary" data-lt="go">Connect an app</button></div><button type="button" class="lt-x" data-lt="x" aria-label="Close">${ic("x")}</button>`;
+  const off = () => { t.remove(); $$(".clip-tipped").forEach(e => e.classList.remove("clip-tipped")); };
+  t.onclick = e => {
+    const b = e.target.closest("[data-lt]"); if (!b) return;
+    off();
+    if (b.dataset.lt === "go") go("settings", "apps");
+  };
+  let gone = 0;
+  const follow = () => {
+    if (!t.isConnected) return off();
+    if (S.accounts.length) return off();
+    const el = card();
+    if (!el) {                                   // redrawn, or they left the page
+      gone ||= Date.now();
+      if (Date.now() - gone > 800) return off();
+      t.style.visibility = "hidden"; return requestAnimationFrame(follow);
+    }
+    gone = 0;
+    el.classList.add("clip-tipped");
+    const r = el.getBoundingClientRect(), W = 290, right = r.right + 14 + W < innerWidth - 8;
+    const side = innerWidth >= 860 && (right || r.left - W - 14 >= 8);
+    const w = Math.min(W, innerWidth - 16); t.style.width = w + "px";
+    const h = t.offsetHeight;
+    let at = "", left, top;
+    if (side) {
+      at = right ? "" : "lefty";
+      left = right ? r.right + 14 : r.left - W - 14;
+      top = Math.min(Math.max(8, r.top + Math.min(90, r.height / 3)), innerHeight - h - 8);
+      t.style.setProperty("--ay", Math.min(Math.max(12, r.top + Math.min(120, r.height / 2) - top), h - 24) + "px");
+    } else {
+      left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      t.style.setProperty("--ax", Math.min(Math.max(16, r.left + r.width / 2 - left - 10), w - 36) + "px");
+      if (r.bottom + 14 + h < innerHeight - 8) { at = "below"; top = r.bottom + 14; }
+      else if (r.top - 14 - h > 90) { at = "above"; top = r.top - 14 - h; }
+      else { at = "on"; top = Math.max(90, Math.min(r.bottom, innerHeight) - h - 12); }
+    }
+    for (const k of ["lefty", "below", "above", "on"]) t.classList.toggle(k, k === at);
+    t.style.left = left + "px"; t.style.top = top + "px";
+    t.style.visibility = r.bottom < 80 || r.top > innerHeight - 80 || $("dialog[open]") || $("#tour") ? "hidden" : "";
+    requestAnimationFrame(follow);
+  };
+  document.body.append(t); follow();
+}
 function drawJobs() {
   const root = $("#jobs"); if (!root) return;
   const cid = creatorId();
@@ -4293,6 +4798,7 @@ function drawJobs() {
     if (root.children[i] !== el) root.insertBefore(el, root.children[i] || null);
     putJob(el, j);
   });
+  tipPost(list);
 }
 
 /* ============================================================ creator pages */
@@ -4396,7 +4902,7 @@ function drawCampBar() {
     <button type="button" class="chip chip-ic cb-opt" data-act="cbopts" aria-expanded="${!!S.cbOpen}" title="Clip settings" aria-label="Clip settings">${ic("sliders")}</button></div>
     <div class="cb-panel"${S.cbOpen ? "" : " hidden"}><div class="og">
       <div class="ob wide"><div class="ot">Clips${cur ? ` · for ${esc(cur.name)}` : ""}</div><div class="nsteps">
-        ${stepper("cb_max", "How many", r.max_clips, 1, 20, 1, "")}${stepper("cb_min", "Shortest", r.min_len, 5, 120, 5, "s")}${stepper("cb_maxlen", "Longest", r.max_len, 10, 180, 5, "s")}</div></div>
+        ${stepper("cb_max", "How many", r.max_clips, 1, 50, 1, "")}${stepper("cb_min", "Shortest", r.min_len, 5, 120, 5, "s")}${stepper("cb_maxlen", "Longest", r.max_len, 10, 180, 5, "s")}</div></div>
       <div class="ob cb-save"><p class="help">${cur ? `Clip settings are kept on ${esc(cur.name)}, wherever it's used.` : `For all of ${esc(c.name)}'s new clips: recordings, links and uploads.`}</p>
         <button type="button" class="btn primary" data-act="cbsave">${ic("check")}Save</button></div>
     </div></div>`);
@@ -4481,7 +4987,7 @@ function campRow(c, e, open) {
         <span class="grow"></span>${t.made ? `<button class="btn sm" data-act="go" data-v="schedule">${ic("cal")}Plan posts</button>` : ""}${e.url ? `<a class="btn sm" href="${esc(e.url)}" target="_blank" rel="noopener">Submit links ${ic("upright")}</a>` : ""}`; })()}</div><div class="cmp-grid">
       <div class="cmp-side" data-prev="${k}">${campPreview(c, e)}</div>
       <div class="cmp-main">
-        <section class="cmp-sec"><h4>${ic("chat")}The brief</h4>
+        <section class="cmp-sec"><h4>${ic("bulb")}The brief</h4>
           <p class="cmp-text${e.brief ? "" : " none"}">${esc(e.brief || "No brief yet. Press Edit and paste what the campaign asks for.")}</p>
           ${e.id ? `<p class="cmp-line" data-more="${esc(e.id)}">${campMore(e.id)}</p>` : ""}</section>
         <section class="cmp-sec"><h4>${ic("eye")}How its clips look</h4>
@@ -4499,7 +5005,7 @@ function campRow(c, e, open) {
           <div class="cmp-two" style="margin-top:12px"><label class="f">Hashtags on its posts<input data-ck="${k}" data-f="hashtags" value="${esc(e.hashtags.map(t => "#" + t).join(" "))}" placeholder="#TheWeeknd #ad"></label>
             <div><span class="cmp-k">Colour on the Clips page</span><span class="cmp-colors" role="group" aria-label="Colour">${[0, 1, 2, 3, 4, 5].map(n => `<button class="cc${n}${n === e.color ? " on" : ""}" data-act="campcolor" data-key="${k}" data-n="${n}" title="Colour ${n + 1}" aria-label="Colour ${n + 1}"></button>`).join("")}</span></div></div></section>
         <details class="cmp-sec cmp-fold" id="rules-${k}"><summary><h4>${ic("sliders")}Clip rules</h4><span>Length and how many</span></summary>
-          <div class="cmp-rules">${num("min_len", "Shortest", "s", 5, 120)}${num("max_len", "Longest", "s", 10, 180)}${num("max_clips", "Per video", "clips", 1, 20)}${num("live_per_hour", "Per hour live", "clips", 1, 60)}${num("min_score", "Lowest score", "/100", 0, 100)}</div>
+          <div class="cmp-rules">${num("min_len", "Shortest", "s", 5, 120)}${num("max_len", "Longest", "s", 10, 180)}${num("max_clips", "Per video", "clips", 1, 50)}${num("live_per_hour", "Per hour live", "clips", 1, 60)}${num("min_score", "Lowest score", "/100", 0, 100)}</div>
           <label class="f" style="margin-top:14px">What to look for<textarea class="cmp-focus" data-ck="${k}" data-r="focus" maxlength="300" rows="2" placeholder="e.g. Moments where he talks about trading or reacts to a big win. Skip swearing.">${esc(r.focus)}</textarea></label></details>
       </div></div>
       <div class="cmp-foot">${e.url ? `<a class="btn sm ghost" href="${esc(e.url)}" target="_blank" rel="noopener">Open ${ic("upright")}</a>` : ""}
@@ -4734,7 +5240,7 @@ function nextSteps(o) {
   const st = [];
   if (!S.creators.length) st.push(["Add your first creator", "Give each streamer their own workspace, settings and folder.", "newcreator"]);
   if (!S.jobs.length) st.push(["Make your first clips", "Paste a video link in the box above.", "focusurl"]);
-  if (!S.accounts.length && !postSoon()) st.push(["Connect a posting account", "YouTube, Instagram or TikTok, in one click.", "go:settings"]);
+  if (!S.accounts.length && !postSoon()) st.push(["Connect a posting account", "Connect a network in one click.", "go:settings"]);
   if (S.creators.length && !S.creators.some(c => c.auto_watch)) st.push(["Turn on auto-record", "Record by itself whenever a streamer goes live.", "go:c:" + S.creators[0].id + ":setup"]);
   return st;
 }
@@ -4791,7 +5297,11 @@ function schMonday(t = Date.now()) { const d = new Date(t); d.setHours(0, 0, 0, 
 function schAdd(t, days) { const d = new Date(t); d.setDate(d.getDate() + days); return d.getTime(); }
 const schKey = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const schTime = t => new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
-const schPlat = (k, big) => { const a = APPS_BAR[k]; return a ? `<span class="sch-plat${big ? " big" : ""}" style="background:${a[1]}" title="${esc(a[0])}">${a[2]}</span>` : ""; };
+// X, LinkedIn and Threads: shown beside the post like the three above
+const PLAT_MORE = {twitter: ["X", "#000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg>'],
+  linkedin: ["LinkedIn", "#0A66C2", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45z"/></svg>'],
+  threads: ["Threads", "#000", '<svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">@</text></svg>']};
+const schPlat = (k, big) => { const a = APPS_BAR[k] || PLAT_MORE[k]; return a ? `<span class="sch-plat${big ? " big" : ""}" style="background:${a[1]}" title="${esc(a[0])}">${a[2]}</span>` : ""; };
 const schShort = t => { const d = new Date(t * 1000), h = d.getHours(); return `${h % 12 || 12}${d.getMinutes() ? ":" + String(d.getMinutes()).padStart(2, "0") : ""}${h < 12 ? "a" : "p"}`; };
 const schStat = p => p.status === "posted" ? ["ok", "Posted"] : p.status === "failed" ? ["bad", "Failed"] : p.status === "cancelled" ? ["off", "Cancelled"]
   : p.status === "posting" ? ["run", "Posting now"] : p.error ? ["warn", "Retrying"] : p.at * 1000 < Date.now() - 60000 ? ["run", "Starting"] : ["wait", "Waiting"];
@@ -4856,7 +5366,7 @@ function drawSchedule() {
         <button class="btn sm ${d.paused ? "primary" : ""}" data-act="schpause">${ic(d.paused ? "play" : "pause")}${d.paused ? "Resume" : "Pause"}</button></div></div>`;
   const note = d.paused ? `<div class="sch-note">${ic("pause")}<span>Posting is paused. Nothing goes out until you resume, except posts you send with Post now.</span></div>` : "";
   if (!accs.length && !(d.posts || []).length) {
-    return put(box, `<div class="sch-wrap">${tools}<div class="empty"><img src="/brand/favicon.svg" alt=""><b>Connect an account to start scheduling</b>Connect YouTube, Instagram or TikTok, then plan your clips here.
+    return put(box, `<div class="sch-wrap">${tools}<div class="empty"><img src="/brand/favicon.svg" alt=""><b>Connect an account to start scheduling</b>Connect YouTube, Instagram, TikTok, X, LinkedIn or Threads, then plan your clips here.
       <button class="btn primary" style="margin-top:12px" data-act="go" data-v="settings" data-t="apps">${ic("plug")}Connect accounts</button></div></div>`);
   }
   const today = schKey(Date.now()), by = {}, plats = [...new Set(accs.map(a => a.platform))], cnt = {};
@@ -4918,7 +5428,7 @@ function schAddOpen(t, hh) {
       <div class="sch-al-pane"><div class="sch-fbar"><input type="search" id="schq" placeholder="Search clips" autocomplete="off"><div id="schfs"></div></div><div class="sch-pick" id="schpick"></div></div>
       <div class="sch-side">
         <div id="schsel"></div>
-        <div class="sch-sec"><span class="sch-lab">Post to</span><div class="sch-accs">${accs.map(a => `<label class="sch-acc"><input type="checkbox" value="${esc(a.id)}" data-sacc${accs.length === 1 ? " checked" : ""}>${schPlat(a.platform)}<span>${esc(a.name)}</span></label>`).join("")}</div></div>
+        <div class="sch-sec">${accPick(accs, "data-sacc", () => accs.length === 1)}</div>
         <div class="sch-sec"><span class="sch-lab">Time</span><div id="schtp"></div></div>
         <div class="sch-go"><button class="btn" value="no" formnovalidate>Cancel</button><button type="button" class="btn primary" data-act="schaddgo">${ic("plus")}Add to schedule</button></div>
       </div></div></form>`;
@@ -5373,7 +5883,8 @@ function tplPrev(look, o = {}) {
   const pic = `<img src="${tplSrc("jpg")}" alt="" loading="lazy" decoding="async" style="${gv}">`;
   const mov = o.video ? tplVid(gv) : pic;
   // the fill behind the video is a picture blurred on the server: blurring in the browser made long pages lag
-  const fill = `<div class="tp9-fill" style="background-image:url('${tplSrc("blur.jpg")}')"></div>`;
+  const fill = look.fill && ["blur", "zoom"].includes(look.layout) ? `<div class="tp9-fill" style="background:#${look.fill}"></div>`
+    : `<div class="tp9-fill" style="background-image:url('${tplSrc("blur.jpg")}')"></div>`;
   const vb = o.edit ? ' data-pick="video" data-name="Video"' : "";
   const half = at => `<div class="tp9-half ${at}"${vb}>${mov}</div>`;
   const band = look.layout === "podcast" ? half("up") + half("low")
@@ -5388,6 +5899,7 @@ function tplPrev(look, o = {}) {
   const cam = m ? `<div class="tp9-cam${o.edit ? " drag" : ""}${g.stack ? " stack" : ""}${real ? " real" : ""}${cs.r || cs.bw ? " styled" : ""}" data-drag="cam" data-name="Streamer cam" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;${cst}">${real || CAM_ART}${o.mini ? "" : "<b>Streamer cam</b>"}${o.edit ? `${RS}` : ""}</div>` : "";
   const hf = h.font || "Poppins ExtraBold", hst = `top:${pct(hookY)};font-family:'pcf ${esc(hf)}',sans-serif;font-size:${tplPx((h.size || 96) * (S.tpl.hk?.[hf] || 1) * (S.tpl.em?.[hf] || .57))};color:#${h.color || "0E1014"};`
     + (h.bg === false ? "background:none;" : `background:#${h.bgc || "FFFFFF"};`)
+    + (h.rot ? `transform:translate(-50%,-50%) rotate(${h.rot}deg);` : "") + (h.r != null ? `border-radius:${tplPx(Math.min(h.r, 60))};` : "")
     + ((h.outline ?? (h.bg === false ? 6 : 0)) ? `-webkit-text-stroke:${tplPx((h.outline ?? 6) * 2)} #000;paint-order:stroke fill;` : "-webkit-text-stroke:0;");
   const hook = h.show ? `<div class="tp9-hook${o.edit ? " drag" : ""}" data-drag="hook" data-name="Heading" style="${hst}">${o.mini ? "" : h.upper ? "HE ACTUALLY DID IT 😭" : "he actually did it 😭"}</div>` : "";
   if (o.play) S.tplPlay[o.play] = look;
@@ -5433,6 +5945,9 @@ function tplWatch() { $$(".tp9[data-play]:not([data-io]),video.tpv:not([data-io]
 })();
 // The style of a video, streamer or clip: a chip showing the style; it opens the big picker.
 function tplChip(id, val, o = {}) {
+  if (val === "auto")                // the AI picks a ready-made brand kit for the video from a look at it
+    return `<span class="tpc"><input type="hidden" id="${id}" value="auto"${o.k ? ` data-k="${o.k}"` : ""}>
+    <button type="button" class="chip tpc-btn tpc-auto" data-act="tplpick" data-for="${id}" aria-label="Style: Auto">${ic("palette")}Auto style</button></span>`;
   const t = tplOf(val), def = tplOf(S.tpl.default);
   const shown = t || (o.made ? null : def), label = shown ? shown.name : "As it was made";
   return `<span class="tpc"><input type="hidden" id="${id}" value="${esc(shown && !(!t && o.made) ? shown.id : "")}"${o.k ? ` data-k="${o.k}"` : ""}>
@@ -5458,7 +5973,7 @@ function tplPickDlg(id, made) {
   let d = $("#tpldlg");
   if (!d) { d = document.createElement("dialog"); d.id = "tpldlg"; d.className = "tpd"; document.body.append(d); }
   let sel = $("#" + id)?.value ?? "";
-  const card = (v, inner, name, tag) => `<button type="button" class="tpd-card${v === sel ? " on" : ""}" data-pick="${esc(v)}" data-kind="${!v ? "made" : tplOf(v)?.builtin ? "ready" : "own"}"><span class="tpd-pv">${inner}</span>
+  const card = (v, inner, name, tag) => `<button type="button" class="tpd-card${v === sel ? " on" : ""}" data-pick="${esc(v)}" data-kind="${!v || v === "auto" ? "made" : tplOf(v)?.builtin ? "ready" : "own"}"><span class="tpd-pv">${inner}</span>
     <span class="tpd-n"><b title="${esc(name)}">${esc(name)}</b>${tag ? `<em>${tag}</em>` : ""}</span></button>`;
   S.tpdArgs = [id, made];
   const f = S.tpdF || "all";
@@ -5468,6 +5983,7 @@ function tplPickDlg(id, made) {
       <button type="button" class="btn sm ghost" data-act="tplvideo">${ic("film")}Preview video</button>
       <button type="button" class="btn sm ghost" data-act="gotpls">${ic("sliders")}Edit styles</button><button class="btn icon ghost sm" value="x" aria-label="Close">${ic("x")}</button></div>
     <div class="tpd-grid">${made ? card("", `<span class="tpd-same">${ic("film")}Keep the look it was made with</span>`, "As it was made") : ""}
+      ${id === "o_tpl" ? card("auto", `<span class="tpd-same tpd-auto">${ic("palette")}<b>Auto</b>AI looks at the video and picks the style that suits it. Every clip gets the same one.</span>`, "Auto", "AI") : ""}
       ${tplAll().map(t => card(t.id, tplPrev(t.look, {play: t.id, video: true}), t.name, t.id === S.tpl.default ? "Default" : t.builtin ? "" : "Yours")).join("")}</div>
     <div class="tpd-foot"><button class="btn ghost" value="x">Cancel</button><button class="btn primary" value="ok">${ic("check")}Select</button></div></form>`;
   const filter = k => { S.tpdF = k; $$(".tpd-f button", d).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === k)));
@@ -5542,6 +6058,8 @@ const CAP_PRESETS = [
   ["Marker", {anim: "pop", font: "Permanent Marker", color: "FFFFFF", hi: "FF2E63", key: "6BD7FF", outline: 0, shadow: true, size: 118, per: 3, upper: false, pop: 106, bg: false, bgc: "000000", y: 58}],
   ["Quiet", {anim: "none", font: "Righteous", color: "FFFFFF", hi: "FFFFFF", key: "FFFFFF", outline: 0, shadow: true, size: 82, per: 5, upper: false, pop: 100, bg: false, bgc: "000000", y: 90}],
 ];
+const HOOK_INS = {none: "Just there", fade: "Fade", pop: "Pop", zoom: "Zoom", down: "Drop down", up: "Rise up", bounce: "Bounce", words: "Word by word"};
+const HOOK_OUTS = {none: "Stays", fade: "Fade", pop: "Pop", zoom: "Zoom", up: "Up", down: "Down"};
 const HOOK_PRESETS = [
   ["White box", {font: "Poppins ExtraBold", color: "0E1014", bg: true, bgc: "FFFFFF", outline: 0}],
   ["Dark box", {font: "Poppins ExtraBold", color: "FFFFFF", bg: true, bgc: "0E1014", outline: 0}],
@@ -5671,6 +6189,14 @@ function tplCtl() {
       <div class="tpe-sec"><h4>Colours</h4>${colors("hook.color", "Text")}${toggle("hook.bg", "Box behind the heading", h.bg)}${h.bg ? colors("hook.bgc", "Box colour") : ""}
         ${range("hook.outline", "Outline", 0, 14, h.outline ?? (h.bg ? 0 : 6), v => v ? v : "None")}</div>
       <div class="tpe-sec"><h4>Size and letters</h4>${range("hook.size", "Size", 60, 160, h.size || 96, v => v < 85 ? "Small" : v < 115 ? "Medium" : "Large")}${toggle("hook.upper", "Capital letters", !!h.upper)}</div>
+      <div class="tpe-sec"><h4>Motion</h4>
+        <div class="tpe-row"><span>Comes in</span><select class="tpe-sel" data-ts="hook.in">${Object.entries(HOOK_INS).map(([k, l]) => `<option value="${k}"${(h.in || "fade") === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+        <div class="tpe-row"><span>Goes away</span><select class="tpe-sel" data-ts="hook.out">${Object.entries(HOOK_OUTS).map(([k, l]) => `<option value="${k}"${(h.out || "none") === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+        ${(h.out || "none") !== "none" ? range("hook.after", "After", 2, 15, h.after || 4, v => v + " s") : ""}
+        <div class="tpe-row"><span>Speed</span><div class="seg">${[["quick", "Quick"], ["normal", "Normal"], ["slow", "Slow"]].map(([k, l]) => `<button type="button" data-tf="hook.speed" data-v="${k}" aria-pressed="${(h.speed || "quick") === k}">${l}</button>`).join("")}</div></div></div>
+      <div class="tpe-sec"><h4>Shape</h4>${range("hook.rot", "Tilt", -10, 10, h.rot || 0, v => Number(v) ? v + "°" : "None")}
+        ${h.bg ? range("hook.r", "Rounded corners", 0, 60, h.r ?? 26, v => v) : ""}
+        <div class="tpe-row"><span>Side</span><div class="seg">${[["left", "Left"], ["center", "Middle"], ["right", "Right"]].map(([k, l]) => `<button type="button" data-tf="hook.align" data-v="${k}" aria-pressed="${(h.align || "center") === k}">${l}</button>`).join("")}</div></div></div>
       <div class="tpe-sec"><h4>Place</h4>${place("hook.y", h.y)}</div>` : ""}`;
   } else {
     const lay = Object.entries(S.tpl.layouts || {}).map(([k, l]) => tile("layout", k, `${tplPrev({...E.look, layout: k, cam: k === "podcast" ? null : E.look.cam, hook: {...E.look.hook, show: false}, cap: {...c, y: null}}, {mini: true})}<em>${esc(l)}</em>`, E.look.layout === k)).join("");
@@ -5678,6 +6204,9 @@ function tplCtl() {
     E.look.cam_style ||= {r: 0, bw: 0, bc: "FFFFFF"};
     const m = E.look.cam, at = (k, l, v) => `<button type="button" class="btn sm${m && JSON.stringify(m) === JSON.stringify(v) ? " primary" : ""}" data-act="tplcam" data-k="${k}">${l}</button>`;
     const pre = presets(LAYOUT_PRESETS, E.look, v => ({...E.look, ...v, hook: {...E.look.hook, show: false}}));
+    const back = ["blur", "zoom"].includes(E.look.layout) ? `<div class="tpe-sec"><h4>Behind the video</h4>
+      <div class="seg"><button type="button" data-act="tplfill" data-k="blur" aria-pressed="${!E.look.fill}">Blurred video</button><button type="button" data-act="tplfill" data-k="colour" aria-pressed="${!!E.look.fill}">A colour</button></div>
+      ${E.look.fill ? colors("fill", "Colour") : ""}</div>` : "";
     box.innerHTML = `${pre}<div class="tpe-sec"><h4>Video</h4><div class="tpe-lays">${lay}</div>${m && tplGeo(E.look).stack ? `<p class="tpe-note">The cam fills the full width, so the game fills the rest of the screen.</p>` : ""}${pod ? `<p class="tpe-note">For podcasts: two people on screen are shown one above the other, one person fills the screen. It switches by itself with the camera.</p>` : ""}</div>
       ${pod ? "" : `<div class="tpe-sec"><h4>Streamer cam</h4>${m ? `<p class="tpe-note">Your streamer's camera goes in this box. Drag it to move it, pull its corner to resize it.</p>
         <div class="tpe-cam">${at("top", "Top half", CAM_AT.top)}${at("bottom", "Bottom half", CAM_AT.bottom)}${at("corner", "Corner", CAM_AT.corner)}<span class="grow"></span><button type="button" class="btn sm ghost" data-act="tplcam" data-k="off">${ic("trash")}Remove</button></div>
@@ -5690,7 +6219,7 @@ function tplCtl() {
         ${E.look.cam_src ? srcPic("cam", E.look.cam_src, "Cam") : aiPic()}` : ""}</div>`}
       <div class="tpe-sec" id="tpe-part"><h4>Part of the video</h4><p class="tpe-note">Zoomed-in stream, or only one part matters? Draw the part to show.</p>
         <div class="seg"><button type="button" data-act="tplgsrc" data-k="all" aria-pressed="${!E.look.game_src}">All of it</button><button type="button" data-act="tplgsrc" data-k="part" aria-pressed="${!!E.look.game_src}">Pick a part</button></div>
-        ${E.look.game_src ? srcPic("game", E.look.game_src, "Video") : ""}</div>`;
+        ${E.look.game_src ? srcPic("game", E.look.game_src, "Video") : ""}</div>${back}`;
   }
 }
 function tplSet(path, v) {
@@ -5715,6 +6244,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => {
   const t = e.target; if (!S.tplEdit) return;
   if (t.dataset.tt) { tplSet(t.dataset.tt, t.checked); tplCtl(); }
+  if (t.dataset.ts) { tplSet(t.dataset.ts, t.value); tplCtl(); }
   if (t.dataset.tc) tplCtl();
 });
 // Where the streamer's camera is in their stream: a picture of it with the box on top, to move and resize.
@@ -5836,6 +6366,7 @@ async function tplAct(a, d) {
   if (a === "tpledit") return tplOpen(tplOf(d.id), false);
   if (a === "tpltab") { S.tplEdit.tab = d.k; $$(".tpe-tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === d.k))); tplPaint(); return tplCtl(); }
   if (a === "tplauto") { tplSet(d.k, null); return tplCtl(); }
+  if (a === "tplfill") { tplSet("fill", d.k === "colour" ? (S.tplEdit.look.fill || "0E1014") : null); return tplCtl(); }
   if (a === "tplpre") {           // a preset: every option of that part at once; the captions keep their place
     const E = S.tplEdit, i = Number(d.i);
     if (d.k === "captions") Object.assign(E.look.cap, CAP_PRESETS[i][1]);
@@ -5986,7 +6517,11 @@ async function drawSettings() {
                 <label class="ck"><input type="checkbox" id="stor_move" checked>Move everything that is in the current folder there too</label>
                 <p class="sub">The change happens the next time PeakCut starts, so nothing is moved while a video is being made.</p>
                 <div class="row"><button class="btn primary" data-act="storsave">Use this folder</button><button class="btn ghost" data-act="storchange">Cancel</button></div></div>`
-            : `<div class="row" style="margin-top:16px"><button class="btn" data-act="storchange">Change folder</button></div>`}</section>`;
+            : `<div class="row" style="margin-top:16px"><button class="btn" data-act="storchange">Change folder</button></div>`}</section>
+        <section class="set-sec"><h2>Full videos</h2><p class="help">Once a video's clips are made, its full video can be deleted to free space. Your clips always stay, each with a few seconds around it so you can still re-trim it.</p>
+          <div class="seg keep-seg" role="group" aria-label="How long full videos are kept">${[[0, "Keep them"], [24, "Delete after 1 day"], [72, "After 3 days"], [168, "After 7 days"]].map(([h, l]) =>
+            `<button type="button" data-act="keephours" data-h="${h}" aria-pressed="${(s.keep_hours || 0) === h}">${l}</button>`).join("")}</div>
+          <p class="sub" style="margin-top:10px">${s.keep_hours ? "Each video's timeline shows how long its full video has left." : "Nothing is deleted unless you choose a time."}</p></section>`;
     }
     if (tab === "apps") {
       const conn = S.accounts || [];
@@ -6014,8 +6549,20 @@ async function drawSettings() {
           "Works with Instagram Business and Creator accounts linked to a Facebook Page. Until Meta approves your app, only people with a role on the app can connect."],
         tiktok: ["https://developers.tiktok.com/apps", "TikTok for Developers",
           ["Create an app and add <b>Login Kit</b> and <b>Content Posting API</b> with Direct Post turned on.",
-           "Add the address below as a redirect URI, with the scopes <b>user.info.basic</b> and <b>video.publish</b>.", "Paste the Client key and Client secret here."],
-          "Until TikTok reviews your app, clips are posted as private: only the account owner sees them."]};
+           "Add the address below as a redirect URI, with the scopes <b>user.info.basic</b>, <b>video.publish</b> and <b>video.upload</b> (for drafts).", "Paste the Client key and Client secret here."],
+          "Until TikTok reviews your app, clips are posted as private: only the account owner sees them."],
+        twitter: ["https://console.x.com", "the X Developer Console",
+          ["Create an app and open its <b>User authentication settings</b>: OAuth 2.0, type <b>Web App</b>, permission <b>Read and write</b>.",
+           "Add the address below as the <b>Callback URI</b>.", "Paste its OAuth 2.0 Client ID and Client secret here."],
+          "Posting to X through the API needs a paid or pay-per-use X developer plan. Videos up to 20 minutes (longer with X Premium)."],
+        linkedin: ["https://www.linkedin.com/developers/apps", "LinkedIn Developers",
+          ["Create an app (it needs a LinkedIn Page to belong to), then under <b>Products</b> add <b>Sign In with LinkedIn using OpenID Connect</b> and <b>Share on LinkedIn</b>.",
+           "Under <b>Auth</b>, add the address below as an authorized redirect URL.", "Paste the Client ID and Primary client secret from the Auth tab here."],
+          "Posts go to the profile of whoever connects. LinkedIn sign-ins last 60 days: PeakCut shows the date, then connect again."],
+        threads: ["https://developers.facebook.com/apps", "Meta for Developers",
+          ["Create an app with the <b>Access the Threads API</b> use case, with the permissions threads_basic and threads_content_publish.",
+           "Under <b>Use cases, Threads, Settings</b>, add the address below as a redirect callback URL.", "Paste the <b>Threads app ID</b> and <b>Threads app secret</b> (not the main app ID) here."],
+          "Threads fetches each clip from this server, so PeakCut needs a public https address. Until Meta approves your app, only Threads testers you add can connect."]};
       const card = (pf, name, logo, bg, desc) => {
         const accs = mine(pf), st = setup?.[pf], open = S.setupOpen === pf, g = GUIDE[pf];
         const act = (ok[pf] ? `<a class="btn sm primary" href="/oauth/${pf}/start">${ic("plus")}${accs.length ? "Add another" : "Connect"}</a>`
@@ -6025,7 +6572,7 @@ async function drawSettings() {
             <p class="sub">To let people connect ${name}, register this server once with <a href="${g[0]}" target="_blank" rel="noopener">${g[1]}</a>. It takes about five minutes.</p>
             <ol>${g[2].map(x => `<li>${x}</li>`).join("")}</ol>
             <div class="copyrow"><code>${esc(st.redirect)}</code><button class="btn sm" data-act="copytext" data-t="${esc(st.redirect)}">${ic("copy")}Copy</button></div>
-            ${!st.https && pf !== "youtube" ? `<p class="warnline">${name} only accepts https addresses. Put PeakCut on a domain with https (or a tunnel) and set PEAKCUT_PUBLIC_URL to it first.</p>` : ""}
+            ${!st.https && pf !== "youtube" && pf !== "twitter" ? `<p class="warnline">${name} only accepts https addresses. Put PeakCut on a domain with https (or a tunnel) and set PEAKCUT_PUBLIC_URL to it first.</p>` : ""}
             <div class="fields"><label class="f">${esc(st.id_label)}<input id="app_id" placeholder="${st.ready ? "Saved: " + esc(st.id_hint) + ". Paste a new one to replace it" : ""}" autocomplete="off" spellcheck="false"></label>
               <label class="f">${esc(st.secret_label)}<input id="app_secret" type="password" placeholder="${st.ready ? "Saved. Paste a new one to replace it" : ""}" autocomplete="off"></label>
               <label class="sw span"><input type="checkbox" id="app_open" ${st.open ? "checked" : ""}><span>Open to all users<small>Leave off until ${esc(name)} has approved the app: until then only you see Connect, and only accounts added as testers can sign in.</small></span></label>
@@ -6035,11 +6582,15 @@ async function drawSettings() {
         return `<div class="appcard"><div class="apphead"><span class="applogo">${logo}</span>
           <div class="apptx"><b>${name}${accs.length ? `<span class="appn">${accs.length} connected</span>` : ""}</b><span>${desc}</span></div><div class="appact">${act}</div></div>${listOf(accs)}${panel}</div>`;
       };
-      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>Connect the accounts PeakCut posts clips to: press Connect, sign in on the platform's own page, and you're back here. PeakCut never sees your passwords. Then pick which accounts each streamer posts to, in that creator's Setup.</p>
+      const own = `${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>Connect the accounts PeakCut posts clips to: press Connect, sign in on the platform's own page, and you're back here. PeakCut never sees your passwords. Then pick which accounts each streamer posts to, in that creator's Setup.</p>`;
+      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${own}
         <div class="apps">
           ${card("youtube", "YouTube", yt, "#FF0000", "Post clips to your channel as Shorts.")}
           ${card("instagram", "Instagram", ig, "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", "Post clips as Reels. Needs a Creator or Business account.")}
           ${card("tiktok", "TikTok", tt, "#000", "Post clips straight to your TikTok.")}
+          ${card("twitter", "X", schPlat("twitter", true), "#000", "Post clips to your X account.")}
+          ${card("linkedin", "LinkedIn", schPlat("linkedin", true), "#0A66C2", "Post clips to your LinkedIn profile.")}
+          ${card("threads", "Threads", schPlat("threads", true), "#000", "Post clips to your Threads profile.")}
         </div></section>`;
     }
   } catch (e) { body.innerHTML = `<div class="set-load">${esc(e.message)}</div>`; }
@@ -6087,7 +6638,8 @@ function drawClipDlg(full) {
         <div class="ce3-line"></div>
         <div id="dposts"></div>
         ${c.status !== "done" ? `<p class="ce2-note">${c.status === "error" ? "This clip couldn't be made, so it can't be posted." : "It can be posted once it's made."}</p>` : postSoon() ? soonBox() : accs.length ? (accs.every(gone) ? `<p class="ce2-note">It's going to every account you have.</p>` : `
-          <div class="ce2-accs">${accs.filter(a => !gone(a)).map(a => `<label class="sch-acc"><input type="checkbox" data-pacc value="${esc(a.id)}"${accs.filter(x => !gone(x)).length === 1 ? " checked" : ""}>${schPlat(a.platform)}<span>${esc(a.name)}</span></label>`).join("")}</div>
+          ${accPick(accs.filter(a => !gone(a)), "data-pacc", () => accs.filter(x => !gone(x)).length === 1)}
+          <div id="cdtt"></div>
           <div class="seg ce2-when"><button type="button" data-act="cdwhen" data-k="now" aria-pressed="true">Now</button><button type="button" data-act="cdwhen" data-k="later" aria-pressed="false">Later</button></div>
           <div id="cdlater" hidden><div id="cdcal"></div><div id="schtp"></div></div>
           <button class="btn primary ce-go" data-act="cdgo">${ic("send")}Post now</button>`)
@@ -6184,8 +6736,88 @@ function cdCal() {
     <div class="ce3-g">${["M", "T", "W", "T", "F", "S", "S"].map(x => `<span>${x}</span>`).join("")}${Array.from({length: n}, (_, i) => { const t = schAdd(g0, i), k = schKey(t), dt = new Date(t), off = t + SCH_DAY <= Date.now();
       return `<button type="button" class="${k === sel ? "on" : ""}${k === today ? " td" : ""}${dt.getMonth() !== mon ? " out" : ""}" data-act="cdday" data-t="${t}"${off ? " disabled" : ""}>${dt.getDate()}</button>`; }).join("")}</div></div>`;
 }
+// ---------------- TikTok on the posting screen. Drafts: the clip goes to the person's TikTok inbox and they post it there. From
+// PeakCut: TikTok wants the account shown, and who can see it, comments, duets, stitches and any paid promotion
+// chosen by the person each time, nothing chosen for them (its content sharing rules).
+const TT_SEE = {PUBLIC_TO_EVERYONE: "Everyone", FOLLOWER_OF_CREATOR: "Followers", MUTUAL_FOLLOW_FRIENDS: "Friends", SELF_ONLY: "Only you"};
+const TT_MUSIC = `<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>`;
+const TT_BRAND = `<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>`;
+const ttPicked = () => $$("#clipdlg [data-pacc]:checked").map(i => (S.accounts || []).find(a => a.id === i.value)).filter(a => a && a.platform === "tiktok");
+const ttState = () => D.tt && D.tt.key === D.jid + "/" + D.cid ? D.tt : (D.tt = {key: D.jid + "/" + D.cid, mode: "", info: {}, privacy: "", title: null});
+function cdTt(force) {
+  const box = $("#cdtt"); if (!box) return;
+  const list = ttPicked(), T = ttState();
+  if (!list.length) { box.innerHTML = ""; box.dataset.sig = ""; return; }
+  const one = list.length === 1 ? list[0] : null;
+  // drafts first; an account connected before drafts starts on posting from PeakCut, which it can already do
+  if (!T.mode) T.mode = one && one.reconnect ? "direct" : "draft";
+  if (!one) T.mode = "draft";
+  const info = one ? T.info[one.id] : null;
+  if (one && T.mode === "direct" && !info) {
+    T.info[one.id] = {wait: true};
+    api(`/api/accounts/${encodeURIComponent(one.id)}/tiktok`).then(r => { T.info[one.id] = r; cdTt(true); cdLabel(); }, e => { T.info[one.id] = {error: e.message}; cdTt(true); });
+    return cdTt(true);
+  }
+  const sig = [list.map(a => a.id).join(), T.mode, info ? JSON.stringify(info) : "", T.privacy, T.comment, T.duet, T.stitch, T.disclose, T.own_brand, T.branded].join("|");
+  if (!force && box.dataset.sig === sig && box.firstElementChild) return;
+  box.dataset.sig = sig;
+  const re = list.filter(a => a.reconnect);
+  const jc = jobOf(D.jid)?.clips.find(x => x.id === D.cid);
+  if (T.title == null && jc) T.title = [jc.title || jc.hook || "", jc.description || "", (jc.hashtags || []).map(t => "#" + t).join(" ")].filter(Boolean).join("\n\n").slice(0, 2200);
+  const chk = (k, label, off, why) => `<label class="tt-ck${off ? " off" : ""}"${off ? ` title="${why}"` : ""}><input type="checkbox" data-tt="${k}"${T[k] && !off ? " checked" : ""}${off ? " disabled" : ""}><span>${label}</span></label>`;
+  let body = "";
+  if (T.mode === "draft") body = re.length ? `<p class="tt-note bad">Connect ${esc(re.map(a => a.name).join(", "))} again first: it was connected before drafts. <button type="button" class="btn sm" data-act="go" data-v="settings" data-t="apps">Connected apps</button></p>`
+    : `<p class="tt-note">The clip lands in your TikTok inbox. Open the notification in TikTok to add words and post it. TikTok holds up to 5 unposted drafts a day.</p>`;
+  else if (!info || info.wait) body = `<p class="tt-note">Asking TikTok about this account…</p>`;
+  else if (info.error) body = `<p class="tt-note bad">${esc(info.error)}</p>`;
+  else {
+    const priv = T.branded && T.disclose;
+    const long = info.max_seconds && jc && jc.end - jc.start > info.max_seconds;
+    body = `<p class="tt-who">Posting to <b>${esc(info.nickname)}</b>${info.username ? ` · @${esc(info.username)}` : ""}</p>
+      ${long ? `<p class="tt-note bad">This account can post videos up to ${info.max_seconds} seconds. Make the clip shorter.</p>` : ""}
+      <label class="tt-f"><span>Title</span><textarea data-tt="title" rows="3" maxlength="2200">${esc(T.title || "")}</textarea></label>
+      <label class="tt-f"><span>Who can see this video</span><select data-tt="privacy"><option value=""${T.privacy ? "" : " selected"} disabled>Choose…</option>
+        ${info.privacy.map(v => `<option value="${v}"${T.privacy === v ? " selected" : ""}${priv && v === "SELF_ONLY" ? ` disabled title="Branded content visibility cannot be set to private."` : ""}>${TT_SEE[v] || v}</option>`).join("")}</select></label>
+      <div class="tt-f"><span>Allow users to</span><div class="tt-row">${chk("comment", "Comment", info.comment_off, "Comments are off in this account's TikTok settings")}${chk("duet", "Duet", info.duet_off, "Duets are off in this account's TikTok settings")}${chk("stitch", "Stitch", info.stitch_off, "Stitches are off in this account's TikTok settings")}</div></div>
+      <label class="tt-ck tt-dis"><input type="checkbox" data-tt="disclose"${T.disclose ? " checked" : ""}><span>Content Disclosure Setting<small>Turn on if this video promotes yourself, a brand, a product or a service.</small></span></label>
+      ${T.disclose ? `<div class="tt-sub">${chk("own_brand", "Your brand")}${chk("branded", "Branded content", T.privacy === "SELF_ONLY", "Branded content visibility cannot be set to private.")}
+        <p class="tt-note">${T.branded ? "Your video will be labeled as 'Paid partnership'" : T.own_brand ? "Your video will be labeled as 'Promotional content'" : "You need to indicate if your content promotes yourself, a third party, or both."}</p></div>` : ""}
+      <p class="tt-note">By posting, you agree to TikTok's ${T.disclose && T.branded ? `${TT_BRAND} and ` : ""}${TT_MUSIC}.</p>
+      <p class="tt-note">After posting, it can take a few minutes to process before it shows on your profile.</p>`;
+  }
+  box.innerHTML = `<div class="tt-box"><b class="tt-h">TikTok</b>
+    <div class="seg"><button type="button" data-act="cdttmode" data-k="draft" aria-pressed="${T.mode === "draft"}">Send to my drafts</button><button type="button" data-act="cdttmode" data-k="direct" aria-pressed="${T.mode === "direct"}"${one ? "" : ` disabled title="Pick one TikTok account to post from PeakCut"`}>Post from PeakCut</button></div>${body}</div>`;
+}
+// what stops the post button: a TikTok post with something still to choose or to set right
+function cdTtBlock() {
+  if (!$("#cdtt") || !ttPicked().length) return "";
+  const T = ttState();
+  if (T.mode !== "direct") return ttPicked().some(a => a.reconnect) ? "Connect the TikTok account again first" : "";
+  const info = T.info[ttPicked()[0].id];
+  if (!info || info.wait || info.error) return "Waiting for TikTok";
+  if (!T.privacy) return "Choose who can see the TikTok video";
+  if (T.disclose && !T.own_brand && !T.branded) return "You need to indicate if your content promotes yourself, a third party, or both.";
+  return "";
+}
+function cdTtBody() {     // sent with the post
+  if (!$("#cdtt") || !ttPicked().length) return null;
+  const T = ttState(); if (T.mode !== "direct") return {mode: "draft"};
+  return {mode: "direct", privacy: T.privacy, title: T.title || "", comment: !!T.comment, duet: !!T.duet, stitch: !!T.stitch, disclose: !!T.disclose, own_brand: !!T.own_brand, branded: !!T.branded};
+}
+function ttEdit(e) {
+  const k = e.target.dataset?.tt; if (!k || !e.target.closest("#cdtt")) return;
+  const T = ttState();
+  if (k === "title") { T.title = e.target.value; return; }
+  if (e.type !== "change") return;
+  T[k] = k === "privacy" ? e.target.value : e.target.checked;
+  if (k === "disclose" && !T.disclose) T.own_brand = T.branded = false;
+  cdTt(true); cdLabel();
+}
+document.addEventListener("input", ttEdit); document.addEventListener("change", ttEdit);
 function cdLabel() {        // the post button says what will happen
+  cdTt();
   const b = $("#clipdlg [data-act=cdgo]"); if (!b) return;
+  const why = cdTtBlock(); b.disabled = !!why; b.title = why;
   const n = $$("#clipdlg [data-pacc]:checked").length, a = S.schAdd, dt = new Date(a.t); dt.setHours(a.h, a.m, 0, 0);
   const who = n ? ` to ${n} account${n > 1 ? "s" : ""}` : "";
   b.innerHTML = D.when === "now" ? `${ic("send")}Post now${who}` : `${ic("cal")}Schedule · ${esc(dt.toLocaleDateString([], {weekday: "short", day: "numeric"}))}, ${esc(schHl(a.h).replace(" ", `:${String(a.m).padStart(2, "0")} `))}`;
@@ -6255,6 +6887,18 @@ function loop() {
 
 /* ============================================================ actions */
 document.addEventListener("submit", e => { if (e.target.id === "addform") { e.preventDefault(); makeClips(); } });
+// the Tell AI button stays lit while a note is written
+document.addEventListener("input", e => { const id = e.target.dataset?.ask; if (!id) return;
+  const A = att(), x = [...A.links, ...A.files].find(y => y.id === id); if (x) x.ask = e.target.value;
+  const btn = $(`[data-act=askopen][data-id="${id}"]`); if (btn) { btn.classList.toggle("on", !!e.target.value.trim()); btn.title = e.target.value.trim() || "Tell the AI which moments to clip"; } });
+// Tell AI on a live recording: used from the AI's next check
+document.addEventListener("submit", async e => {
+  const f = e.target.closest?.("form[data-ask]"); if (!f) return;
+  e.preventDefault();
+  const v = f.ask.value.trim();
+  await send(`/api/jobs/${encodeURIComponent(f.dataset.ask)}/ask`, {ask: v});
+  toast(v ? "The AI looks for that from its next check." : "The AI picks the best moments again.", "ok");
+});
 $("#file").addEventListener("change", e => { attach(e.target.files); e.target.value = ""; });
 document.addEventListener("dragover", e => { const a = $(".composer"); if (a) { e.preventDefault(); a.classList.add("over"); } });
 document.addEventListener("dragleave", () => $(".composer")?.classList.remove("over"));
@@ -6645,6 +7289,29 @@ document.addEventListener("click", async e => {
       toast("Recording stopped. Clips already made are kept.", "ok");
       send(`/api/live/${d.j}/stop`, {auto: r.pick || ""}).catch(e => toast(e.message, "bad")).finally(tick); return;
     }
+    if (a === "askopen") { const A = att(), x = [...A.links, ...A.files].find(y => y.id === d.id); if (!x) return;
+      x.askOpen = !x.askOpen; const w = $(`[data-askw="${d.id}"]`), i = w?.querySelector("input");
+      w?.classList.toggle("open", x.askOpen); b.setAttribute("aria-expanded", String(x.askOpen)); if (i) i.tabIndex = x.askOpen ? 0 : -1;
+      if (x.askOpen) setTimeout(() => i?.focus(), 120); return; }
+    if (a === "vtltoggle") { const st = vtlS(d.j); st.open = !st.open; b.setAttribute("aria-expanded", String(st.open)); b.classList.toggle("on", st.open);
+      const w = $(`[data-vtlw="${CSS.escape(d.j)}"]`), j = jobOf(d.j); if (w && j) vtlRender(w, j); return; }
+    if (a === "vtlclip") return vtlClip(d.j);
+    if (a === "vtlclear") { const st = vtlS(d.j); st.a = st.b = null; return vtlDraw(d.j); }
+    if (a === "vtlzoom") { vtlZoom(d.j, vtlS(d.j).z * (d.z === "1" ? 2 : 0.5)); return vtlDraw(d.j); }
+    if (a === "vtldrop") {
+      if (!await ask("Delete the full video?", "Your clips stay, with a few seconds around each so you can still re-trim them. The rest of the video can't be clipped after this.", "Delete the video", true)) return;
+      b.disabled = true; toast("Deleting the full video. Your clips stay…");
+      try { await send(`/api/jobs/${encodeURIComponent(d.j)}/slim`, {}); toast("The full video is deleted. Your clips stay.", "ok"); } finally { b.disabled = false; }
+      return;
+    }
+    if (a === "ltlzoom") { ltlSel({id: d.j}).zoom = Number(d.m); $$(`[data-act=ltlzoom][data-j="${d.j}"]`).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.m === d.m))); const j = S.jobs.find(v => v.id === d.j); if (j) ltlDraw(b.closest(".livecard").parentElement, j); return; }
+    if (a === "ltllive") { const x = ltlSel({id: d.j}); x.follow = true; const j = S.jobs.find(v => v.id === d.j); if (j) ltlDraw(b.closest(".livecard").parentElement, j); return; }
+    if (a === "ltlclip") {
+      const x = ltlSel({id: d.j}), hook = b.closest(".ltl").querySelector(".ltl-hook");
+      await send(`/api/live/${d.j}/mark`, {start: x.a, end: x.b, hook: hook.value.trim()});
+      hook.value = ""; return toast(`Clipping ${fmt(x.a)} – ${fmt(x.b)}…`, "ok");
+    }
+    if (a === "pauseai") { await send(`/api/live/${d.j}/pause`, {on: d.on === "1"}); return toast(d.on === "1" ? "AI paused. The stream is still recorded." : "AI checks are back on.", "ok"); }
     if (a === "clipnow") { await send(`/api/live/${d.j}/clip`, {seconds:Number(d.s)}); return toast(`Clipping the last ${d.s} seconds…`, "ok"); }
     if (a === "resendverify") {
       b.disabled = true;
@@ -6660,6 +7327,7 @@ document.addEventListener("click", async e => {
       await send(`/api/jobs/${D.jid}/clips/${D.cid}/render`, {template: v}); toast("Making it again in this style. Posts wait for the new version.", "ok"); await tick(); return drawClipDlg(true); }
     if (a === "settab") { e.preventDefault(); if (S.tplEdit?.dirty && !await ask("Leave without saving?", "Your changes to this style are lost.", "Leave", true)) return;
       S.tplEdit = null; S.stab = d.k; remember("settings", d.k); return drawSettings(); }
+    if (a === "updnew") return whatsNewOnce(true);
     if (a === "updseen") { try { localStorage.setItem("peakcut_updated_seen", S.status.updated?.version || ""); } catch {} return drawShell(); }
     if (a === "mkicon") {
       b.disabled = true;
@@ -6681,6 +7349,11 @@ document.addEventListener("click", async e => {
       S.status.updater = st; drawShell(); return updWatch();
     }
     if (a === "updlater") { try { localStorage.setItem("peakcut_update_seen", S.status.update?.latest || ""); } catch {} return drawShell(); }
+    if (a === "keephours") {
+      const r = await send("/api/storage/keep", {hours: Number(d.h)}, "PUT");
+      toast(r.keep_hours ? `Full videos are deleted ${r.keep_hours / 24} day${r.keep_hours === 24 ? "" : "s"} after their clips are made. Your clips stay.` : "Full videos are kept.", "ok");
+      return drawSettings();
+    }
     if (a === "storopen") { await send("/api/storage/open"); return; }
     if (a === "storchange") { S.storOpen = !S.storOpen; S.storNew = ""; return drawSettings(); }
     if (a === "storpick") {
@@ -6798,6 +7471,7 @@ document.addEventListener("click", async e => {
     if (a === "cpnow") { await send(`/api/posts/${d.id}/${Object.values(jobOf(D.jid)?.clips.find(x => x.id === D.cid)?.posts || {}).length && (jobOf(D.jid).clips.find(x => x.id === D.cid).posts[d.id] || {}).status === "failed" ? "retry" : "now"}`, {}); toast("Trying again now", "ok"); return tick(); }
     if (a === "cpstop") { if (!await ask("Cancel this post?", "It won't be tried again.", "Cancel post", true)) return; await send(`/api/posts/${d.id}/cancel`, {}); toast("Post cancelled", "ok"); return tick(); }
     if (a === "cdtab") { D.tab = d.k; $$("#clipdlg [data-pane]").forEach(x => x.hidden = x.dataset.pane !== d.k); $$("#clipdlg .ce-tabs button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.k === d.k))); return; }
+    if (a === "cdttmode") { ttState().mode = d.k; cdTt(true); return cdLabel(); }
     if (a === "cdwhen") { D.when = d.k; $("#cdlater").hidden = d.k !== "later"; $$("#clipdlg .ce-when button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.k === d.k))); if (d.k === "later") schTp(); return cdLabel(); }
     if (a === "cdday") { S.schAdd.t = +d.t; cdCal(); return schTp(); }
     if (a === "cdcalm") { const x = new Date(D.cal); D.cal = new Date(x.getFullYear(), x.getMonth() + +d.n, 1).getTime(); return cdCal(); }
@@ -6819,10 +7493,11 @@ document.addEventListener("click", async e => {
       if (!accs.length) return toast("Pick where to post it.", "bad");
       if (D.when === "now") {
         if (!await ask("Post now?", `This clip goes to ${accs.length} account${accs.length > 1 ? "s" : ""} straight away.`, "Post now")) return;
-        await send("/api/posts", {job: D.jid, clip: D.cid, accounts: accs, now: true}); toast("Posting now. It shows as Posted once it's up.", "ok");
+        const tt = cdTtBody();
+        await send("/api/posts", {job: D.jid, clip: D.cid, accounts: accs, now: true, tiktok: tt}); toast(tt?.mode === "draft" && accs.length === 1 ? "Sending it to your TikTok drafts. Finish and post it in TikTok." : "Posting now. It shows as Posted once it's up.", "ok");
       } else {
         const x = S.schAdd, dt = new Date(x.t); dt.setHours(x.h, x.m, 0, 0);
-        const r = await send("/api/posts", {job: D.jid, clip: D.cid, accounts: accs, at: dt.getTime() / 1000, day: x.t / 1000});
+        const r = await send("/api/posts", {job: D.jid, clip: D.cid, accounts: accs, at: dt.getTime() / 1000, day: x.t / 1000, tiktok: cdTtBody()});
         S.status.waiting_posts = (S.status.waiting_posts || 0) + (r?.queued || 0); drawShell();
         toast(r?.paused ? `Scheduled for ${when(dt.getTime() / 1000)}, but posting is paused.` : `Scheduled for ${when(dt.getTime() / 1000)}`, r?.paused ? "" : "ok");
       }
