@@ -1283,12 +1283,19 @@ def _piece_again(job, clip):
     d = Path(job["dir"])
     want = max(0.0, clip["start"] - PAD)
     until = clip["end"] + PAD if not job.get("duration") else min(job["duration"], clip["end"] + PAD)
-    try:
-        piece = media.download_section(src["url"], d / "clips", f"{clip['id']}.src", want, until,
-                                       int(job["options"]["quality"]), exact=True)
-        meta = media.probe(piece)
-    except Exception as e:  # noqa: BLE001
-        raise RuntimeError(f"Could not fetch this part of the video: {safe.friendly(e, 250)}") from e
+    for i, wait in enumerate(PIECE_TRIES):         # tried as often as the first time round
+        if wait:
+            time.sleep(wait)
+        try:
+            piece = media.download_section(src["url"], d / "clips", f"{clip['id']}.src", want, until,
+                                           int(job["options"]["quality"]), exact=True)
+            meta = media.probe(piece)
+            break
+        except Exception as e:  # noqa: BLE001
+            if i == len(PIECE_TRIES) - 1 or job.get("cancel_asked"):
+                raise RuntimeError(f"Could not fetch this part of the video. {safe.friendly(e, 400)}") from e
+            media._yt_refused_until = 0.0
+            media._ROUTE_REFUSED.clear()
     src_offset, src_end = round(want, 2), round(want + meta["duration"], 2)
     new_end = min(clip["end"], src_end)
     if new_end <= clip["start"]:
@@ -1357,7 +1364,7 @@ def _fetch_piece_once(job, clip, full_audio):
     except media.YouTubeBlocked:
         clip.update(status="error", error="YouTube didn't send this part of the video just now. Press Try again in a few minutes.")
     except Exception as e:  # noqa: BLE001
-        clip.update(status="error", error=f"Could not fetch this part of the video: {safe.friendly(e, 250)}")
+        clip.update(status="error", error=f"Could not fetch this part of the video. {safe.friendly(e, 400)}")
 
 
 def _auto_style(job, o, d, video=None):
