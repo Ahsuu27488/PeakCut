@@ -338,11 +338,11 @@ def start(idle=None):
 _stars = {"n": None, "at": 0.0}
 
 
-def stars() -> int | None:
+def stars(fresh: bool = False) -> int | None:
     """How many people starred PeakCut on GitHub, for the Star button. Asked at most every 2 minutes, and only when
-    the page shows the button; None when GitHub can't be reached (the button then has no number)."""
+    the page shows the button (fresh: someone just went to star it, so every 12 seconds); None when GitHub can't be reached (the button then has no number)."""
     m = re.fullmatch(r"https://github\.com/([\w.\-]+/[\w.\-]+?)/?", config.REPO_URL)
-    if m and time.time() - _stars["at"] > 120:
+    if m and time.time() - _stars["at"] > (12 if fresh else 120):
         _stars["at"] = time.time()
         try:
             r = httpx.get(f"https://api.github.com/repos/{m.group(1)}", timeout=6, headers=UA, follow_redirects=True)

@@ -587,8 +587,8 @@ def update_get(request: Request):
 
 
 @app.get("/api/stars")
-def stars_get():
-    return {"stars": updates.stars()}
+def stars_get(fresh: bool = False):
+    return {"stars": updates.stars(fresh)}
 
 
 @app.get("/healthz")
