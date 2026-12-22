@@ -312,7 +312,6 @@ label.ck input{accent-color:var(--brand);margin:0}
 @media (max-width:560px){.composer-bar{flex-wrap:wrap}}
 .composer-opts{display:none}
 .composer-opts.open{display:block}
-.composer-opts>.og{padding:0 12px 12px}
 /* attachments: link preview and files */
 .att{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .att.has{grid-template-rows:1fr}
@@ -1809,14 +1808,32 @@ a.cw-r:hover{background:#EDE3DB}a.cw-r:hover>svg{color:var(--text)}
 .lp-ask{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:#fff;cursor:text;transition:border-color .15s ease}
 .lp-ask:focus-within{border-color:var(--brand)}
 .lp-ask input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13px;color:var(--text)}.lp-ask input::placeholder{color:var(--faint)}
-.og.og6{grid-template-columns:repeat(6,minmax(0,1fr))}.og6>.ob{grid-column:span 3}.og6 .o2{grid-column:span 2}.og6>.ob{display:flex;flex-direction:column}
-.og6 .ob .f{flex:1;display:flex;flex-direction:column}.og6 #o_desc{flex:1;min-height:44px;resize:vertical}
-.og6 .seg{flex:1}.og6 .range{gap:6px}.og6 .range>svg{display:none}.og6 .range label{padding:0 9px;gap:5px}.og6 .nstep{padding:8px 8px 6px}.og6 .nstep input{font-size:18px}
-/* the boxes go by the room the composer has, not the screen's: a phone showing the desktop page is 980 wide but the composer isn't */
-.composer-opts{container-type:inline-size}
-@container (max-width:940px){.og6>.ob:nth-child(1),.og6>.ob:nth-child(2){grid-column:1/-1}.og6 .nstep input{min-width:34px}}
-@container (max-width:830px){.og6>.ob.o2{grid-column:span 3}.og6>.ob.o2:last-child{grid-column:1/-1}}
-@container (max-width:520px){.og6>.ob,.og6>.ob.o2{grid-column:1/-1}}
+/* the options under the link: one panel, a setting to a line, by the room the composer has */
+.composer-opts{container-type:inline-size;padding:0 12px 12px}
+.oset{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.oset>*{grid-column:span 3;background:#fff;min-width:0;min-height:54px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.oset .nstep{grid-column:span 2;flex-direction:row;border-radius:0}
+.oset .nstep>span,.oset .os-r>span:first-child{flex:none;font-size:14px;font-weight:500;color:var(--text)}
+.oset .nstep .ctl{gap:2px}
+.oset .nstep .ctl button{width:32px;height:32px}
+.oset .nstep input,.oset .nstep input:focus{flex:none;width:42px;height:32px;font-size:16px;font-weight:600}
+.oset .nstep .ctl i{width:auto;margin-right:6px}
+.oset label.sw{gap:10px;font-weight:500;flex:none}
+.os-sel{position:relative;display:flex;align-items:center;min-width:0;max-width:62%}
+.os-sel select{appearance:none;width:100%;min-width:0;height:36px;padding:0 30px 0 12px;border:0;border-radius:8px;background:var(--muted);font:inherit;font-weight:500;color:var(--text);cursor:pointer;text-overflow:ellipsis;transition:background-color .15s ease}
+.os-sel select:hover,.os-sel select:focus-visible{background:var(--brand-soft)}
+.os-sel svg{position:absolute;right:10px;width:13px;height:13px;color:var(--dim);pointer-events:none}
+.os-cap:has(#o_captions:not(:checked)) .os-sel{opacity:.4;pointer-events:none}
+.oset .range{gap:8px;color:var(--faint);font-size:13px}.oset .range em{font-style:normal}.os-r small{display:block;line-height:1.2;color:var(--faint);font-weight:400;font-size:12px}
+.oset .range em:last-child{display:none}
+.oset .range input,.oset .range input:focus{flex:none;width:64px;height:36px;border-radius:8px;background:var(--muted);text-align:center;font-size:15px;font-weight:500}
+.oset .os-same{grid-column:1/-1;align-items:stretch;padding:12px 14px 14px}
+.oset:not(:has(#o_same:checked)) .os-same{display:none}
+.os-same label{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--dim)}
+.os-same input,.os-same textarea{width:100%;height:42px;min-height:42px;padding:10px 12px;font-size:14px;line-height:20px;resize:vertical}
+@container (max-width:800px){.oset .nstep{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 14px}.oset .nstep .ctl{width:100%;justify-content:space-between}.oset .nstep .ctl i{margin-left:-14px}}
+@container (max-width:620px){.oset>*,.oset .nstep{grid-column:1/-1}.oset .nstep{flex-direction:row;align-items:center;padding:8px 14px}.oset .nstep .ctl{width:auto}.oset .nstep .ctl i{margin-left:0}
+  .oset .nstep .ctl button{width:36px;height:36px}.oset .os-same{flex-direction:column}.os-same input,.os-same textarea,.oset .range input,.os-sel select{font-size:16px!important}.oset .range input{width:60px}}
 .tpc-auto svg{width:16px;height:16px;color:var(--brand-deep)}
 /* the timeline under a finished video: folds open from its Timeline button */
 .vtlw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}.vtlw.open{grid-template-rows:1fr}.vtlw>div{overflow:hidden;min-height:0}
@@ -2785,6 +2802,21 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
   .stu-frame{top:8px;bottom:8px}
 }
 @media (max-width:420px){.stu-tb{padding:0 8px}.stu-top .btn{padding:0 10px}#stuexp{padding:0 12px}}
+/* phones: the top bar on one line (icons only), the notice's text over its buttons, the link box's buttons in even pairs */
+@media (max-width:640px){
+  .topbar{gap:8px}.topbar #actions{flex-wrap:nowrap;gap:6px;flex:none}
+  .topbar #actions a.btn>span,.topbar #actions .btn .long{display:none}
+  .topbar #actions a.btn{width:36px;padding:0;gap:0;justify-content:center}
+  .topbar #actions .appsbtn{font-size:0;gap:0;padding:0 8px}
+  .vb{padding:12px;gap:8px 10px}.vb span:not(.spin){flex:1 1 calc(100% - 40px)}.vb .btn{flex:1;justify-content:center}
+  .composer-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px 12px 12px}
+  .composer-bar>.chip,.composer-bar .pick>.chip,.composer-bar .tpc>.chip{width:100%;max-width:none;height:40px;justify-content:center;margin:0}
+  .composer-bar>.pick,.composer-bar>.tpc{min-width:0;display:block}.composer-bar .chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .composer-bar .chip-ic::after{content:"Options"}
+  .composer-bar .btn.primary,.composer-bar #goBtn{grid-column:1/-1;width:100%;height:44px;margin:0!important}
+  .composer-bar{position:relative}.composer-bar .pick{position:static}.composer-bar .pick-menu{left:12px;right:12px;top:46px;min-width:0;max-width:none}
+  .sch-bar .sch-filters{display:flex;align-items:stretch;width:100%}.sch-bar .sch-filters>*{flex:1;width:auto;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -4216,10 +4248,11 @@ function setTab(t) {
 }
 
 /* ============================================================ add bar */
+const linkHint = () => innerWidth < 640 ? "Paste a video link" : "Paste a video link: YouTube, Twitch, Kick, TikTok and more";
 function drawAdd(variant) {
   const c = creator(), cr = c ? campRules(c, camps(c).find(e => e.key === c.campaign_use)) : null;     // the campaign in use sets the starting options
   $("#add").innerHTML = `<form class="composer ${variant === "hero" ? "big" : "compact"}" id="addform">
-    <div class="composer-input">${ic("link")}<input id="url" placeholder="Paste a video link: YouTube, Twitch, Kick, TikTok and more" autocomplete="off" aria-label="Video link"></div>
+    <div class="composer-input">${ic("link")}<input id="url" placeholder="${linkHint()}" autocomplete="off" aria-label="Video link"></div>
     <div class="att" id="att"><div><div class="att-in" id="attIn"></div></div></div>
     <div class="composer-bar">
       <button type="button" class="chip" data-act="pickfile" title="Upload a video file (or drop it here)">${ic("up")}Upload</button>
@@ -4231,23 +4264,20 @@ function drawAdd(variant) {
       <button class="btn primary" id="goBtn">${ic("scissors")}Make clips</button>
     </div>
     <p class="hq-note" id="hqnote" hidden>${ic("bolt")}This style zooms in, so its clips are fetched in high quality. They take a little longer.</p>
-    ${c ? "" : `<div class="composer-opts" inert><div class="og og6">
-      <div class="ob o3"><div class="ot">Clips</div><div class="nsteps">
-        ${stepper("o_max", "How many", cr?.max_clips ?? 6, 1, 50, 1, "")}
-        ${stepper("o_min", "Shortest", cr?.min_len ?? 15, 5, 10800, 5, "s")}
-        ${stepper("o_maxlen", "Longest", cr?.max_len ?? 60, 10, 10800, 5, "s")}
-      </div></div>
-      ${langSeg(c?.lang || "en")}
-      <div class="ob o3"><label class="f"><span class="ot" style="margin:0">Big text on every clip <span style="font-weight:400">(optional)</span></span>
-        <input id="o_hook" maxlength="60" autocomplete="off" value="${esc(c?.hook_text || "")}" placeholder="Left empty, the AI writes a different one for each clip" aria-label="Big text on every clip"></label></div>
-      <div class="ob o3"><label class="f"><span class="ot" style="margin:0">Description for every clip <span style="font-weight:400">(optional)</span></span>
-        <textarea id="o_desc" rows="1" maxlength="2000" placeholder="Left empty, the AI writes a different one for each clip. Write it once here and it is the description of every clip, exactly as typed." aria-label="Description for every clip">${esc(c?.description_text || "")}</textarea></label></div>
-      <div class="ob o2"><div class="ot cap-head"><span>Captions</span>
-        <label><input type="checkbox" id="o_captions" data-caption-toggle checked>Generate captions</label></div></div>
-      <div class="ob o2"><div class="ot">Part of the video</div><div class="range">
-        <label>From<input id="o_from" type="number" min="0" placeholder="start" aria-label="From minute">min</label>${ic("arrowr")}
-        <label>To<input id="o_to" type="number" min="0" placeholder="end" aria-label="Up to minute">min</label></div></div>
-      <div class="ob o2"><div class="ot">Caption language</div><label class="lang-sel">${ic("bulb")}<select id="o_caplang" aria-label="Caption language">${langItems().map(x => `<option value="${esc(x.v)}">${esc(x.label)}</option>`).join("")}</select>${ic("caret")}</label></div>
+    ${c ? "" : `<div class="composer-opts" inert><div class="oset">
+      ${stepper("o_max", "How many clips", cr?.max_clips ?? 6, 1, 50, 1, "")}
+      ${stepper("o_min", "Shortest", cr?.min_len ?? 15, 5, 10800, 5, "sec")}
+      ${stepper("o_maxlen", "Longest", cr?.max_len ?? 60, 10, 10800, 5, "sec")}
+      ${langSeg("en")}
+      <div class="os-r"><span>Part of the video <small>In minutes</small></span><div class="range">
+        <input id="o_from" type="number" min="0" inputmode="numeric" placeholder="Start" aria-label="From minute"><em>to</em>
+        <input id="o_to" type="number" min="0" inputmode="numeric" placeholder="End" aria-label="Up to minute"><em>min</em></div></div>
+      <div class="os-r os-cap"><label class="sw"><input type="checkbox" id="o_captions" data-caption-toggle checked>Captions</label>
+        <span class="os-sel"><select id="o_caplang" aria-label="Caption language">${langItems().map(x => `<option value="${esc(x.v)}">${esc(x.label)}</option>`).join("")}</select>${ic("caret")}</span></div>
+      <div class="os-r"><label class="sw"><input type="checkbox" id="o_same">Same text on every clip</label></div>
+      <div class="os-same">
+        <label><span>Big text</span><input id="o_hook" maxlength="60" autocomplete="off" placeholder="Shown on the video"></label>
+        <label><span>Description</span><textarea id="o_desc" rows="1" maxlength="2000" placeholder="Used when you post"></textarea></label></div>
     </div></div>`}</form>`;
   drawAtt(); hqNote();
 }
@@ -4259,12 +4289,11 @@ const speechLangs = () => S.status.speech || {en:{label:"English", state:"ready"
 const langName = k => { const m = speechLangs()[k]; return m ? m.label + (LANG_NATIVE[k] ? " · " + LANG_NATIVE[k] : "") : k; };
 function langSeg(val) {
   const L = speechLangs(); if (!L[val]) val = "en";
-  return `<div class="ob"><div class="ot">Spoken language</div><input type="hidden" id="o_lang" value="${esc(val)}"><div class="seg" role="group" aria-label="Spoken language">${Object.entries(L).map(([k, m]) =>
-    `<button type="button" data-seg="o_lang" data-v="${esc(k)}" aria-pressed="${k === val}">${esc(langName(k))}<small>${k === "en" ? "Default" : m.state === "ready" ? "Ready" : m.state === "downloading" ? "Downloading" : `Adds ${esc(m.size_mb)} MB once`}</small></button>`).join("")}</div></div>`;
+  return `<div class="os-r"><span>Spoken language</span><span class="os-sel"><select id="o_lang" aria-label="Spoken language">${Object.entries(L).map(([k, m]) =>
+    `<option value="${esc(k)}"${k === val ? " selected" : ""}>${esc(langName(k))}${k === "en" || m.state === "ready" ? "" : m.state === "downloading" ? " (downloading)" : ` (adds ${esc(m.size_mb)} MB once)`}</option>`).join("")}</select>${ic("caret")}</span></div>`;
 }
 function setLang(v) {   // when the creator is changed in the add bar, their language comes with them
-  const i = $("#o_lang"); if (!i || !speechLangs()[v]) return;
-  i.value = v; i.parentElement.querySelectorAll("[data-seg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  const i = $("#o_lang"); if (i && speechLangs()[v]) i.value = v;
 }
 document.addEventListener("change", e => { if (e.target.id === "o_creator") setLang(S.creators.find(x => x.id === e.target.value)?.lang || "en"); });
 const CAP_LOOK = {bounce:{font:"'Archivo Black'", hl:"#FFFF00", up:true}, hype:{font:"Anton", hl:"#FF3C3C", up:true}, clean:{font:"Poppins", hl:"#6BD7FF", up:false, w:800}};
@@ -4344,7 +4373,7 @@ function jobOptions() {
   const o = {max_clips:n("#o_max"), min_len:n("#o_min"), max_len:n("#o_maxlen")};      // the quality follows the style
   if ($("#o_tpl")?.value) o.template = $("#o_tpl").value;
   if ($("#o_camp")?.value) o.campaign = $("#o_camp").value;
-  if ($("#o_hook")) { o.hook_text = $("#o_hook").value.trim(); o.description_text = $("#o_desc").value.trim(); }
+  if ($("#o_hook")) { const same = $("#o_same").checked; o.hook_text = same ? $("#o_hook").value.trim() : ""; o.description_text = same ? $("#o_desc").value.trim() : ""; }
   const capt = $("#o_captions");          // sent when it is off, or changed by hand: otherwise the style and the streamer decide
   if (capt && (!capt.checked || capt.dataset.overridden)) o.captions = capt.checked;
   if ($("#o_lang")?.value) o.lang = $("#o_lang").value;      // the language spoken
@@ -4530,7 +4559,7 @@ function drawAtt() {
     }, {once: true}));
   }
   $("#att")?.classList.toggle("has", !!h);
-  const u = $("#url"); if (u) u.placeholder = A.links.length || A.files.length ? "Paste another link" : "Paste a video link: YouTube, Twitch, Kick, TikTok and more";
+  const u = $("#url"); if (u) u.placeholder = A.links.length || A.files.length ? "Paste another link" : linkHint();
   const b = $("#goBtn");
   if (b) { b.disabled = A.busy;
     const k = A.files.length + A.links.filter(l => l.state === "ok").length;
@@ -9075,6 +9104,7 @@ document.addEventListener("change", async e => {
     if (toggle && !toggle.dataset.overridden) { toggle.checked = c?.captions !== false; syncCaptionStyle(toggle); }
     const hk = $("#o_hook"); if (hk && !hk.dataset.typed) hk.value = c?.hook_text || "";      // the creator's own text, unless one was typed here
     const ds = $("#o_desc"); if (ds && !ds.dataset.typed) ds.value = c?.description_text || "";
+    if (hk && ds) $("#o_same").checked = !!(hk.value.trim() || ds.value.trim());
     return;
   }
   if (t.id === "o_hook" || t.id === "o_desc") t.dataset.typed = "1";
