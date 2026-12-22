@@ -141,6 +141,14 @@ ASR_MODEL_AR_URL = env("PEAKCUT_ASR_MODEL_AR_URL") or (
     f"3ae1fba562d68ce5299ea32659e5973cf464e034/{ASR_MODEL_AR}.tar.bz2")
 ASR_MODEL_AR_SHA256 = (env("PEAKCUT_ASR_MODEL_AR_SHA256")
                        or "033ac7d886b3a4f04f66f3b8959456d7f4aa28ad4dae9da96a9cc716448efff9").strip().lower()
+# Russian: GigaAM v3 by Sber (MIT), with punctuation and capitals, from sherpa-onnx's releases. Downloaded only when
+# asked for. Its fingerprint (SHA-256) is checked before it is unpacked; a mirror set with PEAKCUT_ASR_MODEL_RU_URL must
+# hold the very same file.
+ASR_MODEL_RU = env("PEAKCUT_ASR_MODEL_RU", "sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16")
+ASR_MODEL_RU_URL = env("PEAKCUT_ASR_MODEL_RU_URL") or (
+    f"https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{ASR_MODEL_RU}.tar.bz2")
+ASR_MODEL_RU_SHA256 = (env("PEAKCUT_ASR_MODEL_RU_SHA256")
+                       or "f9620a0099019c6afcee26525ef9ed3297fa50dd5691c1902af0c948fc1a470b").strip().lower()
 DATABASE_URL = env("DATABASE_URL") or f"sqlite:///{(DATA_DIR / 'peakcut.db').as_posix()}"
 # Commercials and "be right back" screens are stitched into streams. A clip taken from one is worthless, so those
 # seconds can be found and left out. It is off by default: it reads the whole video once, which is not free, and
@@ -286,15 +294,40 @@ def _read_google_client() -> tuple:
 LINKEDIN_VERSION = (env("PEAKCUT_LINKEDIN_VERSION") or "202611").strip()
 
 
+# ---------------------------------------------------------------- Zernio (optional: post through one API key)
+# Zernio (zernio.com), PeakCut's sponsor, posts to YouTube, Instagram, TikTok, X, LinkedIn and Threads with one key,
+# so nobody has to register their own developer apps. It is the recommended way to post, never a requirement:
+# connecting each network with your own developer apps stays available.
+# Each person pastes their own key in Settings, Connected apps. ZERNIO_API_KEY (or ZERNIO_API_KEY_FILE) is used
+# only when sign-in is off, by the one built-in owner: on a shared site it would let everyone post to your accounts.
+ZERNIO_ON = env("PEAKCUT_ZERNIO", "1") == "1"            # 0 hides the Zernio option completely
+ZERNIO_API = (env("ZERNIO_API_URL") or "https://api.zernio.com/v2").rstrip("/")
+# Where the Zernio links in the app go (the "Powered by Zernio" badge and the sign-up step): PeakCut's sponsor link.
+ZERNIO_LINK = (env("ZERNIO_LINK") or "https://zernio.link/haziq-qasmi").strip()
+
+
+def zernio_env_key() -> str:
+    return _secret("ZERNIO_API_KEY", "ZERNIO_API_KEY_FILE", r"\S{8,}")
+
+
 # ---------------------------------------------------------------- video
 MAX_SOURCE_HEIGHT = 1080
 OUT_W, OUT_H, OUT_FPS = 1080, 1920, 30
+# Where the streamer's webcam goes in the gameplay layout, in pixels of the 1080x1920 clip (its top-left
+# corner). The default is flush against the left edge, so it never floats in the air whatever its width,
+# a little above the middle: clear of the like/comment/share buttons
+# down the right of Shorts, Reels and TikTok, of the name and description along the bottom, of the search
+# icon at the top right, of the heading and of the captions, and above the game's main character, who is
+# usually in the middle. Both are clamped so the webcam always stays inside the clip.
+CAM_X = int(env("PEAKCUT_CAM_X") or "0")
+CAM_Y = int(env("PEAKCUT_CAM_Y") or "500")
 
 
 # The release people are told about: the What's new pop-up (web/index.html WN_VER is the same string), the bell
 # notice every account gets once, and the "new version" note an open page shows when it is older than this.
-RELEASE = "2026-12-12"
+RELEASE = "2026-12-22"
 RELEASE_NOTICE = env("PEAKCUT_RELEASE_NOTICE", "1") == "1"
+NEWS_ALWAYS = env("PEAKCUT_NEWS_ALWAYS", "0") == "1"      # for working on the pop-up: show it on every page load
 
 # https served by PeakCut itself, without a web server in front: both files set, and the site answers on https.
 # Meta only sends people back to https addresses after they connect Instagram. Leave empty for plain http.
