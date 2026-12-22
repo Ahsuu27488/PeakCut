@@ -27,7 +27,10 @@ HOOK = {"font": "Poppins ExtraBold", "size": 96, "ink": "14100E", "box": "FFFFFF
 # Urdu and Hindi in their own script: drawn with these whatever the style's font (its letters are Latin only), a
 # whole line at a time so the caption engine joins the letters and runs Urdu right to left
 # (heavy, rounded faces made for screens: the calligraphic Nastaliq and the thin Devanagari read badly on a video)
-SCRIPT_FONTS = {"ur": ("Noto Sans Arabic ExtraBold", "NotoSansArabic-ExtraBold.ttf", 1.0), "hi": ("Poppins ExtraBold", "Poppins-ExtraBold.ttf", 1.0)}
+SCRIPT_FONTS = {"ur": ("Noto Sans Arabic ExtraBold", "NotoSansArabic-ExtraBold.ttf", 1.0), "hi": ("Poppins ExtraBold", "Poppins-ExtraBold.ttf", 1.0),
+                # Vietnamese is written in Latin letters, but most caption fonts have none of its own (ơ, ư, the stacked
+                # tones), so it is drawn in Be Vietnam Pro (SIL OFL 1.1, from Google Fonts)
+                "vi": ("Be Vietnam Pro Bold", "BeVietnamPro-Bold.ttf", 1.0)}
 SIDE_MARGIN = 72  # a heading kept to a side: this far from the edge
 FONT_FILES = {**templates.FONTS, **{n: f for n, f, _ in SCRIPT_FONTS.values()}}
 CAP_MAX_W = 960   # captions never run wider than this, whatever is said
@@ -432,12 +435,17 @@ def _round_box(x0, y0, x1, y1, r):
             f"l {n(x0)} {n(y0 + r)} b {n(x0)} {n(y0)} {n(x0)} {n(y0)} {n(x0 + r)} {n(y0)}")
 
 
-_SCRIPT_RANGES = {"ur": re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]"), "hi": re.compile(r"[\u0900-\u097F]")}
+_SCRIPT_RANGES = {"ur": re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]"), "hi": re.compile(r"[\u0900-\u097F]"),
+                  "vi": re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯ\u1EA0-\u1EF9]")}   # the letters only Vietnamese has
 
 
 def _in_script(text, script) -> bool:
-    """Is this text written (mostly) in the given script's own letters (Urdu or Devanagari)?"""
+    """Is this text written (mostly) in the given script's own letters (Urdu or Devanagari), or, for "vi", in
+    Vietnamese (any of its own letters in it at all: one is enough, a heading with a single such letter would
+    still show a box in the heading's own font)?"""
     rx, letters = _SCRIPT_RANGES.get(script), [c for c in str(text or "") if c.isalpha()]
+    if script == "vi":
+        return bool(rx and any(rx.match(c) for c in letters))
     return bool(rx and letters and sum(1 for c in letters if rx.match(c)) >= len(letters) / 2)
 
 
