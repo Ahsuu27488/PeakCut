@@ -2,7 +2,7 @@
 
 A gaming stream is a game with a small webcam picture in one corner of it. The
 short that comes out of it is better when the game fills the screen and the
-webcam sits in the corner of it, instead of the whole 16:9 frame squeezed into
+webcam sits on the left of it, instead of the whole 16:9 frame squeezed into
 a band with blurred fill above and below.
 
 The webcam is found by the one thing a webcam always has and a game almost never

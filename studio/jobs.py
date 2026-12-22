@@ -1061,7 +1061,7 @@ def _render_one(job, clip, words):
             clip["end"] = new_end
         if clip["end"] <= clip["start"]:
             raise RuntimeError(f"Invalid clip timestamps: start ({clip['start']:.2f}s) must be before end ({clip['end']:.2f}s).")
-        # The gameplay layout puts the webcam in the corner. A clip can be switched to it when it is re-made,
+        # The gameplay layout puts the webcam on the left. A clip can be switched to it when it is re-made,
         # on a video that was made with another layout and so never had a webcam looked for: the look is made
         # here, on the render worker, rather than in the web request that asked for the re-make. The answer,
         # including "there is none", is kept on the video so it is looked at once.
@@ -1650,7 +1650,7 @@ def _covers(words: list, start: float, end: float) -> bool:
 def _webcam_in(path) -> list | None:
     """Where the webcam is in this file, as [x, y, w, h], or None. Only a sure answer is used.
 
-    A box that is a scoreboard drawn over the game would put a picture of a scoreboard in the corner of
+    A box that is a scoreboard drawn over the game would put a picture of a scoreboard over the left of
     the clip. One frame is also shown to the AI, which tells a person from a game character better than
     any measurement can; what it says is measured again on the picture, so it cannot do any harm."""
     if not path or not Path(path).is_file():
