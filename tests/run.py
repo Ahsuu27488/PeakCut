@@ -67,6 +67,7 @@ def main() -> int:
                 ("connecting YouTube, Instagram and TikTok", ["tests/test_connect.py"]),
                 ("every post credits the streamer", ["tests/test_credit.py"]),
                 ("the new-version notice", ["tests/test_updates.py"]),
+                ("updating a copy whose files were changed by hand", ["tests/test_update_own_changes.py"]),
                 ("no limits by default", ["tests/test_limits.py"]),
                 ("captions never overlap, stuck clips, sentence endings", ["tests/test_stuck.py"]),
                 ("ad breaks and frozen screens", ["tests/test_static.py"]),

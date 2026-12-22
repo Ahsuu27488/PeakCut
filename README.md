@@ -314,7 +314,13 @@ until there is room. (`PEAKCUT_DATA` in `.env` still works and takes priority.)
 
 With a git install, press **Update now** on the notice in the dashboard, or switch on **Settings, Updates, Update
 automatically** (off by default). It waits until nothing is recording or being made, and keeps the old version if the
-new one can't start. To do it by hand instead:
+new one can't start.
+
+Changed PeakCut's code yourself? It still updates. Your changes are saved first in `data/my-changes`, then put back on
+top of the new version. If they don't fit, or PeakCut can't start with them, it runs the new version without them and
+the dashboard tells you where they are. Commits of your own on `main` come back as plain edits (the commits themselves
+stay in git under `refs/peakcut/my-changes`), so keep bigger work on a branch of its own: PeakCut never updates a
+folder that is on another branch. New files you added are left alone.
 
 PeakCut checks GitHub once a minute while it runs. When a newer version is out, the dashboard shows a notice
 within a minute or two (no restart needed), with what changed
