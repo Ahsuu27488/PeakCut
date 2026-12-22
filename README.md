@@ -40,7 +40,7 @@ This repository is the free, open-source PeakCut: you run it yourself and bring 
 | Live recording | Only while your computer is on | On PeakCut's servers: your computer can be off |
 | Posting to YouTube and TikTok | Paste one [Zernio][zernio] key, or make your own developer apps | Connect your account in one click |
 | YouTube links YouTube blocks | Download the video and upload it | Extra routes that get the video for you |
-| Newest features | Added here later, and not all of them | First, like the "follow the speaker" layout |
+| Newest features | Added here later, and not all of them | First |
 | Updates | Update now in the dashboard | Always the latest version |
 
 Found PeakCut through GitHub and just want clips? [peakcut.live](https://peakcut.live) is the quickest way.
@@ -58,9 +58,15 @@ Get the open-source version only from this repository: forks and copies linked e
 ## What it does
 
 - **Clips from any video.** Transcribes the audio, asks an AI which moments would hold a stranger's attention, and
-  renders each one with captions in one of three styles.
+  renders each one with captions in one of 23 ready-made styles, or a style of your own. Let it decide how many clips,
+  how long and how good, or set that yourself, and tell the AI in your own words what to look for.
+- **Layouts for every video.** Fill the screen, split two people, game with the facecam on top, or follow the speaker.
+- **Fix it by hand.** Mark a part of the video to clip it yourself, re-trim a clip in seconds, or open it in the Studio
+  for cuts, text and music.
 - **Live clipping.** Records a stream into a rolling buffer and clips as it happens, using loudness, chat activity
-  and the transcript.
+  and the transcript. Clip any part from the live timeline, or pause the AI while the stream keeps recording.
+- **Several languages.** Hears English, Arabic and Russian. Captions can be translated into other languages, with fonts
+  for Urdu, Hindi, Cyrillic and Vietnamese.
 - **Workspaces per creator.** Channels, clip settings, posting rules and an activity log for each creator you clip.
 - **Posting.** Paste one [Zernio][zernio] key to post to YouTube, Instagram, TikTok, X, LinkedIn and Threads, or use
   your own developer apps. Then queue or auto-post finished clips, with spacing and daily caps (see
@@ -141,7 +147,7 @@ PEAKCUT_AI_MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite
 PEAKCUT_AI_KEY=your-key-here
 ```
 
-**Which Gemini model.** Older models may be refused for new keys: in Settings, AI, press **Find models** to see what
+**Which Gemini model.** Older models may be refused for new keys: on the **AI** page, press **Find models** to see what
 yours can use.
 
 | `PEAKCUT_AI_PROVIDER` | Service | Where to get a key |
@@ -163,7 +169,7 @@ yours can use.
 - `PEAKCUT_AI_MODELS` is the model id exactly as the service names it. Model names change often, so check the
   service's current list. Several ids separated by commas are tried in order, which gives you a fallback.
 - A fast, inexpensive model is the right choice. A one-hour video is read in about four requests.
-- You pay the AI service directly for what you use. The **AI usage** page in the app shows how many requests and
+- You pay the AI service directly for what you use. The **AI** page in the app shows how many requests and
   tokens each video took.
 - Speech to text does not use the AI service. It runs on your own machine, so audio never leaves it.
 
@@ -196,7 +202,6 @@ Everything is set through environment variables, normally in a `.env` file next 
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional: Sign in with Google, and connecting YouTube |
 | `PEAKCUT_SMTP_*`, `PEAKCUT_MAIL_FROM` | Optional: confirmation and password emails |
 | `PEAKCUT_DATA` | Where videos, clips and the database are kept (default `./data`) |
-
 | `ZERNIO_API_KEY` | Post through Zernio with one key (see [Posting your clips](#posting-your-clips)) |
 
 `.env`, the `secrets/` folder and all user data are ignored by git. Keep keys there, never in the code.
@@ -211,9 +216,9 @@ set it up. Both stay available, and you can use them side by side.
 [Zernio][zernio], PeakCut's sponsor, posts to YouTube, Instagram, TikTok, X, LinkedIn and Threads through one API
 key, so you don't have to register a developer app with each network.
 
-1. Make an account on [Zernio][zernio] and connect the social accounts you want to post to there.
+1. [Get a free key from Zernio][zernio]: make an account (free for 2 social accounts, no card needed) and connect the social accounts you want to post to there.
 2. On Zernio's **API keys** page, create a key and copy it. Zernio shows it only once.
-3. In PeakCut, open **Settings → Connected apps**, press **Add key** on the Zernio card and paste it. PeakCut checks
+3. In PeakCut, open **Settings → Connected apps**, paste it on the Zernio card and press **Connect**. PeakCut checks
    the key with Zernio and lists your Zernio accounts. Accounts you add or remove on Zernio later show up in PeakCut by themselves.
 
 From then on, Zernio accounts can be picked like any other: when posting a clip, on the Schedule, and for a
@@ -228,7 +233,7 @@ Good to know:
 - On your own computer (sign-in off) you can put the key in `.env` instead: `ZERNIO_API_KEY=...` (or
   `ZERNIO_API_KEY_FILE` pointing to a file with it). On a shared site the `.env` key is ignored, so nobody can post
   to your accounts.
-- Zernio is a separate service with its own pricing, including a free tier; see [Zernio][zernio]. Posts to X go
+- Zernio is a separate service with its own pricing, which can change; see [Zernio][zernio]. Posts to X go
   through X's paid API, so Zernio passes X's per-post charge on. PeakCut itself stays free, and Zernio is never
   required.
 - `PEAKCUT_ZERNIO=0` hides the Zernio option. `ZERNIO_LINK` sets where the Zernio links in the app go.
