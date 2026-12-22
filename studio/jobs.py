@@ -205,7 +205,7 @@ def public(job) -> dict:
     ai = job.get("ai") or {}
     out["ai"] = {"tokens": ai.get("tokens", 0), "note": ai.get("note", ""), "used": bool(ai.get("model"))}   # never the model, never raw errors
     from . import posting      # here, not at the top: posting imports this module
-    c = creators.get(job.get("creator"))
+    c = creators.get(job.get("creator")) if ctx.uid_or_none() else None      # streamers belong to a person
     out["credit"] = posting.credit_line(c, job.get("uploader", "")) if c else ""   # shown under the post text, added when posted
     if job.get("status") == "queued":
         n = _q.ahead().get(job["id"])
