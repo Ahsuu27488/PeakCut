@@ -104,6 +104,24 @@ try:
     with patch.object(_ai, "see", return_value=("I am a text model.", 0, 0)):
         check("an answer that is neither is not believed", brain.look_for_facecam(b"jpeg")["looked"], False)
 
+    # ---- a video is looked at once: not twice for one file, and not once per clip re-made at the same time
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    looks = []
+    def slow_look(path):
+        looks.append(str(path)); time.sleep(0.2)
+    with patch.object(jobs, "_webcam_in", side_effect=slow_look):
+        jobs._facecam_at({"id": "cam-same", "source_path": "a.mp4"}, "a.mp4")
+        check("a video with no webcam is looked at once when the clip is cut from that same file", looks, ["a.mp4"])
+        looks.clear()
+        jobs._facecam_at({"id": "cam-piece", "source_path": "a.mp4"}, "piece.mp4")
+        check("a clip's own piece is looked at first, then the whole video", looks, ["piece.mp4", "a.mp4"])
+        looks.clear()
+        vid = {"id": "cam-many", "source_path": "a.mp4"}
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(lambda _: jobs._facecam_at(vid, "a.mp4"), range(4)))
+        check("four clips re-made together make one look", looks, ["a.mp4"])
+
     # ---- the layout: the game fills the screen and the webcam sits in the corner
     f = render._filter("gameplay", 1920, [0, 0, 300, 170])
     check("the game fills the screen", "scale=1080:1920" in f and "crop=1080:1920" in f, True)

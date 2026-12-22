@@ -1054,6 +1054,7 @@ def _render_one(job, clip, words):
         # here, on the render worker, rather than in the web request that asked for the re-make. The answer,
         # including "there is none", is kept on the video so it is looked at once.
         if ((clip.get("look") or {}).get("layout") or clip.get("layout")) == "gameplay" and not clip.get("facecam"):
+            usage.set_context(job.get("creator"), job.get("title") or "")
             box = _facecam_at(job, src)
             if box:
                 clip["facecam"] = box
@@ -1649,13 +1650,10 @@ def _facecam(job) -> list | None:
 
     A look that finds nothing is remembered as well (`facecam_checked`), so a video without a webcam is
     looked at once and never again, not once per clip and not once per re-make."""
-    if job.get("facecam") or job.get("facecam_checked"):
-        return job.get("facecam")
-    box = _webcam_in(job.get("source_path"))
-    job["facecam"], job["facecam_checked"] = box, True
-    if job.get("dir"):
-        save(job)
-    return box
+    return _facecam_at(job, job.get("source_path"))
+
+
+_cam_locks: dict = {}       # one per video: clips re-made together wait for the first one's look
 
 
 def _facecam_at(job, src) -> list | None:
@@ -1665,15 +1663,16 @@ def _facecam_at(job, src) -> list | None:
     gameplay layout when it is re-made may be the first thing to need a webcam on a video made with
     another layout. Only a file that is still here can be looked at (the video, or a live clip's own
     saved piece of the stream); the answer, including "there is none", is kept on the video."""
-    if known := job.get("facecam"):
-        return known
-    if job.get("facecam_checked"):
-        return None
-    box = _webcam_in(src) or _webcam_in(job.get("source_path"))
-    job["facecam"], job["facecam_checked"] = box, True
-    if job.get("dir"):
-        save(job)
-    return box
+    with _cam_locks.setdefault(job.get("id"), threading.Lock()):
+        if job.get("facecam") or job.get("facecam_checked"):
+            return job.get("facecam")
+        box, whole = _webcam_in(src), job.get("source_path")
+        if not box and whole and str(whole) != str(src):      # the same file is never shown to the AI twice
+            box = _webcam_in(whole)
+        job["facecam"], job["facecam_checked"] = box, True
+        if job.get("dir"):
+            save(job)
+        return box
 
 
 def _run_job(job):
