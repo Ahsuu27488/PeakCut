@@ -284,12 +284,10 @@ label.ck input{accent-color:var(--brand);margin:0}
 
 /* ---------- home hero + composer */
 .hero{position:relative;padding:32px 28px 34px;text-align:center}
-/* a small orange glow close around the box */
-.hero::before{content:"";position:absolute;inset:0 0 -40px;z-index:0;pointer-events:none;background:radial-gradient(540px 135px at 50% 58%,rgba(255,122,20,.42),rgba(255,138,44,.20) 60%,rgba(255,150,64,0) 100%)}
-/* small x marks near the box only: none behind the words, none out at the edges */
-.hero .ga-bg canvas{-webkit-mask-image:radial-gradient(610px 170px at 50% 55%,#000 60%,transparent 100%),radial-gradient(330px 120px at 50% 18%,transparent 75%,#000 100%);mask-image:radial-gradient(610px 170px at 50% 55%,#000 60%,transparent 100%),radial-gradient(330px 120px at 50% 18%,transparent 75%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.hero .ga-bg{position:absolute;top:24px;bottom:-40px;left:0;width:100%;pointer-events:none;user-select:none;z-index:0;
+/* one soft wave of orange with its small marks melted into it (gradient-ascii.js draws both together) */
+.hero .ga-bg{position:absolute;top:0;bottom:-90px;left:0;width:100%;pointer-events:none;user-select:none;z-index:0;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 70%,transparent 100%)}
+.hero .ga-bg canvas{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 .hero>:not(.ga-bg){position:relative;z-index:2}
 #view{position:relative;z-index:1}
 .hero h2{font-size:clamp(21px,5.2vw,28px);font-weight:700;letter-spacing:-.03em;color:var(--brand-ink);line-height:1.2;text-wrap:balance}
@@ -2853,9 +2851,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
   .composer-bar>.chip,.composer-bar .pick>.chip,.composer-bar .tpc>.chip{padding:0 8px;gap:6px;font-size:13px;border-radius:12px}
   .composer-bar>.chip-ic{height:54px;border-radius:14px}
   .composer-bar .tpc>.chip small,.composer-bar .pick>.chip>svg{display:none}
-  .hero::before{background:radial-gradient(230px 190px at 50% 66%,rgba(255,122,20,.42),rgba(255,138,44,.20) 60%,rgba(255,150,64,0) 100%)}
-  .hero .ga-bg canvas{-webkit-mask-image:radial-gradient(260px 210px at 50% 55%,#000 60%,transparent 100%),radial-gradient(190px 110px at 50% 24%,transparent 80%,#000 100%);mask-image:radial-gradient(260px 210px at 50% 55%,#000 60%,transparent 100%),radial-gradient(190px 110px at 50% 24%,transparent 80%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-  .hero{padding:40px 14px 48px}.hero .ga-bg{top:0;bottom:0}
+  .hero{padding:40px 14px 48px}.hero .ga-bg{top:0;bottom:-40px}
   .hero>p{margin-bottom:24px}.composer-bar{gap:10px;padding:6px 14px 14px}
   .composer-bar{position:relative}.composer-bar .pick{position:static}.composer-bar .pick-menu{left:12px;right:12px;top:46px;min-width:0;max-width:none}
   /* Streamers: the search over one even row of filters; streams in two columns that fit */
@@ -4297,7 +4293,7 @@ function go(v, tab, fromHistory) {
   else if (v === "schedule") { view.innerHTML = `<div id="sched"></div>`; schMarkSeen(); loadSchedule(); }
   else view.innerHTML = `<div id="stream"></div><div id="cbody"></div>`;   // the live player stays put across tabs: no restart, no rebuffer
   if ($("#add")) drawAdd(v === "overview" ? "hero" : "compact");
-  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#ff7a14", "#ff7a14"], shape: "horizon", characters: "x", lightMode: true, cellSize: 11, density: 0.6, glyphOpacity: 1, gradientOpacity: 0, glow: 0, grain: 0, mouseInteraction: false, clickEffect: "none"}); } catch {} }
+  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#ff8a2b", "#ffb066", "#ffd08a", "#ffe3bf", "#ffffff"], shape: "horizon", characters: "-+xX", lightMode: true, cellSize: 16, density: 0.8, glyphOpacity: 0.36, gradientOpacity: 0.44, glow: 0.08, grain: 0.03, mouseInteraction: false, clickEffect: "none"}); } catch {} }
   if (v === "settings") drawSettings();
   if (v === "styles") loadTpls().then(tplRoute);
   if (v.startsWith("c:")) setTab(S.ctab);
