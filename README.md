@@ -11,7 +11,20 @@ Paste a YouTube, Twitch or Kick link (or upload a file) and PeakCut finds the mo
 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also record a
 creator's live stream and clip the highlights while the stream is still running.
 
-If PeakCut helps you, you can [support my project](https://haziqqasmi.com/membership).
+## Sponsors
+
+PeakCut is free and open source. Thank you to our sponsor for helping keep it that way.
+
+If PeakCut helps you, you can [support my project](https://haziqqasmi.com/membership) too.
+
+<table>
+  <tr>
+    <td width="72" align="center"><a href="https://zernio.link/haziq-qasmi"><img src="web/brand/zernio.png" alt="Zernio" width="56" height="56"></a></td>
+    <td><b><a href="https://zernio.link/haziq-qasmi">Zernio</a></b>, official sponsor<br>
+      One API for posting to YouTube, Instagram, TikTok, X, LinkedIn and Threads. It is the recommended way to post
+      from PeakCut: see <a href="#posting-your-clips">Posting your clips</a>.</td>
+  </tr>
+</table>
 
 ## This repository or peakcut.live
 
@@ -24,7 +37,7 @@ This repository is the free, open-source PeakCut: you run it yourself and bring 
 | Setup | Python, ffmpeg and a terminal | None: sign in and paste a link |
 | AI | Your own key from an AI service | Included |
 | Live recording | Only while your computer is on | On PeakCut's servers: your computer can be off |
-| Posting to YouTube and TikTok | Make your own developer apps first | Connect your account in one click |
+| Posting to YouTube and TikTok | Paste one [Zernio][zernio] key, or make your own developer apps | Connect your account in one click |
 | YouTube links YouTube blocks | Download the video and upload it | Extra routes that get the video for you |
 | Newest features | Added here later, and not all of them | First, like the "follow the speaker" layout |
 | Updates | Update now in the dashboard | Always the latest version |
@@ -48,7 +61,8 @@ Get the open-source version only from this repository: forks and copies linked e
 - **Live clipping.** Records a stream into a rolling buffer and clips as it happens, using loudness, chat activity
   and the transcript.
 - **Workspaces per creator.** Channels, clip settings, posting rules and an activity log for each creator you clip.
-- **Posting.** Connect YouTube, Instagram, TikTok, X, LinkedIn and Threads with your own developer apps, then queue or auto-post finished clips, with spacing and daily caps (see
+- **Posting.** Paste one [Zernio][zernio] key to post to YouTube, Instagram, TikTok, X, LinkedIn and Threads, or use
+  your own developer apps. Then queue or auto-post finished clips, with spacing and daily caps (see
   [Posting your clips](#posting-your-clips)).
 - **No sign-in on your own computer.** It opens straight into the dashboard. On a shared server, switch accounts on
   (`PEAKCUT_ACCOUNTS=1`) for email or Google sign-in and an admin dashboard.
@@ -170,13 +184,49 @@ Everything is set through environment variables, normally in a `.env` file next 
 | `PEAKCUT_SMTP_*`, `PEAKCUT_MAIL_FROM` | Optional: confirmation and password emails |
 | `PEAKCUT_DATA` | Where videos, clips and the database are kept (default `./data`) |
 
+| `ZERNIO_API_KEY` | Post through Zernio with one key (see [Posting your clips](#posting-your-clips)) |
+
 `.env`, the `secrets/` folder and all user data are ignored by git. Keep keys there, never in the code.
 
 ## Posting your clips
 
-PeakCut can post finished clips for you, by hand, on a schedule, or by itself as they are made. Register your own app
-with each network once, and people connect their accounts with one click. In **Settings → Connected apps**, press
-**Set up** on each and follow the steps shown, or put the keys in `.env` (see [`.env.example`](.env.example) and
+PeakCut can post finished clips for you, by hand, on a schedule, or by itself as they are made. There are two ways to
+set it up. Both stay available, and you can use them side by side.
+
+### Recommended: Zernio, one key for six networks
+
+[Zernio][zernio], PeakCut's sponsor, posts to YouTube, Instagram, TikTok, X, LinkedIn and Threads through one API
+key, so you don't have to register a developer app with each network.
+
+1. Make an account on [Zernio][zernio] and connect the social accounts you want to post to there.
+2. On Zernio's **API keys** page, create a key and copy it. Zernio shows it only once.
+3. In PeakCut, open **Settings → Connected apps**, press **Add key** on the Zernio card and paste it. PeakCut checks
+   the key with Zernio and lists your Zernio accounts. Accounts you add or remove on Zernio later show up in PeakCut by themselves.
+
+From then on, Zernio accounts can be picked like any other: when posting a clip, on the Schedule, and for a
+streamer's or campaign's auto-post. PeakCut uploads the clip to Zernio, Zernio posts it, and the post shows as
+Posted with its link once it is up (or Failed, with Zernio's reason). Views are not tracked for Zernio posts; see
+them in Zernio.
+
+Good to know:
+
+- The key is checked when you save it, kept in your own data folder, and never shown again (only its last four
+  characters). With sign-in switched on, each person pastes their own key and only sees their own accounts.
+- On your own computer (sign-in off) you can put the key in `.env` instead: `ZERNIO_API_KEY=...` (or
+  `ZERNIO_API_KEY_FILE` pointing to a file with it). On a shared site the `.env` key is ignored, so nobody can post
+  to your accounts.
+- Zernio is a separate service with its own pricing, including a free tier; see [Zernio][zernio]. Posts to X go
+  through X's paid API, so Zernio passes X's per-post charge on. PeakCut itself stays free, and Zernio is never
+  required.
+- `PEAKCUT_ZERNIO=0` hides the Zernio option. `ZERNIO_LINK` sets where the Zernio links in the app go.
+- AI agents: [skills/zernio-posting/SKILL.md](skills/zernio-posting/SKILL.md) tells an agent how to post PeakCut
+  clips through Zernio.
+
+### Alternative: your own developer apps
+
+If you would rather not use a service in between, register your own app with each network once, and people connect
+their accounts with one click. In **Settings → Connected apps**, under **Or use your own apps**, press **Set up** on
+each and follow the steps shown, or put the keys in `.env` (see [`.env.example`](.env.example) and
 [DEPLOY.md](DEPLOY.md#connecting-youtube-instagram-and-tiktok)):
 
 | Network | Where to make the app | Keys in `.env` |
@@ -290,3 +340,6 @@ post, and for following the terms of the sites you fetch from and post to.
 2.0); the licence texts are in the same folder.
 
 The licence covers the code, not the PeakCut name or logo: see [TRADEMARKS.md](TRADEMARKS.md).
+
+<!-- Zernio's sponsor link, used by every Zernio link above. The app uses the same link (ZERNIO_LINK in studio/config.py). -->
+[zernio]: https://zernio.link/haziq-qasmi

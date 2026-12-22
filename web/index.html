@@ -540,6 +540,26 @@ a.ai-link{text-decoration:none}
 .applogo{flex:none;width:52px;height:52px;border-radius:14px;background:var(--muted);display:grid;place-items:center}
 .applogo svg{width:30px;height:30px}
 .apptx{flex:1;min-width:0}.apptx>b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;color:var(--brand-ink)}.apptx>span{display:block;margin-top:2px;font-size:13px;color:var(--dim)}
+.zn-card{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:18px 20px 0}
+.zn-top{display:flex;align-items:center;gap:16px}
+.zn-logo{flex:none;width:44px;height:44px;border-radius:12px;display:block}
+.zn-tx{flex:1;min-width:0}.zn-tx>span{display:block;margin-top:3px;font-size:13px;color:var(--dim)}
+.zn-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.zn-title b{font-size:16px;color:var(--text);letter-spacing:-.01em}
+.zn-card .pill.rec{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.zn-nets{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.zn-net{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--muted);font-size:12px;font-weight:600;color:var(--dim)}
+.zn-net b{font-weight:700;color:var(--text)}
+.zn-card .applist{margin-top:14px;border-top:1px solid var(--line)}
+.zn-empty{margin:14px 0 0;font-size:13px;color:var(--dim)}.zn-empty a,.zn-setup a{color:var(--brand-deep);font-weight:600}.zn-empty a:hover,.zn-setup a:hover{color:var(--brand-ink)}
+.zn-setup{margin-top:16px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;gap:14px}
+.zn-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zn-steps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text)}
+.zn-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);font-weight:700;font-size:12px;display:grid;place-items:center}
+.zn-keyrow{display:flex;gap:8px;margin-top:6px}.zn-keyrow input{flex:1;min-width:0}
+.zn-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px -20px 0;padding:10px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+.acc-via{font-style:normal;font-size:10.5px;font-weight:600;color:var(--dim);background:var(--muted);border-radius:999px;padding:1px 7px}
+.zbadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--brand-deep);text-decoration:none;transition:color .15s ease}
+.zbadge:hover{color:var(--brand-ink)}.zbadge img{border-radius:4px;display:block}.zbadge svg{width:12px;height:12px}
 .appn{font-size:12px;font-weight:600;color:var(--good);background:var(--good-soft);border-radius:999px;padding:1px 9px}
 .applogo .sch-plat.big{width:30px;height:30px;border-radius:8px}.applogo .sch-plat.big svg{width:17px;height:17px}
 .appcard .pill.soon{background:var(--muted);color:var(--dim)}.appcard .pill.soon svg{width:13px;height:13px}
@@ -2113,9 +2133,12 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .wn-art.play{background:linear-gradient(135deg,#3B2416,#6B3A1E)}
 .wn-art.cam{background:linear-gradient(135deg,#FFF1E2,#FFD9B8)}
 .wn-art.lang{background:linear-gradient(135deg,#FFF7EF,#FFE6CF)}
-.wn-art.ask,.wn-art.auto{background:linear-gradient(135deg,#FFF4EA,#FFE2C8)}
+.wn-art.zernio,.wn-art.ask,.wn-art.auto{background:linear-gradient(135deg,#FFF4EA,#FFE2C8)}
 .wn-art.tl,.wn-art.trim{background:linear-gradient(135deg,#3B2416,#6B3A1E)}
 .wn-art.kits{background:linear-gradient(135deg,#FFE2C8,#FFF4EA)}
+.wa-zer{display:flex;align-items:center;gap:14px}.wa-zer img{width:54px;height:54px;border-radius:14px;background:#fff;border:1px solid #FBD3B4;object-fit:contain;padding:6px}
+.wa-zl{width:40px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--brand) 0 6px,transparent 6px 10px)}
+.wa-nets{display:grid;grid-template-columns:repeat(3,34px);gap:8px}.wa-nets i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}.wa-nets i svg{width:19px;height:19px;fill:#fff}
 .wa-tl{display:flex;flex-direction:column;align-items:center;gap:10px}
 .wa-wave{position:relative;width:250px;height:56px;border-radius:9px;background:#1d1713;display:flex;align-items:flex-end;gap:3px;padding:6px 8px}.wa-wave i{flex:1;border-radius:2px;background:#7A6A5E}
 .wa-sel{position:absolute;top:0;bottom:0;left:56%;width:24%;border:2px solid var(--brand);border-radius:7px;background:rgba(255,139,51,.28)}
@@ -3111,8 +3134,36 @@ const getVid = j => `<div class="getvid"><span class="nc-ic">${ic("down")}</span
     <button class="btn primary" data-act="regetfile" data-j="${esc(j.id)}">${ic("up")}Upload it</button></div></div>`;
 // Posting needs at least one platform's app set up on this server (Settings, Connected apps, by an admin). Until then
 // people who aren't admins see a short note instead of posting controls; the admin sees how to set it up.
-const postSoon = () => !S.status.user?.is_admin && !Object.values(S.status.connect || {}).some(Boolean) && !(S.accounts || []).length;
+const postSoon = () => !S.status.user?.is_admin && !Object.values(S.status.connect || {}).some(Boolean) && !S.status.zernio && !(S.accounts || []).length;
 const soonBox = (t = "Posting straight to YouTube, TikTok and Instagram isn't set up on this server yet. An admin can set it up in Settings, Connected apps. For now, download the clip and copy its post text.") => `<div class="soonbox"><span class="pill">Not set up</span><span>${esc(t)}</span></div>`;
+// Zernio: the recommended way to post. One API key from zernio.com reaches every account connected there, with no
+// developer apps to register. The key is checked with Zernio when saved and never shown again.
+const ZN_NETS = [["youtube", "YouTube"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["twitter", "X"], ["linkedin", "LinkedIn"], ["threads", "Threads"]];
+function znCard(z, accs) {
+  const open = S.setupOpen === "zernio" || (!z.ready && S.setupOpen !== "-zernio");
+  const count = k => accs.filter(a => a.platform === k).length;
+  const nets = `<div class="zn-nets">${ZN_NETS.map(([k, n]) => `<span class="zn-net" title="${esc(n)}: ${z.ready ? count(k) + " connected" : "available"}">${schPlat(k)}${n}${z.ready && count(k) ? ` <b>${count(k)}</b>` : ""}</span>`).join("")}</div>`;
+  const rows = accs.length ? `<div class="applist">${accs.map(a => `<div class="accrow">${schPlat(a.platform, true)}
+      <div class="acctx"><b>${esc(a.name)}</b><span>${esc(a.detail || "Through Zernio")}</span></div><span class="pill ok"><i></i>Ready</span></div>`).join("")}</div>`
+    : z.ready ? `<p class="zn-empty">No accounts yet. Connect them on <a href="${esc(z.link)}" target="_blank" rel="noopener">Zernio</a> and they show up here by themselves.</p>` : "";
+  const act = z.ready ? `<button class="btn sm ghost icon" data-act="znopen" title="Change the Zernio key" aria-label="Change the Zernio key">${ic("cog")}</button>`
+    : open ? "" : `<button class="btn sm primary" data-act="znopen">${ic("plus")}Add key</button>`;
+  const step = (n, t) => `<li><span class="zn-n">${n}</span><span>${t}</span></li>`;
+  const panel = open ? `<div class="zn-setup">
+      <ol class="zn-steps">${step(1, `Make an account on <a href="${esc(z.link)}" target="_blank" rel="noopener">Zernio</a> and connect the social accounts you want to post to.`)}
+        ${step(2, "On Zernio's <b>API keys</b> page, create a key and copy it. Zernio shows it only once.")}${step(3, "Paste it below. PeakCut checks it with Zernio and brings in your accounts.")}</ol>
+      ${z.from_env ? `<p class="sub">Using the key from the .env file (ZERNIO_API_KEY). Paste one here to use another.</p>` : ""}
+      <label class="f">Zernio API key<span class="zn-keyrow"><input id="zn_key" type="password" placeholder="${z.ready ? "Saved (" + esc(z.hint) + "). Paste a new one to replace it" : "Paste your key"}" autocomplete="off" spellcheck="false">
+        <button class="btn primary" data-act="znsave">Save</button></span></label>
+      ${z.ready ? `<div class="row">${!z.from_env ? `<button class="btn sm ghost" data-act="znforget">Remove key</button>` : ""}<button class="btn sm ghost" data-act="znclose">Close</button></div>` : ""}</div>` : "";
+  return `<div class="zn-card${z.ready ? " ready" : ""}">
+    <div class="zn-top"><img class="zn-logo" src="/brand/zernio.png" alt="Zernio" width="56" height="56">
+      <div class="zn-tx"><div class="zn-title"><b>Zernio</b>${accs.length ? `<span class="appn">${accs.length} connected</span>` : `<span class="pill rec">Recommended</span>`}</div>
+        <span>${z.ready ? "Your clips post to these accounts through Zernio. Add more on Zernio and they appear here." : "One key for YouTube, Instagram, TikTok, X, LinkedIn and Threads. No developer apps to register."}</span></div>
+      <div class="appact">${act}</div></div>
+    ${nets}${rows}${panel}
+    <div class="zn-foot"><a class="zbadge" href="${esc(z.link)}" target="_blank" rel="noopener"><img src="/brand/zernio.png" alt="" width="14" height="14">Powered by Zernio${ic("upright")}</a><span>PeakCut's official sponsor</span></div></div>`;
+}
 const since = ts => { const m = Math.max(0, Math.round((Date.now() / 1000 - ts) / 60)); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`; };
 function drawStream() {
   const box = $("#stream"); if (!box) return;
@@ -3538,6 +3589,7 @@ const WN_VER = "2026-12-12";                 // the same string as config.RELEAS
 const WN_TITLE = "New in PeakCut";
 // post: only shown to people who can post from PeakCut yet
 const WN = [
+  {ic: "send", art: "zernio", t: "Post everywhere with Zernio", tag: "New", d: "One Zernio key posts your clips to YouTube, TikTok, Instagram, X, LinkedIn, Threads and more. Optional: your own apps still work."},
   {ic: "radio", art: "tl", t: "Live timeline and Pause AI", tag: "New", d: "Mark any part of a live stream and clip it. Pause AI stops its checks while the stream keeps recording."},
   {ic: "bulb", art: "ask", t: "Tell AI what to clip", tag: "New", d: "Say which moments you want, in your own words. On videos and on live streams."},
   {ic: "sliders", art: "kits", t: "12 new styles and moving headings", tag: "New", d: "Headings can slide, bounce, tilt and have rounded corners. Put a plain colour behind the video."},
@@ -3546,11 +3598,14 @@ const WN = [
   {ic: "chat", art: "lang", t: "Headings in your captions' language", d: "Translated captions get a translated heading. Bolder fonts for Urdu and Hindi."},
 ];
 const wnList = () => WN.filter(x => !x.post || !postSoon());
+// the networks Zernio posts to, with their own logos (drawn when the window opens: the logo tables come later in the page)
+const wnNets = () => ["youtube", "tiktok", "instagram", "twitter", "linkedin", "threads"].map(k => APPS_BAR[k] || PLAT_MORE[k]).filter(Boolean);
 const WN_ART = {
   styles: `<div class="wa-phones"><i class="wa-ph"><b class="wa-cap a">THIS IS</b></i><i class="wa-ph mid"><b class="wa-hook">BIG MOMENT</b><b class="wa-cap b">INSANE</b></i><i class="wa-ph"><b class="wa-cap c">no way</b></i></div>`,
   play: `<div class="wa-phones"><i class="wa-ph play"><span class="wa-tri"></span><b class="wa-cap a">WAIT</b><span class="wa-bar"><i></i></span></i></div>`,
   cam: `<div class="wa-game"><span class="wa-hud"></span><span class="wa-cam"><i></i></span></div>`,
   lang: `<div class="wa-langs"><span>English</span><span dir="rtl">اردو</span><span>हिंदी</span><span dir="rtl">العربية</span><span>Español</span></div>`,
+  zernio: () => `<div class="wa-zer"><img src="/brand/zernio.png" alt=""><span class="wa-zl"></span><div class="wa-nets">${wnNets().map(([n, bg, svg]) => `<i style="background:${bg}" title="${esc(n)}">${svg}</i>`).join("")}</div></div>`,
   tl: `<div class="wa-tl"><div class="wa-wave">${Array.from({length: 26}, (_, i) => `<i style="height:${18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%"></i>`).join("")}<span class="wa-sel"></span></div><b class="wa-pause">${ic("pause")}Pause AI</b></div>`,
   ask: `<div class="wa-ask"><span>${ic("bulb")}the moment he talks about his dad</span><b>${ic("bulb")}Tell AI</b></div>`,
   kits: `<div class="wa-phones"><i class="wa-ph"><b class="wa-hook t1">NO WAY</b></i><i class="wa-ph mid fill"><b class="wa-hook t2">HE DID IT</b><b class="wa-cap b">INSANE</b></i><i class="wa-ph"><b class="wa-hook t3">wait…</b></i></div>`,
@@ -3840,7 +3895,7 @@ const cpgLook = e => { const d = S.cpg[e.key]; if (!d) return e;      // the cam
 const AP_GAPS = [[0, "As soon as made"], [60, "1 hour"], [180, "3 hours"], [300, "5 hours"], [720, "12 hours"], [1440, "1 day"]];
 function cpgAuto(e) {
   const a = {on: false, accounts: [], min_score: 70, gap_min: 300, cap: 6, ...(e.autopost || {})}, k = esc(e.key), accs = S.accounts || [];
-  if (!accs.length) return `<div class="ce-empty">${ic("plug")}<span>Connect YouTube, Instagram or TikTok to post by itself.</span><button class="btn sm" data-act="go" data-v="settings" data-t="apps">Connect</button></div>`;
+  if (!accs.length) return `<div class="ce-empty">${ic("plug")}<span>${S.status.zernio ? "Add a Zernio key, or connect YouTube, Instagram or TikTok," : "Connect YouTube, Instagram or TikTok"} to post by itself.</span><button class="btn sm" data-act="go" data-v="settings" data-t="apps">Connect</button></div>`;
   const chip = (f, v, label, on) => `<button type="button" class="cpg-chip${on ? " on" : ""}" data-act="cpgap" data-key="${k}" data-f="${f}" data-v="${v}">${label}</button>`;
   const names = accs.filter(x => a.accounts.includes(x.id)).map(x => x.name);
   const gap = AP_GAPS.find(([v]) => v === a.gap_min)?.[1] || `${Math.round(a.gap_min / 60)} hours`;
@@ -3851,7 +3906,7 @@ function cpgAuto(e) {
   return `<label class="cpg-sw"><input type="checkbox" data-apon data-key="${k}"${a.on ? " checked" : ""}><i></i><b>${a.on ? "On" : "Off"}</b></label>
     <p class="cpg-sum${a.on ? " on" : ""}">${esc(sum)}</p>
     <div class="cpg-ap${a.on ? "" : " off"}">
-      <div class="cpg-row"><span>Post to</span><div class="cpg-chips">${accs.map(x => `<label class="sch-acc"><input type="checkbox" data-apacc="${esc(x.id)}" data-key="${k}"${a.accounts.includes(x.id) ? " checked" : ""}>${schPlat(x.platform)}<span>${esc(x.name)}</span></label>`).join("")}</div></div>
+      <div class="cpg-row"><span>Post to</span><div class="cpg-chips">${accs.map(x => `<label class="sch-acc"><input type="checkbox" data-apacc="${esc(x.id)}" data-key="${k}"${a.accounts.includes(x.id) ? " checked" : ""}>${schPlat(x.platform)}<span>${esc(x.name)}</span>${viaTag(x)}</label>`).join("")}</div></div>
       <div class="cpg-row"><span>Score</span><div class="cpg-chips">${[0, 50, 60, 70, 80, 90].map(v => chip("min_score", v, v ? `${v}+` : "Any", a.min_score === v)).join("")}</div></div>
       <div class="cpg-row"><span>Space</span><div class="cpg-chips">${AP_GAPS.map(([v, l]) => chip("gap_min", v, l, a.gap_min === v)).join("")}</div></div>
       <div class="cpg-row"><span>A day</span><div class="cpg-chips">${[1, 2, 3, 6, 10, 20].map(v => chip("cap", v, `${v}`, a.cap === v)).join("")}<small class="cpg-hint">per account</small></div></div>
@@ -4690,9 +4745,11 @@ function postPills(c) {
   }).join("");
 }
 const platOf = k => APPS_BAR[k] || PLAT_MORE[k];
+const viaTwin = a => a.via === "zernio" && (S.accounts || []).some(x => x.via !== "zernio" && x.platform === a.platform);   // the same app is also connected directly
+const viaTag = a => viaTwin(a) ? `<em class="acc-via">Zernio</em>` : "";
 function accPick(accs, attr, on) {      // the accounts to post to: a row each, with Select all when there are several
   return `<div class="apk"><div class="apk-h"><span>Post to</span>${accs.length > 1 ? `<button type="button" data-apkall>${accs.every(on) ? "Clear" : "Select all"}</button>` : ""}</div>
-    <div class="apk-l">${accs.map(a => `<label class="apk-r"><input type="checkbox" ${attr} value="${esc(a.id)}"${on(a) ? " checked" : ""}>${schPlat(a.platform)}<span class="apk-t"><b>${esc(a.name)}</b><small>${esc(platOf(a.platform)?.[0] || a.platform)}</small></span><i class="apk-ck">${ic("check")}</i></label>`).join("")}</div></div>`;
+    <div class="apk-l">${accs.map(a => `<label class="apk-r"><input type="checkbox" ${attr} value="${esc(a.id)}"${on(a) ? " checked" : ""}>${schPlat(a.platform)}<span class="apk-t"><b>${esc(a.name)}</b><small>${esc((platOf(a.platform)?.[0] || a.platform) + (viaTwin(a) ? " · Zernio" : ""))}</small></span><i class="apk-ck">${ic("check")}</i></label>`).join("")}</div></div>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest?.("[data-apkall]"); if (!b) return;
@@ -4723,7 +4780,7 @@ function clipWhere(c, full, a) {      // where a clip went; `full` (the clip win
   return `<div class="cw">${ps.map(p => {
     const due = p.status === "scheduled" && (p.due_at || 0) * 1000 <= Date.now() + 5000;     // "now", or its time has come: going out
     const retry = p.status === "scheduled" && p.error && !due;                              // it failed and tries again by itself
-    const [k, l] = p.status === "posted" ? ["ok", p.draft ? "In your TikTok drafts" : "Posted"] : p.status === "failed" ? ["bad", "Failed"] : p.status === "posting" && p.processing ? ["run", `Processing on ${platOf(p.platform)?.[0] || "the platform"}…`] : p.status === "posting" || due ? ["run", "Posting…"]
+    const [k, l] = p.status === "posted" ? ["ok", p.draft ? "In your TikTok drafts" : "Posted"] : p.status === "failed" ? ["bad", "Failed"] : p.status === "posting" && p.processing ? ["run", (p.via === "zernio" || String(p.account || "").startsWith("zn_")) ? (full ? "Posting through Zernio…" : "Posting…") : `Processing on ${(ZN_NETS.find(n => n[0] === p.platform) || [0, "the platform"])[1]}…`] : p.status === "posting" || due ? ["run", "Posting…"]
       : retry ? ["warn", `Failed · retry ${clock(p.due_at)}`] : ["wait", `${clock(p.due_at)}`];
     const inner = `${schPlat(p.platform)}<span class="cw-a">${esc(p.account_name)}</span><span class="cw-s ${k}">${k === "run" ? `<i class="cw-spin"></i>` : ""}${esc(l)}</span>${p.url ? ic("upright") : ""}`;
     const row = p.url ? `<a class="cw-r ${k}" href="${esc(p.url)}" target="_blank" rel="noopener" title="Open on ${esc(APPS_BAR[p.platform]?.[0] || "")}">${inner}</a>`
@@ -5724,7 +5781,7 @@ function nextSteps(o) {
   const st = [];
   if (!S.creators.length) st.push(["Add your first creator", "Give each streamer their own workspace, settings and folder.", "newcreator"]);
   if (!S.jobs.length) st.push(["Make your first clips", "Paste a video link in the box above.", "focusurl"]);
-  if (!S.accounts.length && !postSoon()) st.push(["Connect a posting account", "Connect a network in one click.", "go:settings"]);
+  if (!S.accounts.length && !postSoon()) st.push(["Connect a posting account", S.status.zernio ? "Recommended: paste one Zernio key. Or connect each network with your own apps." : "Connect a network in one click.", "go:settings"]);
   if (S.creators.length && !S.creators.some(c => c.auto_watch)) st.push(["Turn on auto-record", "Record by itself whenever a streamer goes live.", "go:c:" + S.creators[0].id + ":setup"]);
   return st;
 }
@@ -5781,7 +5838,7 @@ function schMonday(t = Date.now()) { const d = new Date(t); d.setHours(0, 0, 0, 
 function schAdd(t, days) { const d = new Date(t); d.setDate(d.getDate() + days); return d.getTime(); }
 const schKey = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const schTime = t => new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
-// X, LinkedIn and Threads: shown beside the post like the three above
+// networks only reachable through Zernio: shown beside the post like the three above
 const PLAT_MORE = {twitter: ["X", "#000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg>'],
   linkedin: ["LinkedIn", "#0A66C2", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45z"/></svg>'],
   threads: ["Threads", "#000", '<svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">@</text></svg>']};
@@ -5850,7 +5907,7 @@ function drawSchedule() {
         <button class="btn sm ${d.paused ? "primary" : ""}" data-act="schpause">${ic(d.paused ? "play" : "pause")}${d.paused ? "Resume" : "Pause"}</button></div></div>`;
   const note = d.paused ? `<div class="sch-note">${ic("pause")}<span>Posting is paused. Nothing goes out until you resume, except posts you send with Post now.</span></div>` : "";
   if (!accs.length && !(d.posts || []).length) {
-    return put(box, `<div class="sch-wrap">${tools}<div class="empty"><img src="/brand/favicon.svg" alt=""><b>Connect an account to start scheduling</b>Connect YouTube, Instagram, TikTok, X, LinkedIn or Threads, then plan your clips here.
+    return put(box, `<div class="sch-wrap">${tools}<div class="empty"><img src="/brand/favicon.svg" alt=""><b>Connect an account to start scheduling</b>${S.status.zernio ? "Add a Zernio key (recommended) or connect a network with your own apps" : "Connect YouTube, Instagram, TikTok, X, LinkedIn or Threads"}, then plan your clips here.
       <button class="btn primary" style="margin-top:12px" data-act="go" data-v="settings" data-t="apps">${ic("plug")}Connect accounts</button></div></div>`);
   }
   const today = schKey(Date.now()), by = {}, plats = [...new Set(accs.map(a => a.platform))], cnt = {};
@@ -5895,7 +5952,7 @@ function schActs(p, small) {
 const schClips = () => S.jobs.flatMap(j => j.clips.filter(c => c.status === "done").map(c => ({j, c, cp: campOf(j)})));
 function schAddOpen(t, hh) {
   const s = schState(), d = $("#schdlg"), accs = s.data?.accounts || [], day = new Date(+t);
-  if (!accs.length) return toast("Connect YouTube, Instagram or TikTok first.", "bad");
+  if (!accs.length) return toast(S.status.zernio ? "Add a Zernio key or connect an account first, in Settings, Connected apps." : "Connect YouTube, Instagram or TikTok first.", "bad");
   const clips = schClips();
   const soon = new Date(Math.ceil(Date.now() / 300000) * 300000);
   const today = schKey(+t) === schKey(Date.now());
@@ -7015,7 +7072,7 @@ async function drawSettings() {
       const conn = S.accounts || [];
       const app = (key, name, logo, bg, desc, action, list) => `<div class="appcard"><span class="applogo" style="background:${bg}">${logo}</span>
           <div class="apptx"><b>${name}</b><span>${desc}</span>${list}</div><div class="appact">${action}</div></div>`;
-      const mine = plat => conn.filter(a => (a.platform || a.label || "").toLowerCase().includes(plat));
+      const mine = plat => conn.filter(a => a.via !== "zernio" && (a.platform || a.label || "").toLowerCase().includes(plat));
       const listOf = arr => arr.length ? `<div class="applist">${arr.map(a => `<div class="accrow"><span class="accav" aria-hidden="true">${esc((a.name || "?").replace(/^@/, "").charAt(0))}</span>
           <div class="acctx"><b>${esc(a.name)}</b><span>${esc(a.detail || `Added ${new Date((a.added || 0) * 1000).toLocaleDateString([], {day: "numeric", month: "short", year: "numeric"})}`)}</span></div>
           <span class="pill ok"><i></i>Connected</span><button class="btn sm ghost" data-act="accremove" data-id="${esc(a.id)}">Disconnect</button></div>`).join("")}</div>` : "";
@@ -7024,6 +7081,7 @@ async function drawSettings() {
       const tt = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25F4EE" transform="translate(-.7 -.7)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13v-3.5a6.37 6.37 0 0 0-.86-.05A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.3 6.3 0 0 0 1.81-4.43V8.73a8.2 8.2 0 0 0 4.77 1.52V6.8a4.85 4.85 0 0 1-1-.11z"/><path fill="#FE2C55" transform="translate(.7 .7)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13v-3.5a6.37 6.37 0 0 0-.86-.05A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.3 6.3 0 0 0 1.81-4.43V8.73a8.2 8.2 0 0 0 4.77 1.52V6.8a4.85 4.85 0 0 1-1-.11z"/><path fill="#000" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13v-3.5a6.37 6.37 0 0 0-.86-.05A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.3 6.3 0 0 0 1.81-4.43V8.73a8.2 8.2 0 0 0 4.77 1.52V6.8a4.85 4.85 0 0 1-1-.11z"/></svg>';
       const ok = S.status.connect || {}, admin = me.is_admin;
       const setup = admin ? await api("/api/apps").catch(() => null) : null;
+      const zn = S.status.zernio ? await api("/api/zernio").catch(() => null) : null;
       const GUIDE = {
         youtube: ["https://console.cloud.google.com/apis/credentials", "Google Cloud",
           ["Create a project and turn on <b>YouTube Data API v3</b>.", "Create an <b>OAuth client ID</b> of type <b>Web application</b>.",
@@ -7070,8 +7128,10 @@ async function drawSettings() {
         return `<div class="appcard"><div class="apphead"><span class="applogo">${logo}</span>
           <div class="apptx"><b>${name}${accs.length ? `<span class="appn">${accs.length} connected</span>` : ""}</b><span>${desc}</span></div><div class="appact">${act}</div></div>${listOf(accs)}${panel}</div>`;
       };
-      const own = `${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>Connect the accounts PeakCut posts clips to: press Connect, sign in on the platform's own page, and you're back here. PeakCut never sees your passwords. Then pick which accounts each streamer posts to, in that creator's Setup.</p>`;
-      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${own}
+      // Zernio comes first, as the recommended way to post; the server's own apps stay as the second choice
+      const own = `${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>${zn ? "Prefer your own developer apps? Register them once on this server, then connect accounts here" : "Connect the accounts PeakCut posts clips to: press Connect, sign in on the platform's own page, and you're back here"}. PeakCut never sees your passwords. Then pick which accounts each streamer posts to, in that creator's Setup.</p>`;
+      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${zn ? `<p class="help">Choose how PeakCut posts your clips. We recommend Zernio: paste one key and post to the accounts you connected there.</p>
+        ${znCard(zn, conn.filter(a => a.via === "zernio"))}<h2 style="margin-top:28px">Or use your own apps</h2>` : ""}${own}
         <div class="apps">
           ${card("youtube", "YouTube", yt, "#FF0000", "Post clips to your channel as Shorts.")}
           ${card("instagram", "Instagram", ig, "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", "Post clips as Reels. Needs a Creator or Business account.")}
@@ -7224,13 +7284,14 @@ function cdCal() {
     <div class="ce3-g">${["M", "T", "W", "T", "F", "S", "S"].map(x => `<span>${x}</span>`).join("")}${Array.from({length: n}, (_, i) => { const t = schAdd(g0, i), k = schKey(t), dt = new Date(t), off = t + SCH_DAY <= Date.now();
       return `<button type="button" class="${k === sel ? "on" : ""}${k === today ? " td" : ""}${dt.getMonth() !== mon ? " out" : ""}" data-act="cdday" data-t="${t}"${off ? " disabled" : ""}>${dt.getDate()}</button>`; }).join("")}</div></div>`;
 }
-// ---------------- TikTok on the posting screen. Drafts: the clip goes to the person's TikTok inbox and they post it there. From
+// ---------------- TikTok on the posting screen (an account connected with this server's own TikTok app; Zernio
+// accounts post the usual way). Drafts: the clip goes to the person's TikTok inbox and they post it there. From
 // PeakCut: TikTok wants the account shown, and who can see it, comments, duets, stitches and any paid promotion
 // chosen by the person each time, nothing chosen for them (its content sharing rules).
 const TT_SEE = {PUBLIC_TO_EVERYONE: "Everyone", FOLLOWER_OF_CREATOR: "Followers", MUTUAL_FOLLOW_FRIENDS: "Friends", SELF_ONLY: "Only you"};
 const TT_MUSIC = `<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>`;
 const TT_BRAND = `<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>`;
-const ttPicked = () => $$("#clipdlg [data-pacc]:checked").map(i => (S.accounts || []).find(a => a.id === i.value)).filter(a => a && a.platform === "tiktok");
+const ttPicked = () => $$("#clipdlg [data-pacc]:checked").map(i => (S.accounts || []).find(a => a.id === i.value)).filter(a => a && a.platform === "tiktok" && a.via !== "zernio");
 const ttState = () => D.tt && D.tt.key === D.jid + "/" + D.cid ? D.tt : (D.tt = {key: D.jid + "/" + D.cid, mode: "", info: {}, privacy: "", title: null});
 function cdTt(force) {
   const box = $("#cdtt"); if (!box) return;
@@ -8926,6 +8987,12 @@ document.addEventListener("visibilitychange", () => {
   hiddenAt = 0;
 });
 window.addEventListener("focus", () => { if (!document.hidden) tick(); });
+// Back from another tab (zernio.com, say): ask the server to look at Zernio's accounts. It looks at most every 30
+// seconds and only changes anything when an account was added or removed there; the page then redraws by itself.
+let znLooked = 0;
+const znLook = () => { if (!document.hidden && S.status?.zernio && Date.now() - znLooked > 30000) { znLooked = Date.now(); api("/api/zernio").catch(() => {}); } };
+document.addEventListener("visibilitychange", znLook);
+window.addEventListener("focus", znLook);
 function loop() {
   const active = S.jobs.some(j => ["queued", "running", "live"].includes(j.status) || j.clips.some(c => c.status === "queued" || c.status === "rendering"
     || Object.values(c.posts || {}).some(p => p.status === "posting" || (p.status === "scheduled" && (p.due_at || 0) * 1000 <= Date.now() + 5000))));
@@ -9419,6 +9486,21 @@ document.addEventListener("click", async e => {
     if (a === "storcancel") { await send("/api/storage", {cancel: true}, "PUT"); toast("Kept the current folder", "ok"); return drawSettings(); }
     if (a === "appsetup") { S.setupOpen = d.p && S.setupOpen !== d.p ? d.p : ""; return drawSettings(); }
     if (a === "copytext") { await navigator.clipboard.writeText(d.t); return toast("Copied", "ok"); }
+    if (a === "znopen") { S.setupOpen = S.setupOpen === "zernio" ? "-zernio" : "zernio"; return drawSettings(); }
+    if (a === "znclose") { S.setupOpen = "-zernio"; return drawSettings(); }
+    if (a === "znsave") {
+      const k = $("#zn_key").value.trim(); if (!k) { $("#zn_key").focus(); return toast("Paste your Zernio API key.", "bad"); }
+      b.disabled = true; b.textContent = "Checking…";
+      try { const r = await send("/api/zernio", {key: k}, "PUT"); S.setupOpen = "-zernio"; await tick();
+        toast(r.accounts ? `Saved. ${r.accounts} account${r.accounts === 1 ? "" : "s"} ready to post to.` : "Saved. Connect accounts on Zernio and they show up here by themselves.", "ok"); }
+      finally { b.disabled = false; b.textContent = "Save"; }
+      return drawSettings();
+    }
+    if (a === "znsync") { b.disabled = true; try { const r = await send("/api/zernio/sync", {}); await tick(); toast(`${r.accounts} Zernio account${r.accounts === 1 ? "" : "s"} ready.`, "ok"); } finally { b.disabled = false; } return drawSettings(); }
+    if (a === "znforget") {
+      if (!await ask("Remove the Zernio key?", "Its accounts leave PeakCut too, and posts still waiting for them will fail.", "Remove", true)) return;
+      await api("/api/zernio", {method: "DELETE"}); S.setupOpen = ""; await tick(); return drawSettings();
+    }
     if (a === "appsave") {
       await send("/api/apps", {platform: d.p, client_id: $("#app_id").value, client_secret: $("#app_secret").value, config_id: $("#app_config")?.value ?? null, open: $("#app_open")?.checked ?? null}, "PUT");
       S.setupOpen = ""; S.status = await api("/api/status"); toast("Saved. People can connect now.", "ok"); return drawSettings();

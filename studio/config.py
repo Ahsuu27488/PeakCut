@@ -286,6 +286,22 @@ def _read_google_client() -> tuple:
 LINKEDIN_VERSION = (env("PEAKCUT_LINKEDIN_VERSION") or "202611").strip()
 
 
+# ---------------------------------------------------------------- Zernio (optional: post through one API key)
+# Zernio (zernio.com), PeakCut's sponsor, posts to YouTube, Instagram, TikTok, X, LinkedIn and Threads with one key,
+# so nobody has to register their own developer apps. It is the recommended way to post, never a requirement:
+# connecting each network with your own developer apps stays available.
+# Each person pastes their own key in Settings, Connected apps. ZERNIO_API_KEY (or ZERNIO_API_KEY_FILE) is used
+# only when sign-in is off, by the one built-in owner: on a shared site it would let everyone post to your accounts.
+ZERNIO_ON = env("PEAKCUT_ZERNIO", "1") == "1"            # 0 hides the Zernio option completely
+ZERNIO_API = (env("ZERNIO_API_URL") or "https://api.zernio.com/v2").rstrip("/")
+# Where the Zernio links in the app go (the "Powered by Zernio" badge and the sign-up step): PeakCut's sponsor link.
+ZERNIO_LINK = (env("ZERNIO_LINK") or "https://zernio.link/haziq-qasmi").strip()
+
+
+def zernio_env_key() -> str:
+    return _secret("ZERNIO_API_KEY", "ZERNIO_API_KEY_FILE", r"\S{8,}")
+
+
 # ---------------------------------------------------------------- video
 MAX_SOURCE_HEIGHT = 1080
 OUT_W, OUT_H, OUT_FPS = 1080, 1920, 30
