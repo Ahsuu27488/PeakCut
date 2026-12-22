@@ -725,7 +725,7 @@ def _listen(job, clip, src: Path, off: float, words: list):
     if caps:
         try:                             # the last pass: misheard words fixed from what is being talked about
             talk = " ".join(w["w"] for w in words if clip["start"] - 150 <= w["s"] < clip["start"])
-            got["words"] = brain.fix_heard(got["words"], talk, job.get("title") or "")
+            got["words"] = brain.fix_heard(got["words"], talk, job.get("title") or "", got.get("lang") or "")
         except Exception:  # noqa: BLE001 - the words as heard
             pass
     if got.get("hook") and head and not o.get("hook_text"):   # a heading written for the final cut (never over the person's own)
@@ -1106,7 +1106,7 @@ def _render_one(job, clip, words):
                 try:
                     usage.set_context(job.get("creator"), job.get("title") or "")
                     talk = " ".join(w["w"] for w in words if clip["start"] - 150 <= w["s"] < clip["start"])
-                    fixed = brain.fix_heard(raw, talk, job.get("title") or "")
+                    fixed = brain.fix_heard(raw, talk, job.get("title") or "", heard.get("lang") or job.get("lang") or "")
                     keep = [w for w in heard["words"] if not (clip["start"] - 0.3 <= w["s"] < clip["end"])]
                     heard.update(words=sorted(keep + fixed, key=lambda w: w["s"]))
                     heard.pop("raw", None)
@@ -1124,7 +1124,7 @@ def _render_one(job, clip, words):
                                              youtube_english=lambda: _english_part(job, clip))
                 try:                       # then read as one passage and proofread, each word on its own moment
                     talk = " ".join(w["w"] for w in words if clip["start"] - 150 <= w["s"] < clip["start"])
-                    raw = brain.fix_heard(raw, talk, job.get("title") or "")
+                    raw = brain.fix_heard(raw, talk, job.get("title") or "", job.get("lang") or "")
                 except Exception:  # noqa: BLE001 - the tidied words
                     pass
                 clip.update(fixed_words=raw, fixed_for=span)
