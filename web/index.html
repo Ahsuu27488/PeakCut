@@ -2833,6 +2833,14 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
   main{overscroll-behavior:contain;scrollbar-gutter:auto}
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
 }
+/* a clip's window on a small screen: the video on top at its own size, everything else under it, the whole of it scrolls */
+@media (max-width:820px){
+  #clipdlg:has(.ce2){width:calc(100vw - 20px);max-width:520px}
+  #clipdlg .ce2{display:block;height:auto;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+  #clipdlg .ce2-l{display:flex;justify-content:center;height:46dvh;overflow:hidden}
+  #clipdlg .ce2-box{flex:none;height:46dvh;width:calc(46dvh * 9 / 16);aspect-ratio:auto}
+  #clipdlg .ce2-r{position:relative;overflow:visible;padding:16px}
+}
 /* phones: the top bar on one line (icons only), the notice's text over its buttons, the link box's buttons in even pairs */
 @media (max-width:640px){
   .topbar{gap:8px}.topbar #actions{flex-wrap:nowrap;gap:6px;flex:none}
@@ -2854,6 +2862,12 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
   .hero{padding:40px 14px 48px}.hero .ga-bg{top:0;bottom:-40px}
   .hero>p{margin-bottom:24px}.composer-bar{gap:10px;padding:6px 14px 14px}
   .composer-bar{position:relative}.composer-bar .pick{position:static}.composer-bar .pick-menu{left:12px;right:12px;top:46px;min-width:0;max-width:none}
+  /* a video's buttons under its title, not beside it; a clip's small buttons in one even row over a full-width Post */
+  .job-head{flex-direction:column;align-items:stretch;gap:10px}.job-head>.row{gap:8px!important}
+  .job-head>.row .vtl-tg{margin-right:auto;background:var(--muted);height:38px}.job-head>.row .btn.icon{width:38px;height:38px}
+  .clip-body{padding-left:10px;padding-right:10px}
+  .clip-foot{flex-wrap:wrap;justify-content:space-between;gap:8px 2px}.clip-foot .grow{display:none}
+  .clip-foot .btn.icon{width:34px;height:34px}.clip-foot .btn:not(.icon){flex:1 0 100%;height:38px;justify-content:center;font-size:14px}
   /* Streamers: the search over one even row of filters; streams in two columns that fit */
   .dz-bar{gap:10px;margin-bottom:20px}.dz-search{flex:1 0 100%;max-width:none;min-width:0}.dz-search input{height:46px}
   .dz-bar>.dz-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0}
@@ -4293,7 +4307,7 @@ function go(v, tab, fromHistory) {
   else if (v === "schedule") { view.innerHTML = `<div id="sched"></div>`; schMarkSeen(); loadSchedule(); }
   else view.innerHTML = `<div id="stream"></div><div id="cbody"></div>`;   // the live player stays put across tabs: no restart, no rebuffer
   if ($("#add")) drawAdd(v === "overview" ? "hero" : "compact");
-  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: phone() ? ["#ff6f0f", "#ff8420", "#ff9d3d", "#ffb45e", "#ffffff"] : ["#ff7a2e", "#ff9a4a", "#ff9c8a", "#ffd566", "#ffffff"], shape: "horizon", characters: "-+xX", lightMode: true, cellSize: 16, density: 0.8, glyphOpacity: phone() ? 0.3 : 0.17, gradientOpacity: phone() ? 0.36 : 0.14, glow: 0.02, grain: 0.03, mouseInteraction: false, clickEffect: "none"}); } catch {} }
+  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: phone() ? ["#ff6f0f", "#ff8420", "#ff9d3d", "#ffb45e", "#ffffff"] : ["#ff7a2e", "#ff9a4a", "#ff9c8a", "#ffd566", "#ffffff"], shape: "horizon", characters: "-+xX", lightMode: true, cellSize: 16, density: 0.8, glyphOpacity: phone() ? 0.22 : 0.17, gradientOpacity: phone() ? 0.24 : 0.14, glow: 0.02, grain: 0.03, mouseInteraction: false, clickEffect: "none"}); } catch {} }
   if (v === "settings") drawSettings();
   if (v === "styles") loadTpls().then(tplRoute);
   if (v.startsWith("c:")) setTab(S.ctab);
