@@ -4293,7 +4293,7 @@ function go(v, tab, fromHistory) {
   else if (v === "schedule") { view.innerHTML = `<div id="sched"></div>`; schMarkSeen(); loadSchedule(); }
   else view.innerHTML = `<div id="stream"></div><div id="cbody"></div>`;   // the live player stays put across tabs: no restart, no rebuffer
   if ($("#add")) drawAdd(v === "overview" ? "hero" : "compact");
-  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#ff8a2b", "#ffb066", "#ffd08a", "#ffe3bf", "#ffffff"], shape: "horizon", characters: "-+xX", lightMode: true, cellSize: 16, density: 0.8, glyphOpacity: 0.36, gradientOpacity: 0.44, glow: 0.08, grain: 0.03, mouseInteraction: false, clickEffect: "none"}); } catch {} }
+  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#ff7a2e", "#ff9a4a", "#ff9c8a", "#ffd566", "#ffffff"], shape: "horizon", characters: "-+xX", lightMode: true, cellSize: 16, density: 0.8, glyphOpacity: 0.24, gradientOpacity: 0.25, glow: 0.04, grain: 0.03, mouseInteraction: false, clickEffect: "none"}); } catch {} }
   if (v === "settings") drawSettings();
   if (v === "styles") loadTpls().then(tplRoute);
   if (v.startsWith("c:")) setTab(S.ctab);
