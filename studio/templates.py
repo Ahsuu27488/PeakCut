@@ -20,7 +20,8 @@ FONTS = {"Poppins ExtraBold": "Poppins-ExtraBold.ttf", "Poppins Black": "Poppins
          "Permanent Marker": "PermanentMarker-Regular.ttf", "Righteous": "Righteous-Regular.ttf",
          "Kanit ExtraBold": "Kanit-ExtraBold.ttf", "Barlow Condensed ExtraBold": "BarlowCondensed-ExtraBold.ttf",
          "Paytone One": "PaytoneOne-Regular.ttf", "Bungee": "Bungee-Regular.ttf", "Rubik Mono One": "RubikMonoOne-Regular.ttf",
-         "Black Ops One": "BlackOpsOne-Regular.ttf", "Press Start 2P": "PressStart2P-Regular.ttf", "Pacifico": "Pacifico-Regular.ttf"}
+         "Black Ops One": "BlackOpsOne-Regular.ttf", "Press Start 2P": "PressStart2P-Regular.ttf", "Pacifico": "Pacifico-Regular.ttf",
+         "Russo One": "RussoOne-Regular.ttf"}
 # how the word being said stands out: grows in its colour, sits in a box of that colour, the said words fill with it, or nothing
 ANIMS = {"pop": "Pop", "box": "Box", "fill": "Fill", "none": "Plain"}
 # how the heading comes in and goes out, and how fast; which side its box keeps to

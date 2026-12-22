@@ -32,7 +32,25 @@ SCRIPT_FONTS = {"ur": ("Noto Sans Arabic ExtraBold", "NotoSansArabic-ExtraBold.t
                 # tones), so it is drawn in Be Vietnam Pro (SIL OFL 1.1, from Google Fonts)
                 "vi": ("Be Vietnam Pro Bold", "BeVietnamPro-Bold.ttf", 1.0)}
 SIDE_MARGIN = 72  # a heading kept to a side: this far from the edge
-FONT_FILES = {**templates.FONTS, **{n: f for n, f, _ in SCRIPT_FONTS.values()}}
+# Russian and other Russian-style (Cyrillic) letters: most style fonts lack them, so captions or a heading that
+# have them are drawn with the closest font that has them: narrow for the narrow styles, rounded and playful ones
+# with Russo One, heavy for the others. Everything else about the style stays (colours, size, animation, capitals).
+CYRILLIC_FONTS = {"Montserrat ExtraBold": "Montserrat-ExtraBold.ttf", "Montserrat Black": "Montserrat-Black.ttf",
+                  "Oswald Bold": "Oswald-Bold.ttf"}
+HAS_CYRILLIC = {*CYRILLIC_FONTS, "Russo One", "Pacifico", "Press Start 2P", "Rubik Mono One"}     # style fonts that draw Cyrillic themselves
+CYRILLIC_FOR = {"Poppins ExtraBold": "Montserrat ExtraBold", "Righteous": "Montserrat ExtraBold",
+                "Anton": "Oswald Bold", "Bebas Neue": "Oswald Bold", "Barlow Condensed ExtraBold": "Oswald Bold", "Bangers": "Russo One", "Luckiest Guy": "Russo One",
+                "Lilita One": "Russo One", "Titan One": "Russo One"}   # any other style font: Montserrat Black
+FONT_FILES = {**templates.FONTS, **{n: f for n, f, _ in SCRIPT_FONTS.values()}, **CYRILLIC_FONTS}
+
+
+def cyrillic_font(name: str, text: str) -> str:
+    """The font to draw this text in: the style's own, or its Cyrillic stand-in when the text has Cyrillic letters."""
+    if not roman.has_cyrillic(text) or name in HAS_CYRILLIC:
+        return name
+    return CYRILLIC_FOR.get(name, "Montserrat Black")
+
+
 CAP_MAX_W = 960   # captions never run wider than this, whatever is said
 
 
@@ -190,7 +208,7 @@ def _clean(text):
 
 
 def _key(word):
-    return re.sub(r"[^a-z0-9']", "", word.lower())
+    return re.sub(r"[^\w']|_", "", word.lower().replace("ё", "е"))   # any alphabet: Russian highlight words light up too
 
 
 def _groups(words, per):
@@ -518,6 +536,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if b - a < 0.1:
             continue
         look = templates.clean_look({"hook": {**t, "out": t.get("out") if t.get("out") not in (None, "none") else "fade", "after": max(1, round(b - a - 0.25))}})["hook"]
+        look["font"] = cyrillic_font(look["font"], t["text"])
         look["after"] = max(0.3, b - a - HOOK_SPEED.get(look.get("speed"), 0.25) - 0.1)     # gone by its end, with its way out
         dx = int(round(W * (t.get("x", 50) - 50) / 100))      # moved left or right of the middle
         for e in _hook_events(_clean(t["text"]), b - a, int(H * t.get("y", 50) / 100), None, look):
@@ -536,6 +555,11 @@ def build_ass(words, start, end, hook, style_name, highlight, hook_y, cap_y, not
         # the heading keeps its own font and design: the script's font only when the heading itself is written in it
         if _in_script(hook, script):
             hook_look = dict(hook_look or templates.clean_look({})["hook"], font=name, upper=False)
+    elif roman.has_cyrillic(" ".join(w.get("w", "") for w in words)):
+        st.update(font=cyrillic_font(st["font"], "Ж"))
+    if roman.has_cyrillic(hook) and not _in_script(hook, script):
+        hl = hook_look or templates.clean_look({})["hook"]
+        hook_look = dict(hl, font=cyrillic_font(hl["font"], hook))
     words = [dict(w, s=w["s"] - CAPTION_LEAD, e=w["e"] - CAPTION_LEAD) for w in words]
     strong = {_key(h) for h in highlight if _key(h)}
     head = f"""[Script Info]
@@ -560,11 +584,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         ev = [_shift(e, hook_at) for e in ev]
     note = _clean(note)[:60]
     if note:                            # the campaign's fixed line (a tag, a link), small, just under the heading
-        nf, ns = _Font.get(HOOK["font"]), 46
+        nfont = cyrillic_font(HOOK["font"], note)
+        nf, ns = _Font.get(nfont), 46
         if nf.width(note, ns) > 940:
             ns = max(26, int(ns * 940 / nf.width(note, ns)))
         ny = ((info or {}).get("bottom") or hook_y) + 50
-        ev.append(f"Dialogue: 4,{_ts(0)},{_ts(dur)},Note,,0,0,0,,{{\\an5\\pos({W // 2},{ny:.0f})\\fs{ns}}}{note}")
+        fn = f"\\fn{nfont}" if nfont != HOOK["font"] else ""
+        ev.append(f"Dialogue: 4,{_ts(0)},{_ts(dur)},Note,,0,0,0,,{{\\an5\\pos({W // 2},{ny:.0f})\\fs{ns}{fn}}}{note}")
     f = _Font.get(st["font"])
     inside = [dict(w, w=_clean(w["w"])) for w in words if w["s"] >= start - 0.05 and w["s"] < end]
     inside = sorted((w for w in inside if w["w"]), key=lambda w: w["s"])
