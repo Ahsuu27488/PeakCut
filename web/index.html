@@ -531,37 +531,24 @@ a.ai-link{text-decoration:none}
 .kv{margin:0 0 12px;border-top:1px solid var(--line)}
 .kv div{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .kv dt{font-size:13px;color:var(--dim)}.kv dd{margin:0;font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.apps{display:grid;gap:12px}
-.appcard{padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;transition:border-color .15s ease}
-.appcard:hover{border-color:var(--line-2)}
-.apphead{display:flex;align-items:center;gap:16px}
-.applogo{flex:none;width:52px;height:52px;border-radius:14px;background:var(--muted);display:grid;place-items:center}
+.apps{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.appcard{padding:14px 20px}.appcard+.appcard{border-top:1px solid var(--line)}
+.apphead{display:flex;align-items:center;gap:14px;min-height:40px}
+.applogo{flex:none;width:34px;height:34px;display:grid;place-items:center}
 .applogo svg{width:30px;height:30px}
-.apptx{flex:1;min-width:0}.apptx>b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;color:var(--brand-ink)}.apptx>span{display:block;margin-top:2px;font-size:13px;color:var(--dim)}
-.zn-card{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:18px 20px 0}
-.zn-top{display:flex;align-items:center;gap:16px}
-.zn-logo{flex:none;width:44px;height:44px;border-radius:12px;display:block}
-.zn-tx{flex:1;min-width:0}.zn-tx>span{display:block;margin-top:3px;font-size:13px;color:var(--dim)}
-.zn-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.zn-title b{font-size:16px;color:var(--text);letter-spacing:-.01em}
-.zn-card .pill.rec{background:var(--brand);color:var(--brand-ink);font-weight:700}
-.zn-nets{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.zn-net{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--muted);font-size:12px;font-weight:600;color:var(--dim)}
-.zn-net b{font-weight:700;color:var(--text)}
+.apptx{flex:1;min-width:0}.apptx>b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;color:var(--brand-ink)}.apptx>span{display:block;margin-top:2px;font-size:13px;color:var(--dim)}
+.zn-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:20px}
+.zn-top{display:flex;align-items:center;gap:14px}.zn-top>.btn{height:42px;padding:0 18px}
+.zn-logo{flex:none;width:48px;height:48px;border-radius:13px;display:block}
+.zn-tx{flex:1;min-width:0}.zn-tx b{display:block;font-size:17px;letter-spacing:-.01em;color:var(--text)}.zn-tx span{display:block;margin-top:2px;font-size:13.5px;color:var(--dim)}
+.zn-key{display:flex;gap:8px;margin-top:18px}.zn-key input{flex:1;min-width:0;height:44px}.zn-key .btn{height:44px;padding:0 18px}
 .zn-card .applist{margin-top:14px;border-top:1px solid var(--line)}
 .zn-empty{margin:14px 0 0;font-size:13px;color:var(--dim)}.zn-empty a,.zn-setup a{color:var(--brand-deep);font-weight:600}.zn-empty a:hover,.zn-setup a:hover{color:var(--brand-ink)}
-.zn-setup{margin-top:16px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;gap:14px}
 .zn-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);font-weight:700;font-size:12px;display:grid;place-items:center}
-.zn-keyrow{display:flex;gap:8px;margin-top:6px}.zn-keyrow input{flex:1;min-width:0}
-.zn-h{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--text)}
-.zn-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.zn-box{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.zn-box.go{background:var(--brand-soft);border-color:#FBD3B4}
-.zn-box p{margin:8px 0 14px;font-size:13px;line-height:1.5;color:var(--dim)}.zn-box p b{color:var(--text)}
-.zn-box .btn{height:42px;justify-content:center}.zn-box>a.btn{margin-top:auto}.zn-box .zn-keyrow{margin-top:auto}.zn-box .zn-keyrow input{height:42px}
-.zn-box small{margin-top:8px;font-size:12px;color:var(--dim);text-align:center}.zn-box.go .zn-n{background:#fff}
-@media (max-width:760px){.zn-two{grid-template-columns:1fr}}
-.zn-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px -20px 0;padding:10px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+.zn-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.zn-nets{display:flex;gap:6px}
+@media (max-width:640px){.zn-top{flex-wrap:wrap}.zn-top>a.btn{width:100%;justify-content:center}}
 .acc-via{font-style:normal;font-size:10.5px;font-weight:600;color:var(--dim);background:var(--muted);border-radius:999px;padding:1px 7px}
-.zbadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--brand-deep);text-decoration:none;transition:color .15s ease}
+.zbadge{font-size:12.5px;color:var(--dim);text-decoration:none;transition:color .15s ease}
 .zbadge:hover{color:var(--brand-ink)}.zbadge img{border-radius:4px;display:block}.zbadge svg{width:12px;height:12px}
 .appn{font-size:12px;font-weight:600;color:var(--good);background:var(--good-soft);border-radius:999px;padding:1px 9px}
 .applogo .sch-plat.big{width:30px;height:30px;border-radius:8px}.applogo .sch-plat.big svg{width:17px;height:17px}
@@ -577,7 +564,8 @@ a.ai-link{text-decoration:none}
 .stor-nums{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 .stor-change{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--muted);display:grid;gap:12px}
 .stor-change .with{display:flex;gap:8px}.stor-change .with input{flex:1;min-width:0}
-.appsetup{margin-top:16px;padding:16px;border-radius:14px;border:1px solid var(--line);background:#fff;display:grid;gap:14px}
+.appsetup{margin:14px 0 6px;padding-left:48px;display:grid;gap:16px}
+@media (max-width:640px){.appsetup{padding-left:0}}
 .as-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.as-top .sub{margin:0}.appsetup .as-top a{color:var(--text)}
 .appsetup ol{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.5;color:var(--text);display:grid;gap:9px}
 .appsetup ol li{display:flex;gap:10px;align-items:flex-start}.appsetup .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:none}.appsetup .fields .span{grid-column:1/-1}
@@ -595,7 +583,7 @@ a.ai-link{text-decoration:none}
 .acctx{flex:1;min-width:0}.acctx b{display:block;font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acctx span{display:block;font-size:12px;color:var(--faint)}
 .accrow .pill.ok i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .accrow .btn.ghost{color:var(--dim)}.accrow .btn.ghost:hover{color:var(--bad);background:var(--bad-soft)}
-@media (max-width:560px){.apphead{flex-wrap:wrap}.apphead .appact{flex-basis:100%;justify-content:flex-start}.accrow{flex-wrap:wrap;row-gap:6px}.acctx{flex-basis:calc(100% - 48px)}.accrow .pill{margin-left:48px}.accrow .btn{margin-left:auto}}
+@media (max-width:560px){.accrow{flex-wrap:wrap;row-gap:6px}.acctx{flex-basis:calc(100% - 48px)}.accrow .pill{margin-left:48px}.accrow .btn{margin-left:auto}}
 .set-back{display:none}
 @media (max-width:860px){.set-layout{grid-template-columns:minmax(0,1fr);gap:14px}.kv div{grid-template-columns:1fr;gap:2px}
   .set-layout:not(.det) .set-body,.set-layout:not(.det) .set-back,.set-layout.det .set-nav{display:none}
@@ -2872,7 +2860,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 }
 /* pages with tabs up there: shorter buttons, so they stay on the same line */
 @media (min-width:641px) and (max-width:1900px){.topbar:has(.tabbtn) #actions .long,.topbar:has(.tabbtn) #actions .st-t{display:none}}
-@media (min-width:641px) and (max-width:1250px){.topbar:has(.tabbtn) #actions .btn:not(.starbtn)>span:last-child:not(:has(svg)){display:none}}
+@media (min-width:641px) and (max-width:1250px){.topbar:has(.tabbtn) #actions a.btn:not(.starbtn)>span{display:none}.topbar:has(.tabbtn) #actions .appsbtn{font-size:0;gap:0}}
 /* phones: the top bar on one line (icons only), the notice's text over its buttons, the link box's buttons in even pairs */
 @media (max-width:640px){
   .topbar{gap:8px}.topbar #actions{flex-wrap:nowrap;gap:6px;flex:none}
@@ -3294,31 +3282,19 @@ const soonBox = (t = "Posting straight to YouTube, TikTok and Instagram isn't se
 const ZN_NETS = [["youtube", "YouTube"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["twitter", "X"], ["linkedin", "LinkedIn"], ["threads", "Threads"]];
 function znCard(z, accs) {
   const open = S.setupOpen === "zernio" || (!z.ready && S.setupOpen !== "-zernio");
-  const count = k => accs.filter(a => a.platform === k).length;
-  const nets = `<div class="zn-nets">${ZN_NETS.map(([k, n]) => `<span class="zn-net" title="${esc(n)}: ${z.ready ? count(k) + " connected" : "available"}">${schPlat(k)}${n}${z.ready && count(k) ? ` <b>${count(k)}</b>` : ""}</span>`).join("")}</div>`;
   const rows = accs.length ? `<div class="applist">${accs.map(a => `<div class="accrow">${schPlat(a.platform, true)}
       <div class="acctx"><b>${esc(a.name)}</b><span>${esc(a.detail || "Through Zernio")}</span></div><span class="pill ok"><i></i>Ready</span></div>`).join("")}</div>`
     : z.ready ? `<p class="zn-empty">No accounts yet. Connect them on <a href="${esc(z.link)}" target="_blank" rel="noopener">Zernio</a> and they show up here by themselves.</p>` : "";
-  const act = z.ready ? `<button class="btn sm ghost icon" data-act="znopen" title="Change the Zernio key" aria-label="Change the Zernio key">${ic("cog")}</button>`
-    : open ? "" : `<button class="btn sm primary" data-act="znopen">${ic("plus")}Add key</button>`;
-  const field = `<span class="zn-keyrow"><input id="zn_key" type="password" aria-label="Zernio API key" placeholder="${z.ready ? "Saved (" + esc(z.hint) + "). Paste a new one to replace it" : "Paste your key here"}" autocomplete="off" spellcheck="false">
-        <button class="btn${z.ready ? " primary" : ""}" data-act="znsave">${z.ready ? "Save" : "Connect"}</button></span>`;
-  const env = z.from_env ? `<p class="sub">Using the key from the .env file (ZERNIO_API_KEY). Paste one here to use another.</p>` : "";
-  const panel = !open ? "" : z.ready ? `<div class="zn-setup">${env}<div><b class="zn-h">Zernio API key</b>${field}</div>
-      <div class="row">${!z.from_env ? `<button class="btn sm ghost" data-act="znforget">Remove key</button>` : ""}<button class="btn sm ghost" data-act="znclose">Close</button></div></div>`
-    : `<div class="zn-two">
-      <div class="zn-box go"><b class="zn-h"><span class="zn-n">1</span>Get your key</b>
-        <p>Sign up on Zernio, connect your social accounts there, then create a key on its <b>API keys</b> page.</p>
-        <a class="btn primary" href="${esc(z.link)}" target="_blank" rel="noopener">Get a free key ${ic("upright")}</a><small>Free for 2 accounts, no card needed.</small></div>
-      <div class="zn-box"><b class="zn-h"><span class="zn-n">2</span>Paste it here</b>
-        <p>PeakCut checks the key and brings in your accounts. Zernio shows a key only once, so copy it first.</p>${field}${env}</div></div>`;
-  return `<div class="zn-card${z.ready ? " ready" : ""}">
-    <div class="zn-top"><img class="zn-logo" src="/brand/zernio.png" alt="Zernio" width="56" height="56">
-      <div class="zn-tx"><div class="zn-title"><b>Zernio</b>${accs.length ? `<span class="appn">${accs.length} connected</span>` : `<span class="pill rec">Recommended</span>`}</div>
-        <span>${z.ready ? "Your clips post to these accounts through Zernio. Add more on Zernio and they appear here." : "One key for YouTube, Instagram, TikTok, X, LinkedIn and Threads. No developer apps to register."}</span></div>
-      <div class="appact">${act}</div></div>
-    ${nets}${rows}${panel}
-    <div class="zn-foot"><a class="zbadge" href="${esc(z.link)}" target="_blank" rel="noopener"><img src="/brand/zernio.png" alt="" width="14" height="14">Powered by Zernio${ic("upright")}</a><span>PeakCut's official sponsor</span></div></div>`;
+  const act = `<button class="btn ghost icon" data-act="znopen" title="Change the Zernio key" aria-label="Change the Zernio key">${ic("cog")}</button>`;
+  const key = !open ? "" : `<div class="zn-key"><input id="zn_key" type="password" aria-label="Zernio API key" placeholder="${z.ready ? "Saved (" + esc(z.hint) + "). Paste a new key to replace it" : "Paste your Zernio key"}" autocomplete="off" spellcheck="false">
+      <button class="btn${z.ready ? " primary" : ""}" data-act="znsave">${z.ready ? "Save" : "Connect"}</button>
+      ${z.ready && !z.from_env ? `<button class="btn ghost" data-act="znforget">Remove key</button>` : ""}</div>${z.from_env ? `<p class="zn-empty">Using the key from the .env file (ZERNIO_API_KEY).</p>` : ""}`;
+  return `<div class="zn-card">
+    <div class="zn-top"><img class="zn-logo" src="/brand/zernio.png" alt="" width="48" height="48">
+      <div class="zn-tx"><b>Zernio</b><span>${accs.length ? `${accs.length} account${accs.length === 1 ? "" : "s"} connected` : "Post to every network with one key"}</span></div>
+      ${z.ready ? act : `<a class="btn primary" href="${esc(z.link)}" target="_blank" rel="noopener" title="Free for 2 accounts, no card needed">Get a free key ${ic("upright")}</a>`}</div>
+    ${key}${rows}
+    <div class="zn-foot"><span class="zn-nets" title="YouTube, Instagram, TikTok, X, LinkedIn and Threads">${ZN_NETS.map(([k]) => schPlat(k)).join("")}</span><a class="zbadge" href="${esc(z.link)}" target="_blank" rel="noopener">Powered by Zernio, our official sponsor</a></div></div>`;
 }
 const since = ts => { const m = Math.max(0, Math.round((Date.now() / 1000 - ts) / 60)); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`; };
 function drawStream() {
@@ -7207,7 +7183,10 @@ const setTabs = () => [
 async function drawSettings() {
   const box = $("#sform"); if (!box) return;
   const tab = S.stab || setTabs()[0][0], me = S.status.user;
-  box.innerHTML = `<div class="set-layout ${S.sdet ? "det" : ""}"><nav class="set-nav" aria-label="Settings sections">${setTabs().map(([k, l, i, h]) =>
+  const same = box.dataset.tab === tab && $("#setbody") && !$("#setbody>.set-load");      // already open: updated in place, no blink, no jump
+  box.dataset.tab = tab;
+  if (same) box.firstElementChild.classList.toggle("det", !!S.sdet);
+  else box.innerHTML = `<div class="set-layout ${S.sdet ? "det" : ""}"><nav class="set-nav" aria-label="Settings sections">${setTabs().map(([k, l, i, h]) =>
       `<a href="${pathFor("settings", k)}" class="set-link ${k === tab ? "on" : ""}" data-act="settab" data-k="${k}">${ic(i)}<span><b>${l}</b><small>${h}</small></span></a>`).join("")}</nav>
     <button type="button" class="set-back" data-act="setback">${ic("arrowr")}Settings</button>
     <div class="set-body" id="setbody"><div class="set-load">Loading…</div></div></div>`;
@@ -7326,7 +7305,7 @@ async function drawSettings() {
       const card = (pf, name, logo, bg, desc) => {
         const accs = mine(pf), st = setup?.[pf], open = S.setupOpen === pf, g = GUIDE[pf];
         const act = (ok[pf] ? `<a class="btn sm primary" href="/oauth/${pf}/start">${ic("plus")}${accs.length ? "Add another" : "Connect"}</a>`
-            : admin ? `<button class="btn sm primary" data-act="appsetup" data-p="${pf}">${ic("cog")}Set up</button>` : `<span class="pill">Not set up on this server</span>`)
+            : admin ? `<button class="btn sm${open ? " ghost" : ""}" data-act="appsetup" data-p="${pf}" aria-expanded="${open}">${open ? "Close" : "Set up"}</button>` : `<span class="pill">Not set up on this server</span>`)
           + (ok[pf] && admin ? `<button class="btn sm ghost" data-act="appsetup" data-p="${pf}" title="Change this server's ${name} app">${ic("cog")}</button>` : "");
         const panel = open && st ? `<div class="appsetup">
             <div class="as-top"><p class="sub">Make your own ${name} app once, in about five minutes.</p><a class="btn sm" href="${g[0]}" target="_blank" rel="noopener">Open ${g[1].replace(/^the /, "")} ${ic("upright")}</a></div>
@@ -7338,21 +7317,21 @@ async function drawSettings() {
               ${S.status.accounts === false ? "" : `<label class="sw span"><input type="checkbox" id="app_open" ${st.open ? "checked" : ""}><span>Open to all users<small>Leave off until ${esc(name)} has approved the app: until then only you see Connect, and only accounts added as testers can sign in.</small></span></label>`}
               ${st.config_label ? `<label class="f span">${esc(st.config_label)}<input id="app_config" placeholder="${st.facebook ? "Saved: " + esc(st.config_hint) + ". Paste a new one to replace it" : "Leave empty to use Instagram's own login"}" autocomplete="off" spellcheck="false" inputmode="numeric"></label>` : ""}</div>
             <p class="sub">${g[3]}</p>
-            <div class="row"><button class="btn primary" data-act="appsave" data-p="${pf}">Save</button><button class="btn ghost" data-act="appsetup" data-p="">Close</button></div></div>` : "";
+            <div class="row"><button class="btn primary" data-act="appsave" data-p="${pf}">Save</button></div></div>` : "";
         return `<div class="appcard"><div class="apphead"><span class="applogo">${logo}</span>
           <div class="apptx"><b>${name}${accs.length ? `<span class="appn">${accs.length} connected</span>` : ""}</b><span>${desc}</span></div><div class="appact">${act}</div></div>${listOf(accs)}${panel}</div>`;
       };
       // Zernio comes first, as the recommended way to post; the server's own apps stay as the second choice
-      const own = `${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>${zn ? "No Zernio? Make your own developer app for each network, then connect your accounts here" : "Connect the accounts PeakCut posts clips to: press Connect, sign in on the platform's own page, and you're back here"}. PeakCut never sees your passwords. Then pick which accounts each streamer posts to, in that creator's Setup.</p>`;
-      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${zn ? `<p class="help">Choose how PeakCut posts your clips. The quickest way is Zernio: one key for all your accounts.</p>
-        ${znCard(zn, conn.filter(a => a.via === "zernio"))}<h2 style="margin-top:28px">Or use your own apps</h2>` : ""}${own}
+      const own = `${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>${zn ? "For developers: connect each network with an app you make yourself." : "Press Connect and sign in on the platform's own page. PeakCut never sees your passwords."}</p>`;
+      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${zn ? `<p class="help">Where PeakCut posts your clips.</p>
+        ${znCard(zn, conn.filter(a => a.via === "zernio"))}<h2 style="margin-top:34px">Or use your own apps</h2>` : ""}${own}
         <div class="apps">
-          ${card("youtube", "YouTube", yt, "#FF0000", "Post clips to your channel as Shorts.")}
-          ${card("instagram", "Instagram", ig, "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", "Post clips as Reels. Needs a Creator or Business account.")}
-          ${card("tiktok", "TikTok", tt, "#000", "Post clips straight to your TikTok.")}
-          ${card("twitter", "X", schPlat("twitter", true), "#000", "Post clips to your X account.")}
-          ${card("linkedin", "LinkedIn", schPlat("linkedin", true), "#0A66C2", "Post clips to your LinkedIn profile.")}
-          ${card("threads", "Threads", schPlat("threads", true), "#000", "Post clips to your Threads profile.")}
+          ${card("youtube", "YouTube", yt, "#FF0000", "Shorts")}
+          ${card("instagram", "Instagram", ig, "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", "Reels, on a Creator or Business account")}
+          ${card("tiktok", "TikTok", tt, "#000", "Videos or drafts")}
+          ${card("twitter", "X", schPlat("twitter", true), "#000", "Video posts")}
+          ${card("linkedin", "LinkedIn", schPlat("linkedin", true), "#0A66C2", "Video posts on your profile")}
+          ${card("threads", "Threads", schPlat("threads", true), "#000", "Video posts on your profile")}
         </div></section>`;
     }
   } catch (e) { body.innerHTML = `<div class="set-load">${esc(e.message)}</div>`; }
