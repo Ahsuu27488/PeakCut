@@ -1812,7 +1812,11 @@ a.cw-r:hover{background:#EDE3DB}a.cw-r:hover>svg{color:var(--text)}
 .og.og6{grid-template-columns:repeat(6,minmax(0,1fr))}.og6>.ob{grid-column:span 3}.og6 .o2{grid-column:span 2}.og6>.ob{display:flex;flex-direction:column}
 .og6 .ob .f{flex:1;display:flex;flex-direction:column}.og6 #o_desc{flex:1;min-height:44px;resize:vertical}
 .og6 .seg{flex:1}.og6 .range{gap:6px}.og6 .range>svg{display:none}.og6 .range label{padding:0 9px;gap:5px}.og6 .nstep{padding:8px 8px 6px}.og6 .nstep input{font-size:18px}
-@media (max-width:760px){.og.og6{grid-template-columns:1fr 1fr}.og6>.ob{grid-column:1/-1}.og6>.ob.o2{grid-column:span 1}}
+/* the boxes go by the room the composer has, not the screen's: a phone showing the desktop page is 980 wide but the composer isn't */
+.composer-opts{container-type:inline-size}
+@container (max-width:940px){.og6>.ob:nth-child(1),.og6>.ob:nth-child(2){grid-column:1/-1}.og6 .nstep input{min-width:34px}}
+@container (max-width:830px){.og6>.ob.o2{grid-column:span 3}.og6>.ob.o2:last-child{grid-column:1/-1}}
+@container (max-width:520px){.og6>.ob,.og6>.ob.o2{grid-column:1/-1}}
 .tpc-auto svg{width:16px;height:16px;color:var(--brand-deep)}
 /* the timeline under a finished video: folds open from its Timeline button */
 .vtlw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}.vtlw.open{grid-template-rows:1fr}.vtlw>div{overflow:hidden;min-height:0}
@@ -1862,7 +1866,7 @@ a.cw-r:hover{background:#EDE3DB}a.cw-r:hover>svg{color:var(--text)}
 .ce2-camp:hover{border-color:var(--cc)}.ce2-camp i{width:9px;height:9px;border-radius:3px;background:var(--cc);flex:none}.ce2-camp span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ce2-camp svg{width:13px;height:13px;color:var(--faint)}
 .ce2 .ce-foot{padding-top:8px}
 .ce2 #schtp .sch-tcol{height:110px}
-@media (max-width:820px){.ce2{grid-template-columns:1fr;height:auto;max-height:calc(100vh - 16px);overflow:auto}.ce2-l{justify-content:center}.ce2-box{height:56vh}.ce2-r{overflow:visible}}
+@media (max-width:820px){.ce2{grid-template-columns:1fr;height:auto;max-height:calc(100vh - 16px);overflow:auto}.ce2-l{justify-content:center}.ce2-box{height:min(52vh,460px)}.ce2-r{overflow:visible}}
 #clipdlg #dposts:empty{display:none}
 @media (max-width:820px){.ce2{grid-template-columns:1fr;height:auto;max-height:calc(100vh - 16px);overflow:auto}.ce2-stage{height:52vh;flex:none}.ce2-r{overflow:visible}}
 
@@ -2062,7 +2066,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .ao-warn{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--bad)}.ao-warn svg{width:15px;height:15px;flex:none}
 /* the clip editor's video: edge to edge, its own controls */
 .ce2-l{padding:0!important;background:#000!important}
-.ce2-box,.ce2-vid{height:100%}
+.ce2-vid{height:100%}
 .ce2-vid video{border-radius:0!important}
 .vp{position:relative;width:100%;height:100%;background:#000;overflow:hidden}
 .vp video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
@@ -2195,6 +2199,8 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .tp9-half.up{top:0;border-bottom:.35cqw solid #000}.tp9-half.low{bottom:0;border-top:.35cqw solid #000}
 .tp9-half img,.tp9-half video.tpv{width:100%;height:100%;object-fit:cover;display:block}
 .tp9-half.up img,.tp9-half.up video.tpv{object-position:22% 30%}.tp9-half.low img,.tp9-half.low video.tpv{object-position:78% 30%}
+.tp9-band.follow img,.tp9-band.follow video.tpv{animation:tpFollow 7s ease-in-out infinite alternate}
+@keyframes tpFollow{from{object-position:25% 50%}to{object-position:75% 50%}}
 .tp9-band{position:absolute;left:0;right:0;overflow:hidden}.tp9-band.full{inset:0}.tp9-band img{width:100%;height:100%;object-fit:cover;display:block}
 .tp9-cap{position:absolute;left:3%;right:3%;transform:translateY(-50%);text-align:center;line-height:1.1;white-space:nowrap;paint-order:stroke fill;letter-spacing:0}
 .tp9-cap span{display:inline-block;transform-origin:center}
@@ -2271,7 +2277,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .tpd-n{display:flex;align-items:center;gap:6px;padding:0 4px;min-width:0}.tpd-n b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tpd-n em{font-style:normal;font-size:11px;font-weight:700;color:var(--brand-deep);flex:none}
 .tpd-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
-@media (max-width:560px){.tpd-grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}}
+@media (max-width:560px){.tpd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}.tpd-card{min-width:0;contain-intrinsic-size:auto 330px}}
 /* ---- styles: playing previews, heading and caption labels */
 .tp9 video.tpv{width:100%;height:100%;object-fit:cover;display:block}
 .tp9-cap .cbg{display:inline-block;-webkit-text-stroke:inherit}
@@ -2321,7 +2327,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .tpd-card[hidden]{display:none}
 .tpd-head .seg{margin-left:12px;flex:none;display:inline-flex}
 .tpd-head .seg{background:transparent;padding:0;gap:4px}.tpd-head .seg button{white-space:nowrap;justify-content:center;padding:7px 14px;flex:none}
-@media (max-width:640px){.tpd-head{flex-wrap:wrap}.tpd-head .seg{order:3;margin:6px 0 0}}
+@media (max-width:640px){.tpd-head{flex-wrap:wrap;gap:4px;padding:12px}.tpd-head h2{flex:1 0 100%;padding-right:40px}.tpd-head .grow{display:none}.tpd-head .btn{padding:0 10px}.tpd-head{position:relative}.tpd-head>button:last-child{position:absolute;top:8px;right:8px}.tpd-head .seg{order:3;margin:6px 0 0;flex:1 0 100%}}
 .tpv-dlg{width:min(720px,calc(100vw - 24px))}
 .tpv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:16px 18px;overflow:auto;max-height:60vh}
 .tpv-item{display:flex;flex-direction:column;gap:6px;padding:6px;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;text-align:left;transition:border-color .15s ease,background-color .15s ease}
@@ -2486,6 +2492,8 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .stu-top .btn{height:34px}
 #stulist{gap:2px}
 .stu-it{display:flex;gap:9px;align-items:center;padding:5px;border:0;border-radius:8px;background:none;text-align:left;transition:background-color .15s ease;flex:none}
+.stu-aft{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px;border-bottom:1px solid var(--line)}.stu-aft .btn{justify-content:center}.stu-aft .stu-note,.stu-aft .stu-h5{margin:0}
+.stu-ar{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 10px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}.stu-ar>span{color:var(--brand-deep);font-weight:700}.stu-ar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.stu-ar small{color:var(--faint)}
 .stu-it:hover{background:var(--muted)}.stu-it.on{background:var(--brand-soft)}
 .stu-th{position:relative;width:36px;aspect-ratio:9/16;border-radius:5px;overflow:hidden;background:#2B1D17;flex:none}.stu-th img{width:100%;height:100%;object-fit:cover}
 .stu-th em{position:absolute;left:1px;right:1px;bottom:1px;font-style:normal;font-size:9px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:3px;text-align:center}
@@ -4139,7 +4147,12 @@ function remember(v, tab, how = "push") {
   if (location.pathname !== url) history[how === "replace" ? "replaceState" : "pushState"]({v, tab}, "", url);
 }
 addEventListener("popstate", e => {
-  const [v, tab] = fromPath(location.pathname); go(v, tab, true);
+  const [v, tab] = fromPath(location.pathname);
+  if (stuIsDirty()) {            // the browser's Back asks too: the Studio stays open under the question
+    remember("studio", S.stu.jid + "/" + S.stu.cid);
+    return stuLeave().then(ok => { if (ok) go(v, tab); });
+  }
+  go(v, tab, true);
 });
 function go(v, tab, fromHistory) {
   if (v.startsWith("c:") && !S.creators.some(c => "c:" + c.id === v)) v = "overview";
@@ -4238,7 +4251,7 @@ function drawAdd(variant) {
     </div></div>`}</form>`;
   drawAtt(); hqNote();
 }
-const LAYOUT_SHORT = {blur:"Blurred fill", zoom:"Zoomed in", crop:"Fill screen", left:"Keep left", right:"Keep right", fit:"Black bars", split:"Split screen", gameplay:"Gameplay + facecam", podcast:"Podcast split"};
+const LAYOUT_SHORT = {blur:"Blurred fill", zoom:"Zoomed in", crop:"Fill screen", left:"Keep left", right:"Keep right", fit:"Black bars", split:"Split screen", gameplay:"Gameplay + facecam", podcast:"Podcast split", track:"Follow speaker"};
 /* The language spoken in the video picks which speech model writes the transcript. Languages other than English
    need their model downloaded once (Settings → Speech models). */
 const LANG_NATIVE = {ar:"العربية"};
@@ -5472,7 +5485,7 @@ const campRules = (c, e) => ({min_len: c.min_len, max_len: c.max_len, max_clips:
 // Where the renderer puts things on a 1080x1920 clip, for a 16:9 stream: the video, the heading and the captions.
 function campGeo(layout) {
   if (layout === "zoom") return {top: 460, h: 1000, hook: 270, cap: 1640};
-  if (layout === "crop") return {top: 0, h: 1920, hook: 300, cap: 1380};
+  if (layout === "crop" || layout === "track") return {top: 0, h: 1920, hook: 300, cap: 1380};
   if (layout === "podcast") return {top: 0, h: 1920, hook: 200, cap: 960};   // two speakers: captions on the line between
   return {top: 656, h: 608, hook: 466, cap: 1444};
 }
@@ -6341,7 +6354,7 @@ const TPL_WORDS = ["no", "way", "he", "actually", "did", "that", "bro", "this", 
 // the captions sit on the line between, and the heading goes in the game
 function tplGeo(look) {
   const g = {...campGeo(look.layout)}, m = look.cam;
-  if (!m || look.layout === "podcast") return g;
+  if (!m || look.layout === "podcast" || look.layout === "track") return g;
   const stack = m.w >= 99.6 && (m.y <= 0.3 || m.y + m.h >= 99.7);
   if (!stack) return g;
   const top = m.y <= 0.3, bh = m.h * 19.2;
@@ -6430,10 +6443,10 @@ function tplPrev(look, o = {}) {
   const half = at => `<div class="tp9-half ${at}"${vb}>${mov}</div>`;
   const band = look.layout === "podcast" ? half("up") + half("low")
     : g.stack ? `<div class="tp9-band" style="top:${pct(g.top)};height:${pct(g.h)}"${vb}>${mov}</div>`
-    : look.layout === "crop" ? `<div class="tp9-band full"${vb}>${mov}</div>` : `${fill}<div class="tp9-band" style="top:${pct(g.top)};height:${pct(g.h)}"${vb}>${mov}</div>`;
+    : look.layout === "crop" || look.layout === "track" ? `<div class="tp9-band full${look.layout === "track" ? " follow" : ""}"${vb}>${mov}</div>` : `${fill}<div class="tp9-band" style="top:${pct(g.top)};height:${pct(g.h)}"${vb}>${mov}</div>`;
   // the cam box: the real cam from the preview video (where it was drawn, else where it was found), else a placeholder;
   // it plays only in the editor (a page of styles shows its first picture, to stay light)
-  const m = look.layout === "podcast" ? null : look.cam, sc = look.cam_src || S.tpl.sample_cam, view = sc ? tplInset(sc) : "";
+  const m = look.layout === "podcast" || look.layout === "track" ? null : look.cam, sc = look.cam_src || S.tpl.sample_cam, view = sc ? tplInset(sc) : "";
   const real = sc ? (o.video === "full" ? tplVid(view) : `<img src="${tplSrc("jpg")}" alt="" decoding="async" style="${view}">`) : "";
   // corners: % of the cam box's shorter side (50: fully round), as the clip draws them
   const cs = look.cam_style || {}, cst = (cs.r && m ? `border-radius:${tplPx(Math.min(cs.r, 50) / 100 * Math.min(m.w * 10.8, m.h * 19.2))};` : "") + (cs.bw ? `--cb:inset 0 0 0 ${tplPx(cs.bw)} #${cs.bc || "FFFFFF"};` : "");
@@ -6617,6 +6630,7 @@ const LAYOUT_PRESETS = [
   ["Zoomed in", {layout: "zoom", cam: null, cam_style: NO_CAM_LOOK}],
   ["Fill the screen", {layout: "crop", cam: null, cam_style: NO_CAM_LOOK}],
   ["Podcast split", {layout: "podcast", cam: null, cam_style: NO_CAM_LOOK}],
+  ["Follow the speaker", {layout: "track", cam: null, cam_style: NO_CAM_LOOK}],
   ["Cam on top", {layout: "crop", cam: {x: 0, y: 0, w: 100, h: 40}, cam_style: NO_CAM_LOOK}],
   ["Cam at the bottom", {layout: "crop", cam: {x: 0, y: 60, w: 100, h: 40}, cam_style: NO_CAM_LOOK}],
   ["Cam in the corner", {layout: "crop", cam: {x: 4, y: 4, w: 44, h: 17}, cam_style: {r: 18, bw: 4, bc: "FFFFFF"}}],
@@ -6740,15 +6754,15 @@ function tplCtl() {
         <div class="tpe-row"><span>Side</span><div class="seg">${[["left", "Left"], ["center", "Middle"], ["right", "Right"]].map(([k, l]) => `<button type="button" data-tf="hook.align" data-v="${k}" aria-pressed="${(h.align || "center") === k}">${l}</button>`).join("")}</div></div></div>
       <div class="tpe-sec"><h4>Place</h4>${place("hook.y", h.y)}</div>` : ""}`;
   } else {
-    const lay = Object.entries(S.tpl.layouts || {}).map(([k, l]) => tile("layout", k, `${tplPrev({...E.look, layout: k, cam: k === "podcast" ? null : E.look.cam, hook: {...E.look.hook, show: false}, cap: {...c, y: null}}, {mini: true})}<em>${esc(l)}</em>`, E.look.layout === k)).join("");
-    const pod = E.look.layout === "podcast";
+    const lay = Object.entries(S.tpl.layouts || {}).map(([k, l]) => tile("layout", k, `${tplPrev({...E.look, layout: k, cam: k === "podcast" || k === "track" ? null : E.look.cam, hook: {...E.look.hook, show: false}, cap: {...c, y: null}}, {mini: true})}<em>${esc(l)}</em>`, E.look.layout === k)).join("");
+    const pod = E.look.layout === "podcast" || E.look.layout === "track";
     E.look.cam_style ||= {r: 0, bw: 0, bc: "FFFFFF"};
     const m = E.look.cam, at = (k, l, v) => `<button type="button" class="btn sm${m && JSON.stringify(m) === JSON.stringify(v) ? " primary" : ""}" data-act="tplcam" data-k="${k}">${l}</button>`;
     const pre = presets(LAYOUT_PRESETS, E.look, v => ({...E.look, ...v, hook: {...E.look.hook, show: false}}));
     const back = ["blur", "zoom"].includes(E.look.layout) ? `<div class="tpe-sec"><h4>Behind the video</h4>
       <div class="seg"><button type="button" data-act="tplfill" data-k="blur" aria-pressed="${!E.look.fill}">Blurred video</button><button type="button" data-act="tplfill" data-k="colour" aria-pressed="${!!E.look.fill}">A colour</button></div>
       ${E.look.fill ? colors("fill", "Colour") : ""}</div>` : "";
-    box.innerHTML = `${pre}<div class="tpe-sec"><h4>Video</h4><div class="tpe-lays">${lay}</div>${m && tplGeo(E.look).stack ? `<p class="tpe-note">The cam fills the full width, so the game fills the rest of the screen.</p>` : ""}${pod ? `<p class="tpe-note">For podcasts: two people on screen are shown one above the other, one person fills the screen. It switches by itself with the camera.</p>` : ""}</div>
+    box.innerHTML = `${pre}<div class="tpe-sec"><h4>Video</h4><div class="tpe-lays">${lay}</div>${m && tplGeo(E.look).stack ? `<p class="tpe-note">The cam fills the full width, so the game fills the rest of the screen.</p>` : ""}${E.look.layout === "track" ? `<p class="tpe-note">For stand-up, talks and one person who moves around: the clip fills the screen and the frame follows them.</p>` : pod ? `<p class="tpe-note">For podcasts: two people on screen are shown one above the other, one person fills the screen. It switches by itself with the camera.</p>` : ""}</div>
       ${pod ? "" : `<div class="tpe-sec"><h4>Streamer cam</h4>${m ? `<p class="tpe-note">Your streamer's camera goes in this box. Drag it to move it, pull its corner to resize it.</p>
         <div class="tpe-cam">${at("top", "Top half", CAM_AT.top)}${at("bottom", "Bottom half", CAM_AT.bottom)}${at("corner", "Corner", CAM_AT.corner)}<span class="grow"></span><button type="button" class="btn sm ghost" data-act="tplcam" data-k="off">${ic("trash")}Remove</button></div>
         ${range("cam_style.r", "Rounded corners", 0, 50, E.look.cam_style.r, v => Number(v) >= 50 ? "Round" : Number(v) ? v + "%" : "None")}
@@ -6770,7 +6784,7 @@ function tplSet(path, v) {
 document.addEventListener("click", e => {
   const b = e.target.closest("#tpectl [data-tf]"); if (!b || !S.tplEdit) return;
   const v = b.dataset.v, path = b.dataset.tf;
-  if (path === "layout" && v === "podcast") S.tplEdit.look.cam = null;
+  if (path === "layout" && (v === "podcast" || v === "track")) S.tplEdit.look.cam = null;
   if (path === "cap.font") {      // a new font keeps the capital letters as tall as before, so the captions don't jump in size
     const c = S.tplEdit.look.cap, hk = S.tpl.hk || {};
     if (hk[c.font] && hk[v]) c.size = Math.max(60, Math.min(200, Math.round(c.size * hk[v] / hk[c.font])));
@@ -6813,7 +6827,7 @@ document.addEventListener("pointerdown", e => {
 function tplDest(kind, look, b) {
   if (kind === "cam") { const m = look.cam || {w: 100, h: 40}; return [m.w * 10.8, m.h * 19.2]; }
   const g = tplGeo(look);
-  if (look.layout === "podcast") return [b.w * 16, b.h * 9];           // the speakers are found inside the part drawn
+  if (look.layout === "podcast" || look.layout === "track") return [b.w * 16, b.h * 9];           // the speakers are found inside the part drawn
   if (g.stack || look.layout === "crop") return [1080, g.stack ? g.h : 1920];
   if (look.layout === "zoom") return [1080, 1000];
   return [1080, Math.min(1920, 1080 * (b.h * 9) / (b.w * 16))];      // blurred fill: the whole width, as tall as it is
@@ -7468,7 +7482,7 @@ function stuDraft(c) {
           effects: (st.effects || []).map(x => ({...x})), look: st.look || "none",
           own: st.own?.vol ?? st.music?.duck ?? 100, cuts: (st.cuts || []).map(x => [...x]), gaps: (st.gaps || []).map(x => [...x]),
           range: st.range && st.range[1] - st.range[0] >= 1 ? [...st.range] : null, frame: {s: 1, x: 0, y: 0, bg: "000000", ...(lk?.frame || {})},
-          game_src: lk?.game_src ? {...lk.game_src} : null, splits: [], images: (st.images || []).map(x => ({...x})),
+          game_src: lk?.game_src ? {...lk.game_src} : null, splits: [], images: (st.images || []).map(x => ({...x})), after: (st.after || []).map(x => ({...x})),
           texts: (st.texts || []).map(x => ({...x})), capst: lk?.cap ? {...lk.cap} : null, hookst: lk?.hook ? {...lk.hook} : null};
   if (ok) {          // the captions and heading: layers of their own, on the finished clip's clock (moved there from the video's)
     const m = stuMap(c, D), kept = x => m.pieces.some(q => x >= q.a - 0.01 && x < q.b);
@@ -7521,7 +7535,7 @@ function stuLook(c) {
   if (!S.tpl?.own) return null;
   return tplOf(c?.template)?.look || tplOf(S.tpl.default)?.look || tplOf("b-simple")?.look || null;
 }
-function stuPick(jid, cid) { S.stu.t = 0; S.stu.sheet = null; S.stu.jid = jid; S.stu.cid = cid; S.stu.lay = null; S.stu.d = stuDraft(stuCur()[1]); S.stu.sel = "video"; stuReset(); remember("studio", jid + "/" + cid, "replace"); drawStudio(true); }
+function stuPick(jid, cid) { S.stu.t = 0; S.stu.join = false; S.stu.sheet = null; S.stu.jid = jid; S.stu.cid = cid; S.stu.lay = null; S.stu.d = stuDraft(stuCur()[1]); S.stu.sel = "video"; stuReset(); remember("studio", jid + "/" + cid, "replace"); drawStudio(true); }
 const mmss = v => `${Math.floor(v / 60)}:${String(Math.floor(v % 60)).padStart(2, "0")}`;
 const stuTc = v => `${mmss(v)}.${Math.floor((v % 1) * 10)}`;
 const stuLen = c => Math.max(0.1, c.end - c.start);
@@ -7683,7 +7697,7 @@ function stuDownload(j, c) {            // Export: the finished clip, downloaded
   const a = document.createElement("a"); a.href = `/media/${j.id}/${encodeURIComponent(c.file)}?download=1&v=${c.version}`; a.download = ""; document.body.append(a); a.click(); a.remove();
   toast("Exported. The download has started.", "ok");
 }
-const stuHasWork = c => { const s = c?.studio || {}; return !!(s.music || s.sounds?.length || s.effects?.length || s.look || s.cuts?.length || s.frame || s.own || s.texts?.length || s.gaps?.length || s.range || s.over || s.images?.length); };
+const stuHasWork = c => { const s = c?.studio || {}; return !!(s.music || s.sounds?.length || s.effects?.length || s.look || s.cuts?.length || s.frame || s.own || s.texts?.length || s.gaps?.length || s.range || s.over || s.images?.length || s.after?.length); };
 // the clip's layers (its picture without captions or heading, and its words): asked for, and waited for
 async function stuLayers(j, c) {
   const key = c.id + ":" + c.version;
@@ -7782,11 +7796,22 @@ function stuSpan(c, m) {
   if (S.stu.Tc !== c.id) { S.stu.Tc = c.id; S.stu.T = 0; }
   return S.stu.T = Math.max(S.stu.T || 0, need);
 }
+// clips that play after this one, and the button that adds one
+function stuAfterPaint() {
+  const el = $("#stuafter"), [, c] = stuCur(); if (!el) return;
+  const A = S.stu.d?.after || [], html = !c ? "" : `<div class="stu-aft">${A.length ? `<h5 class="stu-h5">Plays after this clip</h5>` : ""}
+    ${A.map((x, i) => `<div class="stu-ar"><span>${i + 1}</span><b title="${esc(x.title)}">${esc(x.title)}</b><small>${fmt(x.dur)}</small><button type="button" class="stu-ib" data-act="stuafterdel" data-i="${i}" aria-label="Take ${esc(x.title)} off" title="Take off">${ic("x")}</button></div>`).join("")}
+    <button type="button" class="btn sm" data-act="stuafter" aria-pressed="${!!S.stu.join}"${A.length >= 10 ? " disabled" : ""}>${S.stu.join ? "Cancel" : `${ic("plus")}Add another clip`}</button>
+    ${S.stu.join ? `<p class="stu-note">Pick the clip to play after this one.</p>` : A.length ? `<p class="stu-note">Joined on when you save.</p>` : ""}</div>`;
+  if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
+}
 function stuListPaint(list) {
   const el = $("#stulist"); if (!el) return;
+  stuAfterPaint();
+  if (S.stu.join) list = list.filter(([j, c]) => c.status === "done" && !(c.id === S.stu.cid && j.id === S.stu.jid));
   const q = S.stu.q.trim().toLowerCase();
   const rows = list.filter(([j, c]) => !q || (c.title + " " + c.hook + " " + j.title).toLowerCase().includes(q)).slice(0, 80);
-  const html = rows.length ? rows.map(([j, c]) => `<button type="button" class="stu-it${c.id === S.stu.cid && j.id === S.stu.jid ? " on" : ""}" data-act="stupick" data-j="${esc(j.id)}" data-c="${esc(c.id)}">
+  const html = rows.length ? rows.map(([j, c]) => `<button type="button" class="stu-it${c.id === S.stu.cid && j.id === S.stu.jid ? " on" : ""}" data-act="${S.stu.join ? "stuafteradd" : "stupick"}" data-j="${esc(j.id)}" data-c="${esc(c.id)}">
       <span class="stu-th"><img src="/media/${j.id}/${esc(c.cover)}?v=${c.version}" alt="" loading="lazy" onerror="this.remove()"><em>${fmt(c.end - c.start)}</em></span>
       <span class="stu-in"><b>${esc(c.title || c.hook || "Untitled clip")}</b><small>${stuHasWork(c) ? `${STU_IC}Edited · ` : ""}${esc(j.uploader || j.title || "")}</small></span></button>`).join("")
     : `<p class="stu-none">No clips match.</p>`;
@@ -7822,7 +7847,7 @@ function stuSide() {
   const el = $("#stuside"), [j, c] = stuCur(); if (!el || !c) return;
   const t = STU_TOOLS.find(x => x[0] === S.stu.tool) || STU_TOOLS[0], head = (extra = "") => `<div class="stu-ph"><b>${t[2]}</b>${extra}</div>`;
   if (t[0] === "clips") {
-    if (el.dataset.tool !== "clips") { el.dataset.tool = "clips"; el.innerHTML = `${head()}<input class="stu-q" placeholder="Find a clip" value="${esc(S.stu.q)}" data-stuq><div id="stulist" class="stu-scroll"></div>`; }
+    if (el.dataset.tool !== "clips") { el.dataset.tool = "clips"; el.innerHTML = `${head()}<input class="stu-q" placeholder="Find a clip" value="${esc(S.stu.q)}" data-stuq><div id="stuafter"></div><div id="stulist" class="stu-scroll"></div>`; }
     return stuListPaint(stuClips());
   }
   el.dataset.tool = t[0];
@@ -8777,6 +8802,17 @@ function stuStyleOk(c, tid) {
   const name = tplOf(tid)?.name || "that brand kit";
   return ask(`Make this clip again with ${name}?`, `Its captions, heading and layout are all replaced by ${name}'s, and the clip is drawn again.${stuHasWork(c) ? " Your saved music, sounds, effects and look go back on by themselves." : ""}${stuDirty(c) ? " Changes you haven't saved here are lost." : ""}`, "Replace the brand kit", true);
 }
+// leaving with changes that aren't on the clip: save them, drop them, or stay. True: go on
+async function stuLeave() {
+  const v = await new Promise(res => {
+    const d = $("#formdlg");
+    d.innerHTML = `<form method="dialog" class="dlg"><h2>Save your changes?</h2><p class="help">Your changes to this clip aren't on it yet. Saving puts them on the clip everywhere, also in posts waiting to go out.</p>
+      <div class="dlg-foot"><button class="btn" value="stay">Keep editing</button><button class="btn danger" value="drop">Don't save</button><button class="btn primary" value="save" autofocus>${ic("check")}Save</button></div></form>`;
+    d.onclose = () => res(d.returnValue); d.returnValue = "stay"; d.showModal();
+  });
+  if (v === "save") return !!await stuAct("stuexport", {sure: 1}, $("#stuexp"));
+  return v === "drop";
+}
 const stuIsDirty = () => { if (S.view !== "studio") return false; const [, c] = stuCur(); return !!c && !!S.stu.d && stuDirty(c); };
 // the Clip panel's style chip: the style picker, then a warning, then the clip made again
 document.addEventListener("change", e => {
@@ -8808,10 +8844,20 @@ async function stuAct(a, d, b) {
   const [j, c] = stuCur(), v = $("#stuv");
   if (a === "stugsel") { S.stu.gsel = [d.j, d.c]; return stuGalPaint(); }
   if (a === "stuopen") { const [jj, cc] = S.stu.gsel || []; if (jj) stuPick(jj, cc); return; }
-  if (a === "stugal") { if (c && !stuViewOnly() && stuDirty(c) && !await ask("Leave without exporting?", "Your changes to this clip aren't on it yet.", "Leave", true)) return;
+  if (a === "stugal") { if (c && !stuViewOnly() && stuDirty(c) && !await stuLeave()) return;
     stuStop(); S.stu.gsel = S.stu.jid ? [S.stu.jid, S.stu.cid] : null; S.stu.jid = S.stu.cid = null; S.stu.d = null; remember("studio", "", "replace"); return drawStudio(true); }
-  if (a === "stupick") { if (d.j === S.stu.jid && d.c === S.stu.cid) return; if (c && stuDirty(c) && !await ask("Leave without exporting?", "Your changes to this clip aren't on it yet.", "Leave", true)) return; return stuPick(d.j, d.c); }
+  if (a === "stupick") { if (d.j === S.stu.jid && d.c === S.stu.cid) return; if (c && stuDirty(c) && !await stuLeave()) return; return stuPick(d.j, d.c); }
   if (a === "stufromclip") { $("#clipdlg").close(); S.stu.open = true; S.stu.jid = d.j; S.stu.cid = d.c; S.stu.d = stuDraft(jobOf(d.j)?.clips.find(x => x.id === d.c)); S.stu.sel = "video"; return go("studio"); }
+  if (a === "stuafter") { S.stu.join = !S.stu.join; return stuListPaint(stuClips()); }
+  if (a === "stuafterdel" && c) { S.stu.d.after.splice(+d.i, 1); stuListPaint(stuClips()); return stuChanged(); }
+  if (a === "stuafteradd" && c) {
+    b.disabled = true;
+    try { const x = await send(`/api/jobs/${encodeURIComponent(j.id)}/clips/${encodeURIComponent(c.id)}/studio/after`, {job: d.j, clip: d.c});
+      if (stuCur()[1]?.id !== c.id) return;
+      S.stu.d.after = [...(S.stu.d.after || []), x]; S.stu.join = false; stuListPaint(stuClips()); stuChanged(); toast("Added. Press Save to join them.", "ok"); }
+    catch (er) { b.disabled = false; toast(er.message, "bad", er.report ?? !er.status); }
+    return;
+  }
   if (a === "stusheet") return stuSheet(null);
   if (a === "stutool") { const again = S.stu.tool === d.k && S.stu.sheet === "side"; S.stu.tool = d.k; $$(".stu-tool").forEach(x => x.classList.toggle("on", x.dataset.k === d.k)); stuSide(); return stuSheet(again ? null : "side"); }
   if (a === "stumtab") { S.stu.mtab = d.k; return stuSide(); }
@@ -8928,13 +8974,13 @@ async function stuAct(a, d, b) {
   if (a === "stuexport" && c) {
     const dl = !!d.dl;
     if (!stuDirty(c)) { if (dl) stuDownload(j, c); return; }        // nothing new: Export just downloads it
-    if (!await ask("Save these changes to the clip?", "The edited clip replaces the one you have everywhere: on the video's page, in posts waiting to go out, and in downloads. You can change it again here at any time.", dl ? "Save and export" : "Save")) return;
+    if (!d.sure && !await ask("Save these changes to the clip?", "The edited clip replaces the one you have everywhere: on the video's page, in posts waiting to go out, and in downloads. You can change it again here at any time.", dl ? "Save and export" : "Save")) return;
     b.disabled = true; S.stu.dl = dl;
     const D = S.stu.d, body = {music: D.music, sounds: D.sounds, effects: D.effects, look: D.look, cuts: D.cuts, gaps: D.gaps || [], range: D.range || null, own: {vol: D.own ?? 100}, texts: (D.texts || []).map(({camp, ...x}) => x),
-      images: (D.images || []).map(({camp, ...x}) => x),
+      images: (D.images || []).map(({camp, ...x}) => x), after: D.after || [],
       ...(D.words ? {over: true, words: D.words, hook: {text: D.hook || "", at: D.hook_at || 0, after: D.hook_after ?? 4}, layers: stuLayerChanges(c, D)} : {})};
     try { const r = await send(`/api/jobs/${encodeURIComponent(j.id)}/clips/${encodeURIComponent(c.id)}/studio`, body);
-      const i = S.jobs.findIndex(y => y.id === j.id); if (i >= 0) S.jobs[i] = r; toast(dl ? "Saving. The download starts when it's ready." : "Saving. The clip updates in a few seconds.", "ok"); drawStudio(true); tick(); }
+      const i = S.jobs.findIndex(y => y.id === j.id); if (i >= 0) S.jobs[i] = r; toast(dl ? "Saving. The download starts when it's ready." : "Saving. The clip updates in a few seconds.", "ok"); drawStudio(true); tick(); return true; }
     catch (er) { S.stu.dl = false; toast(er.message, "bad", er.report ?? !er.status); stuState(); }
   }
 }
@@ -9071,7 +9117,7 @@ document.addEventListener("click", async e => {
   if (b.tagName === "A") e.preventDefault();
   try {
     if (a.startsWith("stu")) return stuAct(a, d, b);
-    if (a === "go" && d.v !== "studio" && stuIsDirty() && !await ask("Leave the Studio without saving?", "Your changes to this clip aren't on it yet. They're lost if you leave.", "Leave", true)) return;
+    if (a === "go" && d.v !== "studio" && stuIsDirty() && !await stuLeave()) return;
     if (a === "go") { closePops();
       if (S.tplEdit?.dirty && !await ask("Leave without saving?", "Your changes to this style are lost.", "Leave", true)) return;
       if (S.tplEdit) { tplDraftClear(); S.tplEdit = null; }

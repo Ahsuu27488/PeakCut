@@ -8,7 +8,7 @@ import threading
 import traceback
 from pathlib import Path
 
-from . import config, roman, split, templates
+from . import config, roman, split, templates, track
 from .media import NO_WINDOW, run
 
 W, H = config.OUT_W, config.OUT_H
@@ -171,7 +171,8 @@ LAYOUTS = {"blur": "Full frame + blurred fill", "zoom": "Zoomed in + blurred fil
            "left": "Fill the screen, keep the left side", "right": "Fill the screen, keep the right side",
            "fit": "Full frame on black", "split": "Split screen: left half on top, right half below (two people)",
            "gameplay": "Gameplay fills the screen, facecam in the corner",
-           "podcast": "Podcast split screen: two people one above the other, one full screen, switching with the camera"}
+           "podcast": "Podcast split screen: two people one above the other, one full screen, switching with the camera",
+           "track": "Follow the speaker: full screen, the frame follows the person as they move"}
 _FILLS = ("crop", "left", "right", "gameplay")      # layouts where the picture covers the whole frame
 
 
@@ -767,7 +768,7 @@ def needed_height(look, cam_src=None, aspect=16 / 9) -> int:
         return max(dw / (rw * aspect), dh / rh) / SLACK
     if cam and cam["stack"]:
         dw, dh = W, H - cam["bh"]
-    elif look["layout"] in _FILLS or look["layout"] == "podcast":    # a podcast split enlarges narrow parts
+    elif look["layout"] in _FILLS or look["layout"] in ("podcast", "track"):    # these enlarge narrow parts
         dw, dh = W, H
     elif look["layout"] == "zoom":
         dw, dh = W, 1000
@@ -878,10 +879,19 @@ def render_clip(src: Path, out_dir: Path, name: str, clip: dict, words: list, sr
             traceback.print_exc()
         if not podcast:
             want = "blur"
+    follow = None
+    if want == "track":                   # the frame follows the person speaking (studio/track.py)
+        try:
+            follow = track.plan(src, start, end, seen_w, seen_h, crop)
+        except Exception:  # noqa: BLE001 - the clip is still made, filling the screen from the middle
+            traceback.print_exc()
+        want = "crop"
     layout, fg_h, hook_y, cap_y = geometry(seen_w, seen_h, want)
     if podcast:
         layout, hook_y, cap_y = "podcast", 200, H // 2
-    cam = None if podcast else cam_plan(look.get("cam"), look.get("cam_src") or extras.get("cam"), src_w, src_h)   # drawn on the style, else found
+    if follow:
+        layout = "track"
+    cam = None if podcast or follow else cam_plan(look.get("cam"), look.get("cam_src") or extras.get("cam"), src_w, src_h)   # drawn on the style, else found
     # The gameplay layout: the webcam (found in pixels of the source, clip["facecam"]) in the top corner of the game,
     # and the heading just below it. With a style's own cam box, that box is used instead.
     face = clip.get("facecam") if layout == "gameplay" and not cam and not gs else None
@@ -910,7 +920,7 @@ def render_clip(src: Path, out_dir: Path, name: str, clip: dict, words: list, sr
         # The title and description are also written into the file itself, for any place that reads them from it.
         meta = {"title": clip.get("title") or "", "description": clip.get("description") or "", "comment": clip.get("description") or ""}
         got = _render_in(work, src, out_dir, name, start, end, layout, fg_h, ass, look, cam, crop, face, info, extras, meta,
-                         picture=split.graph(podcast, crop) if podcast else "")
+                         picture=split.graph(podcast, crop) if podcast else track.graph(follow, crop) if follow else "")
         return dict(got, layout=layout, hook_y=hook_y, cap_y=cap_y)
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -1033,7 +1043,7 @@ def _render_in(work: Path, src: Path, out_dir: Path, name: str, start, end, layo
             more += ["-loop", "1", "-i", f.name]
             frame[k] = n
             n += 1
-    if picture:                                           # the podcast split's own graph
+    if picture:                                           # the podcast split's own graph, or the frame that follows the speaker
         fc = picture
     elif cam:
         fc = cam_filter(cam, layout, fg_h, crop, frame)

@@ -1547,6 +1547,18 @@ async def studio_image(jid: str, cid: str, file: UploadFile = File(...)):
     return {"file": name}
 
 
+@app.post("/api/jobs/{jid}/clips/{cid}/studio/after")
+def studio_after(jid: str, cid: str, body: dict = Body(default={})):
+    """Another of your clips, to play after this one: a copy is kept beside this clip."""
+    _throttle("studioafter:" + ctx.uid(), 40, 600)
+    job, clip = _clip_or_404(jid, cid)
+    other_job, other = _clip_or_404(str((body or {}).get("job", "")), str((body or {}).get("clip", "")))
+    try:
+        return clipstudio.put_after(job, clip, other_job, other)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
 @app.get("/api/jobs/{jid}/clips/{cid}/campaign-logo")
 def clip_campaign_logo(jid: str, cid: str):
     """The logo of the campaign this clip's video is in (the Studio shows it as a layer)."""
