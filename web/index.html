@@ -158,9 +158,8 @@ main{background:var(--bg);margin:8px 8px 8px 0;border-radius:var(--r-lg);height:
 .sbadge svg{width:12px;height:12px}
 .sbadge{white-space:nowrap;max-width:100%}
 .topbar .titles{overflow:hidden}
-.starbtn .st-n{display:inline-flex;align-items:center;gap:4px;padding-left:9px;margin-left:1px;border-left:1px solid var(--line-2);line-height:1;font-variant-numeric:tabular-nums}
-.starbtn .st-s{width:15px;height:15px;fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round}.starbtn.on .st-s{fill:var(--brand);animation:stPop .35s ease}
-@keyframes stPop{40%{transform:scale(1.45)}}
+.starbtn .st-n{display:inline-flex;align-items:center;gap:4px;line-height:1;font-variant-numeric:tabular-nums}
+.starbtn .st-s{width:15px;height:15px;fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round}
 @media (max-width:560px){#tpic img,#tpic .avatar{width:36px;height:36px}.topbar #actions .btn[data-act=golive]{font-size:0;gap:0;width:38px;padding:0;justify-content:center}.topbar #actions .btn[data-act=golive] .rdot{width:12px;height:12px}}
 .ttabs{display:inline-flex;gap:2px;padding:3px;background:var(--muted);border-radius:10px}
 .ttabs .tabbtn{height:32px;padding:0 12px;border-radius:8px;font-size:13px;color:var(--dim)}
@@ -3184,15 +3183,18 @@ const PLAT = {
 // the posting apps in the top bar: each one's status at a glance, one click to connect or open it
 const APPS_BAR = {youtube: ["YouTube", "#FF0000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>'], instagram: ["Instagram", "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>'],
                   tiktok: ["TikTok", "#000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13v-3.5a6.37 6.37 0 0 0-.86-.05A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.3 6.3 0 0 0 1.81-4.43V8.73a8.2 8.2 0 0 0 4.77 1.52V6.8a4.85 4.85 0 0 1-1-.11z"/></svg>']};
-/* The Star button: GitHub's own count beside it. Clicking opens GitHub, where the star is given; here it fills and counts one up. */
+/* The Star button: GitHub's own count, asked for again when the page is come back to (so a star just given shows). Opens GitHub. */
 const STAR_SVG = `<svg class="st-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>`;
+function loadStars() {
+  if (Date.now() - (S.starsAt || 0) < 60000) return;
+  S.starsAt = Date.now();
+  api("/api/stars").then(r => { if (r.stars != null && r.stars !== S.stars) { S.stars = r.stars; drawShell(); } }).catch(() => {});
+}
+addEventListener("focus", () => { if (S.starsAt) loadStars(); });
 function starBtn(url) {
-  if (S.starsAt === undefined) {
-    S.starsAt = Date.now();
-    api("/api/stars").then(r => { S.stars = r.stars; if (r.stars != null) drawShell(); }).catch(() => {});
-  }
-  const n = S.stars == null ? null : S.stars + (S.starred ? 1 : 0);
-  return `<a class="btn starbtn${S.starred ? " on" : ""}" href="${esc(url)}" target="_blank" rel="noopener" data-act="star" title="Star PeakCut on GitHub" aria-label="Star PeakCut on GitHub${n == null ? "" : `, ${n} stars`}">${ic("github")}<span class="st-t">Star</span><span class="st-n">${STAR_SVG}${n == null ? "" : phone() ? fmtK(n) : n.toLocaleString()}</span></a>`;
+  if (!S.starsAt) loadStars();
+  const n = S.stars;
+  return `<a class="btn starbtn" href="${esc(url)}" target="_blank" rel="noopener" title="Star PeakCut on GitHub" aria-label="Star PeakCut on GitHub${n == null ? "" : `, ${n} stars`}">${ic("github")}<span class="st-t">Star</span><span class="st-n">${STAR_SVG}${n == null ? "" : phone() ? fmtK(n) : n.toLocaleString()}</span></a>`;
 }
 function appsBar() {      // one small button: three apps' icons overlapping, and how many accounts are connected (any network)
   const accs = S.accounts || [], n = accs.length;
@@ -9631,7 +9633,6 @@ document.addEventListener("click", async e => {
       await send(`/api/jobs/${D.jid}/clips/${D.cid}/render`, {template: v}); toast("Making it again in this style. Posts wait for the new version.", "ok"); await tick(); return drawClipDlg(true); }
     if (a === "settab") { e.preventDefault(); if (S.tplEdit?.dirty && !await ask("Leave without saving?", "Your changes to this style are lost.", "Leave", true)) return;
       S.tplEdit = null; S.stab = d.k; S.sdet = true; remember("settings", d.k); if (phone()) $("#main").scrollTop = 0; return drawSettings(); }
-    if (a === "star") { S.starred = true; setTimeout(drawShell, 60); return; }      // the link itself opens GitHub
     if (a === "setback") { S.sdet = false; remember("settings", ""); $("#main").scrollTop = 0; return drawSettings(); }
     if (a === "updnew") return whatsNewOnce(true);
     if (a === "updseen") { try { localStorage.setItem("peakcut_updated_seen", S.status.updated?.version || ""); } catch {} return drawShell(); }
