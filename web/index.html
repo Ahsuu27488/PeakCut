@@ -397,7 +397,7 @@ img.av{object-fit:cover}
 .nstep .ctl button:hover,.nstep .ctl button:focus-visible{background:var(--brand);color:#fff}
 .nstep .ctl button svg{width:14px;height:14px}
 .nstep input,.nstep input:focus{flex:1;min-width:0;height:30px;padding:0;border:0;background:transparent;text-align:center;font-size:20px;font-weight:700;color:var(--brand-ink);-moz-appearance:textfield}
-.nstep input::-webkit-inner-spin-button,.nstep input::-webkit-outer-spin-button,.range input::-webkit-inner-spin-button,.range input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nstep input::-webkit-inner-spin-button,.nstep input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .nstep .ctl i{font-style:normal;font-size:12px;color:var(--faint);width:10px}
 .tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tile-o{display:flex;flex-direction:column;gap:7px;padding:6px 6px 8px;border:0;border-radius:10px;background:#fff;color:var(--dim);font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:background-color .15s ease,color .15s ease}
@@ -425,11 +425,6 @@ img.av{object-fit:cover}
 .seg button:hover,.seg button:focus-visible{background:#EDE3DB;color:var(--text)}
 .seg button[aria-pressed=true]{background:var(--brand-soft);color:var(--brand-ink)}
 .seg button[aria-pressed=true] small{color:#B8693A}
-.range{display:flex;align-items:center;gap:8px}
-.range label{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:0 10px;height:44px;font-size:12px;color:var(--faint);min-width:0}
-.composer.compact .range label{background:var(--muted)}
-.range input,.range input:focus{flex:1;min-width:0;height:40px;border:0;background:transparent;padding:0;font-size:15px;font-weight:600;color:var(--brand-ink);-moz-appearance:textfield}
-.range>svg{width:14px;height:14px;color:var(--faint);flex:none}
 @media (max-width:640px){.og{grid-template-columns:1fr}.nsteps{grid-template-columns:1fr}}
 
 /* ---------- home blocks */
@@ -1808,32 +1803,39 @@ a.cw-r:hover{background:#EDE3DB}a.cw-r:hover>svg{color:var(--text)}
 .lp-ask{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:#fff;cursor:text;transition:border-color .15s ease}
 .lp-ask:focus-within{border-color:var(--brand)}
 .lp-ask input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13px;color:var(--text)}.lp-ask input::placeholder{color:var(--faint)}
-/* the options under the link: one panel, a setting to a line, by the room the composer has */
+/* the options under the link: a card each, by the room the composer has */
 .composer-opts{container-type:inline-size;padding:0 12px 12px}
-.oset{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.oset>*{grid-column:span 3;background:#fff;min-width:0;min-height:54px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
-.oset .nstep{grid-column:span 2;flex-direction:row;border-radius:0}
-.oset .nstep>span,.oset .os-r>span:first-child{flex:none;font-size:14px;font-weight:500;color:var(--text)}
-.oset .nstep .ctl{gap:2px}
-.oset .nstep .ctl button{width:32px;height:32px}
-.oset .nstep input,.oset .nstep input:focus{flex:none;width:42px;height:32px;font-size:16px;font-weight:600}
-.oset .nstep .ctl i{width:auto;margin-right:6px}
-.oset label.sw{gap:10px;font-weight:500;flex:none}
-.os-sel{position:relative;display:flex;align-items:center;min-width:0;max-width:62%}
-.os-sel select{appearance:none;width:100%;min-width:0;height:36px;padding:0 30px 0 12px;border:0;border-radius:8px;background:var(--muted);font:inherit;font-weight:500;color:var(--text);cursor:pointer;text-overflow:ellipsis;transition:background-color .15s ease}
-.os-sel select:hover,.os-sel select:focus-visible{background:var(--brand-soft)}
-.os-sel svg{position:absolute;right:10px;width:13px;height:13px;color:var(--dim);pointer-events:none}
-.os-cap:has(#o_captions:not(:checked)) .os-sel{opacity:.4;pointer-events:none}
-.oset .range{gap:8px;color:var(--faint);font-size:13px}.oset .range em{font-style:normal}.os-r small{display:block;line-height:1.2;color:var(--faint);font-weight:400;font-size:12px}
-.oset .range em:last-child{display:none}
-.oset .range input,.oset .range input:focus{flex:none;width:64px;height:36px;border-radius:8px;background:var(--muted);text-align:center;font-size:15px;font-weight:500}
-.oset .os-same{grid-column:1/-1;align-items:stretch;padding:12px 14px 14px}
+.oset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.oc{background:var(--muted);border-radius:12px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.oc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--dim);min-height:20px;white-space:nowrap}
+.oc-sw{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:13px;font-weight:600;color:var(--dim)}
+.oc-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.oc-sw i{position:relative;flex:none;width:32px;height:18px;border-radius:999px;background:var(--line-2);transition:background-color .15s ease}
+.oc-sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s ease}
+.oc-sw input:checked+i{background:var(--brand)}.oc-sw input:checked+i::after{transform:translateX(14px)}
+.oc-sw input:focus-visible+i{outline:2px solid var(--brand);outline-offset:2px}
+.oc-f{display:flex;align-items:center;gap:6px;height:44px;padding:0 8px;border-radius:10px;background:#fff;min-width:0}
+.oc-t{padding:0 12px;gap:8px;font-size:13.5px;font-weight:500;color:var(--dim)}.oc-t svg{width:16px;height:16px;flex:none;color:var(--brand)}
+.oc-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc .oc-t,.oc.is-auto .oc-c{display:none}.oc.is-auto .oc-t{display:flex}
+.oc-c input,.oc-c input:focus{flex:1;width:0;min-width:0;height:40px;padding:0;border:0;background:transparent;text-align:center;font-size:16px;font-weight:600;color:var(--brand-ink);-moz-appearance:textfield}
+.oc-c input::-webkit-inner-spin-button,.oc-c input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.oc-c em{font-style:normal;font-size:12px;color:var(--faint);flex:none}
+.oc-c button{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:var(--muted);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.oc-c button:hover,.oc-c button:focus-visible{background:var(--brand);color:#fff}.oc-c button svg{width:14px;height:14px}
+.oc-sel{position:relative}.oc-sel svg{position:absolute;right:12px;width:13px;height:13px;color:var(--dim);pointer-events:none}
+.oc-sel select{appearance:none;width:100%;min-width:0;height:100%;padding:0 26px 0 6px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;text-overflow:ellipsis}
+.oc-cap:has(#o_captions:not(:checked)) .oc-f{opacity:.45;pointer-events:none}
+.oc-more{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:2px 4px 0}
+.oc-lang{display:inline-flex;align-items:center;gap:4px;min-width:0;font-size:13px;font-weight:600;color:var(--dim)}.oc-lang>span{flex:none}
+.oc-lang select{width:auto;field-sizing:content;height:32px;font-size:13px}.oc-lang svg{right:8px}
+.os-same{grid-column:1/-1;display:flex;gap:8px}
 .oset:not(:has(#o_same:checked)) .os-same{display:none}
 .os-same label{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--dim)}
 .os-same input,.os-same textarea{width:100%;height:42px;min-height:42px;padding:10px 12px;font-size:14px;line-height:20px;resize:vertical}
-@container (max-width:800px){.oset .nstep{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 14px}.oset .nstep .ctl{width:100%;justify-content:space-between}.oset .nstep .ctl i{margin-left:-14px}}
-@container (max-width:620px){.oset>*,.oset .nstep{grid-column:1/-1}.oset .nstep{flex-direction:row;align-items:center;padding:8px 14px}.oset .nstep .ctl{width:auto}.oset .nstep .ctl i{margin-left:0}
-  .oset .nstep .ctl button{width:36px;height:36px}.oset .os-same{flex-direction:column}.os-same input,.os-same textarea,.oset .range input,.os-sel select{font-size:16px!important}.oset .range input{width:60px}}
+@container (max-width:780px){.oset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:460px){.oset{grid-template-columns:minmax(0,1fr)}.oc.is-auto .oc-t{display:none}.oc-sw{min-height:28px}.oc-more{justify-content:space-between;padding:4px 12px 0}.oc-more>*{width:100%}.oc-more .oc-sw,.oc-lang{justify-content:space-between}
+  .os-same{flex-direction:column}.os-same input,.os-same textarea,.oc-c input,.oc-c input:focus,.oc-sel select{font-size:16px}.oc-c button{width:36px;height:36px}}
 .tpc-auto svg{width:16px;height:16px;color:var(--brand-deep)}
 /* the timeline under a finished video: folds open from its Timeline button */
 .vtlw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}.vtlw.open{grid-template-rows:1fr}.vtlw>div{overflow:hidden;min-height:0}
@@ -4265,16 +4267,13 @@ function drawAdd(variant) {
     </div>
     <p class="hq-note" id="hqnote" hidden>${ic("bolt")}This style zooms in, so its clips are fetched in high quality. They take a little longer.</p>
     ${c ? "" : `<div class="composer-opts" inert><div class="oset">
-      ${stepper("o_max", "How many clips", cr?.max_clips ?? 6, 1, 50, 1, "")}
-      ${stepper("o_min", "Shortest", cr?.min_len ?? 15, 5, 10800, 5, "sec")}
-      ${stepper("o_maxlen", "Longest", cr?.max_len ?? 60, 10, 10800, 5, "sec")}
-      ${langSeg("en")}
-      <div class="os-r"><span>Part of the video <small>In minutes</small></span><div class="range">
-        <input id="o_from" type="number" min="0" inputmode="numeric" placeholder="Start" aria-label="From minute"><em>to</em>
-        <input id="o_to" type="number" min="0" inputmode="numeric" placeholder="End" aria-label="Up to minute"><em>min</em></div></div>
-      <div class="os-r os-cap"><label class="sw"><input type="checkbox" id="o_captions" data-caption-toggle checked>Captions</label>
-        <span class="os-sel"><select id="o_caplang" aria-label="Caption language">${langItems().map(x => `<option value="${esc(x.v)}">${esc(x.label)}</option>`).join("")}</select>${ic("caret")}</span></div>
-      <div class="os-r"><label class="sw"><input type="checkbox" id="o_same">Same text on every clip</label></div>
+      ${optCard("o_max", "How many clips", "Only the best ones", stepCtl("o_max", 6, 1, 50, 1, "How many clips"))}
+      ${optCard("o_score", "Lowest score", "AI decides", stepCtl("o_score", 70, 10, 95, 5, "Lowest score a clip may have"))}
+      ${optCard("o_min", "Clip length", "Fits each moment", `<input id="o_min" type="number" min="5" max="10800" step="5" value="15" inputmode="numeric" aria-label="Shortest clip, seconds"><em>to</em>
+        <input id="o_maxlen" type="number" min="10" max="10800" step="5" value="60" inputmode="numeric" aria-label="Longest clip, seconds"><em>sec</em>`)}
+      <div class="oc oc-cap"><div class="oc-h"><span>Captions</span><label class="oc-sw"><input type="checkbox" id="o_captions" data-caption-toggle checked aria-label="Captions"><i></i></label></div>
+        <label class="oc-f oc-sel"><select id="o_caplang" aria-label="Caption language">${langItems().map(x => `<option value="${esc(x.v)}">${esc(x.label)}</option>`).join("")}</select>${ic("caret")}</label></div>
+      <div class="oc-more">${langSeg("en")}<label class="oc-sw">Same text on every clip<input type="checkbox" id="o_same"><i></i></label></div>
       <div class="os-same">
         <label><span>Big text</span><input id="o_hook" maxlength="60" autocomplete="off" placeholder="Shown on the video"></label>
         <label><span>Description</span><textarea id="o_desc" rows="1" maxlength="2000" placeholder="Used when you post"></textarea></label></div>
@@ -4289,8 +4288,8 @@ const speechLangs = () => S.status.speech || {en:{label:"English", state:"ready"
 const langName = k => { const m = speechLangs()[k]; return m ? m.label + (LANG_NATIVE[k] ? " · " + LANG_NATIVE[k] : "") : k; };
 function langSeg(val) {
   const L = speechLangs(); if (!L[val]) val = "en";
-  return `<div class="os-r"><span>Spoken language</span><span class="os-sel"><select id="o_lang" aria-label="Spoken language">${Object.entries(L).map(([k, m]) =>
-    `<option value="${esc(k)}"${k === val ? " selected" : ""}>${esc(langName(k))}${k === "en" || m.state === "ready" ? "" : m.state === "downloading" ? " (downloading)" : ` (adds ${esc(m.size_mb)} MB once)`}</option>`).join("")}</select>${ic("caret")}</span></div>`;
+  return `<label class="oc-sel oc-lang"><span>Spoken language</span><select id="o_lang" aria-label="Spoken language">${Object.entries(L).map(([k, m]) =>
+    `<option value="${esc(k)}"${k === val ? " selected" : ""}>${esc(langName(k))}${k === "en" || m.state === "ready" ? "" : m.state === "downloading" ? " (downloading)" : ` (adds ${esc(m.size_mb)} MB once)`}</option>`).join("")}</select>${ic("caret")}</label>`;
 }
 function setLang(v) {   // when the creator is changed in the add bar, their language comes with them
   const i = $("#o_lang"); if (i && speechLangs()[v]) i.value = v;
@@ -4316,6 +4315,21 @@ function stepper(id, label, val, min, max, step, unit) {
     <input id="${id}" type="number" min="${min}" max="${max}" step="${step}" value="${esc(val)}" aria-label="${esc(label)}">${unit ? `<i>${unit}</i>` : ""}
     <button type="button" data-step="${id}" data-d="1" aria-label="More">${ic("plus")}</button></div></div>`;
 }
+// one option: its name, Auto (the AI decides, the default), and its own field when Auto is off
+function optCard(id, label, auto, ctl) {
+  return `<div class="oc is-auto"><div class="oc-h"><span>${esc(label)}</span><label class="oc-sw">Auto<input type="checkbox" id="${id}_auto" data-oauto checked aria-label="${esc(label)}: Auto"><i></i></label></div>
+    <div class="oc-f oc-t">${ic("bulb")}<span data-t="${esc(auto)}">${esc(auto)}</span></div><div class="oc-f oc-c">${ctl}</div></div>`;
+}
+const stepCtl = (id, val, min, max, step, label) => `<button type="button" data-step="${id}" data-d="-1" aria-label="Less">${ic("minus")}</button>
+      <input id="${id}" type="number" min="${min}" max="${max}" step="${step}" value="${val}" inputmode="numeric" aria-label="${esc(label)}">
+      <button type="button" data-step="${id}" data-d="1" aria-label="More">${ic("plus")}</button>`;
+document.addEventListener("change", e => {
+  if (e.target.matches?.("[data-oauto]")) e.target.closest(".oc").classList.toggle("is-auto", e.target.checked);
+  if (e.target.id === "o_creator" || e.target.id === "o_camp") {      // on Auto, a streamer's or a campaign's own rules are used
+    const who = $("#o_camp")?.value ? "Set by the campaign" : $("#o_creator")?.value ? "Set by the streamer" : "";
+    ["o_max", "o_min"].forEach(id => { const t = $(`#${id}_auto`)?.closest(".oc").querySelector("[data-t]"); if (t) t.textContent = who || t.dataset.t; });
+  }
+});
 function choice(id, items, val, disabled = false) {
   const captions = id === "o_style";
   return `<input type="hidden" id="${id}" value="${esc(val)}"><div class="tiles3" role="group"${captions ? ' aria-labelledby="o_style_label"' : ""}>${items.map(x =>
@@ -4370,7 +4384,12 @@ function hqNote() {
 const langItems = () => [{v: "", label: "Auto (as spoken)", icon: "chat"}, ...Object.entries(S.status.cap_langs || {}).map(([k, l]) => ({v: k, label: l, icon: "chat"}))];
 function jobOptions() {
   const n = id => { const v = $(id)?.value ?? ""; return v === "" ? null : Number(v); };     // a streamer's page has no options here
-  const o = {max_clips:n("#o_max"), min_len:n("#o_min"), max_len:n("#o_maxlen")};      // the quality follows the style
+  const o = {}, auto = id => $(`#${id}_auto`)?.checked, own = $("#o_creator")?.value || $("#o_camp")?.value;      // the quality follows the style
+  if ($("#o_max")) {        // Auto: the streamer's or campaign's own rules when one is picked, else the AI decides
+    if (!auto("o_max")) o.max_clips = n("#o_max"); else if (!own) o.auto_count = true;
+    if (!auto("o_min")) { o.min_len = n("#o_min"); o.max_len = n("#o_maxlen"); } else if (!own) o.auto_len = true;
+    if (!auto("o_score")) o.min_score = n("#o_score");
+  }
   if ($("#o_tpl")?.value) o.template = $("#o_tpl").value;
   if ($("#o_camp")?.value) o.campaign = $("#o_camp").value;
   if ($("#o_hook")) { const same = $("#o_same").checked; o.hook_text = same ? $("#o_hook").value.trim() : ""; o.description_text = same ? $("#o_desc").value.trim() : ""; }
@@ -4378,8 +4397,6 @@ function jobOptions() {
   if (capt && (!capt.checked || capt.dataset.overridden)) o.captions = capt.checked;
   if ($("#o_lang")?.value) o.lang = $("#o_lang").value;      // the language spoken
   if ($("#o_caplang")?.value) o.cap_lang = $("#o_caplang").value;   // the captions' language
-  if (n("#o_from") !== null) o.range_start = n("#o_from") * 60;
-  if (n("#o_to") !== null) o.range_end = n("#o_to") * 60;
   return o;
 }
 /* ---------- attachments: nothing starts until Make clips is pressed.

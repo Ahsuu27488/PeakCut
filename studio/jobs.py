@@ -112,11 +112,19 @@ DEFAULTS = {"max_clips": 6, "min_len": 15, "max_len": 60, "style": "bounce", "la
             "range_start": None, "range_end": None, "captions": True, "hook_text": "", "description_text": "",
             "lang": "en",        # lang: the language spoken
             "template": "", "cap_lang": "", "ask": "",   # ask: Tell AI. cap_lang: the captions' language ("" is the language spoken)
-            "auto_count": False, "auto_len": False}      # left to the AI: how many clips, and how long each is
+            "auto_count": False, "auto_len": False,      # left to the AI: how many clips, and how long each is
+            "min_score": 0}      # only clips scoring this or higher are made; 0 leaves it to the AI
 AUTO_LEN = (10, 90)      # Length on Auto: each clip as long as its moment, inside these
 
 
-LIMITS = {"max_clips": (1, 50), "min_len": (5, 10800), "max_len": (10, 10800), "quality": (360, 2160)}
+LIMITS = {"max_clips": (1, 50), "min_len": (5, 10800), "max_len": (10, 10800), "quality": (360, 2160), "min_score": (0, 100)}
+
+
+def _scored(o: dict, found: list, model) -> list:
+    """The moments that reach the score asked for. Without the AI (picked by loudness) and on "Clip anyway" there is
+    no score to hold them to."""
+    low = 0 if o.get("force") or not model else int(o.get("min_score") or 0)
+    return [c for c in found if c.get("score", 0) >= low]
 
 
 def clean_options(options) -> dict:
@@ -1935,7 +1943,8 @@ def _run_job(job):
             found, ai = [], {}
         tokens += ai.get("tokens", 0)
         model = ai.get("model") or model
-        spare += [dict(c, start=round(c["start"] + shift, 2), end=round(c["end"] + shift, 2)) for c in ai.get("spare") or []]
+        found = _scored(o, found, ai.get("model"))
+        spare += [dict(c, start=round(c["start"] + shift, 2), end=round(c["end"] + shift, 2)) for c in _scored(o, ai.get("spare") or [], ai.get("model"))]
         if ai.get("note"):
             notes.append(ai["note"])
         if found and statics:
@@ -2009,7 +2018,8 @@ def _run_job(job):
     if not clips:
         job["empty_since"] = time.time()     # its source is kept a few days, for "Clip anyway"
     job["ai"] = {"model": model, "tokens": tokens, "log": notes[-5:], "note": ""}
-    stage = "Done" if clips else "Done, but nothing clip-worthy was found"
+    stage = ("Done" if clips else f"Done, but no moment scored {o['min_score']} or higher" if o.get("min_score")
+             else "Done, but nothing clip-worthy was found")
     if forcing and not clips:
         stage = "Done, but there was no speech to clip"
     _set(job, status="done", stage=stage, progress=1.0, took=round(time.time() - t0), done_at=round(time.time()))
