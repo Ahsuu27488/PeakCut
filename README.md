@@ -13,18 +13,22 @@ creator's live stream and clip the highlights while the stream is still running.
 
 ## Sponsors
 
-PeakCut is free and open source. Thank you to our sponsor for helping keep it that way.
-
-If PeakCut helps you, you can [support PeakCut](https://haziqqasmi.com/membership) too: it helps keep it free, running and updated.
+PeakCut is free and open source. Thank you to our official sponsor for helping keep it that way.
 
 <table>
   <tr>
-    <td width="72" align="center"><a href="https://zernio.link/haziq-qasmi"><img src="web/brand/zernio.png" alt="Zernio" width="56" height="56"></a></td>
-    <td><b><a href="https://zernio.link/haziq-qasmi">Zernio</a></b>, official sponsor<br>
-      One API for posting to YouTube, Instagram, TikTok, X, LinkedIn and Threads. It is the recommended way to post
-      from PeakCut: see <a href="#posting-your-clips">Posting your clips</a>.</td>
+    <td width="130" align="center"><a href="https://zernio.link/haziq-qasmi"><img src="web/brand/zernio.png" alt="Zernio" width="96" height="96"></a></td>
+    <td>
+      <h3><a href="https://zernio.link/haziq-qasmi">Zernio</a>: official sponsor</h3>
+      One API for posting to YouTube, Instagram, TikTok, X, LinkedIn and Threads.<br>
+      Paste one key and PeakCut can post your clips to all of them, by itself if you turn on auto-post.<br><br>
+      <b><a href="https://zernio.link/haziq-qasmi">Get Zernio</a></b> &nbsp;·&nbsp; <a href="#posting-your-clips">Set it up in PeakCut</a>
+    </td>
   </tr>
 </table>
+
+<sub>The Zernio links on this page are referral links: signing up through them supports PeakCut. You can also
+[support PeakCut](https://haziqqasmi.com/membership) directly.</sub>
 
 ## This repository or peakcut.live
 

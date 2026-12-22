@@ -2153,6 +2153,25 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .wn-tile p{margin:0;font-size:12.5px;line-height:1.5;color:var(--dim)}
 .wn-foot{padding:14px 22px;border-top:1px solid var(--line);margin:0;justify-content:space-between}
 .wn-new{width:min(480px,calc(100vw - 24px))}.wn-new .wn-hero{border-bottom:0}
+.sp-dlg{width:min(500px,calc(100vw - 24px));padding:0;overflow:hidden auto;max-height:calc(100dvh - 24px)}
+.sp-art{position:relative;padding:18px 18px 34px;background:radial-gradient(90% 120% at 50% 110%,#8A4516 0%,#4A2814 48%,#2A170E 100%)}
+.sp-art .wn-x{color:#EBD9CC}.sp-art .wn-x:hover{background:rgba(255,255,255,.1)}
+.sp-k{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 6px;border-radius:999px;background:#fff;color:#2A170E;font-size:12.5px;font-weight:700}.sp-k img{width:20px;height:20px;border-radius:6px}
+.sp-flow{display:flex;align-items:center;justify-content:center;margin-top:26px}
+.sp-clip{position:relative;width:78px;height:138px;border-radius:14px;background:linear-gradient(160deg,#FFB067,#FF7A2E);border:3px solid #fff;display:grid;place-items:center;flex:none}
+.sp-clip i{width:30px;height:30px;border-radius:50%;background:#fff;color:#2A170E;display:grid;place-items:center}.sp-clip i svg{width:14px;height:14px}
+.sp-clip b{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;font-weight:900;color:#fff}
+.sp-line{flex:0 1 46px;height:3px;background:repeating-linear-gradient(90deg,#FFA45C 0 6px,transparent 6px 12px);animation:spGo .7s linear infinite}
+@keyframes spGo{to{background-position:12px 0}}
+.sp-z{width:70px;height:70px;border-radius:18px;border:3px solid #fff;flex:none}
+.sp-nets{display:grid;grid-template-columns:repeat(2,42px);gap:8px;flex:none}
+.sp-nets>i{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.22)}.sp-nets>i>svg{width:22px;height:22px;fill:#fff}
+.sp-nets em{position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:50%;background:#1FA463;color:#fff;display:grid;place-items:center;animation:spTick 4.2s calc(var(--i)*.22s) infinite both}.sp-nets em svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes spTick{0%,8%{transform:scale(0)}14%,88%{transform:scale(1)}94%,100%{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.sp-line,.sp-nets em{animation:none}}
+.sp-body{padding:24px 28px 18px;text-align:center}.sp-body h2{margin:0 0 8px;font-size:25px;letter-spacing:-.02em;text-wrap:balance}
+.sp-body p{margin:0 auto;max-width:390px;font-size:14.5px;line-height:1.55;color:var(--dim)}.sp-body .sp-nm{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.sp-go{width:100%;height:48px;margin-top:18px;justify-content:center;font-size:15.5px}.sp-more{display:flex;justify-content:center;gap:6px;margin-top:8px}
 .wn-page{max-width:980px;margin:0 auto}.wn-page .wn-hero{border:1px solid var(--line);border-radius:18px;margin-bottom:14px}
 .wn-dlg:has(.wn-big){width:min(820px,calc(100vw - 24px))}
 .wn-dlg:has(.wn-big) .wn-hero{padding:18px 24px 16px}
@@ -3563,7 +3582,7 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   const done = S.status.updated;
   let doneSeen = "";
   try { doneSeen = localStorage.getItem("peakcut_updated_seen") || ""; } catch {}
-  const upBar = done && done.version !== doneSeen ? `<div class="vb ok" role="status">${ic("check")}<span><b>PeakCut is updated</b> to the latest version (${esc(done.version)}).${!done.mine ? "" : done.mine.kept ? " Your own changes are still in place." : ` Your own changes didn't fit the new version, so it runs without them. They are saved in <code style="overflow-wrap:anywhere">${esc(done.mine.folder)}</code>`}</span><button class="btn sm" data-act="updnew">See what's new</button><button class="btn sm primary" data-act="updseen">Got it</button></div>`
+  const upBar = done && done.version !== doneSeen ? `<div class="vb ok" role="status">${ic("check")}<span><b>PeakCut is updated.</b> ${S.status.zernio ? "New: post your clips to every platform with Zernio, our official sponsor." : `You have the latest version (${esc(done.version)}).`}${!done.mine ? "" : done.mine.kept ? " Your own changes are still in place." : ` Your own changes didn't fit the new version, so it runs without them. They are saved in <code style="overflow-wrap:anywhere">${esc(done.mine.folder)}</code>`}</span><button class="btn sm" data-act="updnew">See what's new</button><button class="btn sm primary" data-act="updseen">Got it</button></div>`
     : up && !upd?.doing && up.latest !== upSeen ? `<div class="vb" role="status">${ic("up")}<span>${up.restart ? "<b>The new version is downloaded.</b> Close PeakCut and start it again to use it." : `A new version of PeakCut is out${up.behind ? `: <b>${up.behind} update${up.behind === 1 ? "" : "s"}</b> since yours` : ""}.`}</span>
     ${upd?.can ? `<button class="btn sm primary" data-act="updnow">Update now</button><button class="btn sm" data-act="updhow">What's new</button>` : `<button class="btn sm primary" data-act="updhow">${up.restart ? "What's new" : "How to update"}</button>`}<button class="btn sm ghost" data-act="updlater" aria-label="Hide until the next version">Later</button></div>` : "";
   const toolBar = S.status.no_ffmpeg ? `<div class="vb" role="alert">${ic("warn")}<span><b>PeakCut can't make clips yet: ffmpeg isn't installed on this computer.</b> Open a terminal, run <code>winget install Gyan.FFmpeg</code> (Mac: <code>brew install ffmpeg</code>, Linux: <code>sudo apt install ffmpeg</code>), then close PeakCut and start it again.</span></div>` : "";
@@ -3818,10 +3837,27 @@ function keepStarting(jobs) {        // after a refresh from the server: keep th
 }
 const updatesPage = () => `<div class="wn-page"><div class="wn-hero"><span class="wn-k">${esc(WN_TITLE)}</span><h2>What's new in PeakCut</h2><p>The biggest changes, in one place.</p></div>
   <div class="wn-grid">${updRows()}</div></div>`;
+// this release's pop-up is about one thing: Zernio, PeakCut's official sponsor, and posting everywhere
+function sponsorPop(d, then) {
+  d.innerHTML = `<form method="dialog" class="dlg sp-dlg">
+    <div class="sp-art"><span class="sp-k"><img src="/brand/zernio.png" alt="">Official sponsor</span><button class="wn-x" value="ok" aria-label="Close">${ic("x")}</button>
+      <div class="sp-flow" aria-hidden="true"><span class="sp-clip"><i>${ic("play")}</i><b>NO WAY</b></span><span class="sp-line"></span>
+        <img class="sp-z" src="/brand/zernio.png" alt=""><span class="sp-line"></span>
+        <span class="sp-nets">${wnNets().map(([, bg, svg], i) => `<i style="background:${bg};--i:${i}">${svg}<em><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em></i>`).join("")}</span></div></div>
+    <div class="sp-body"><h2>Your clips, on every platform</h2>
+      <p>PeakCut now posts with Zernio. Connect it once, turn on auto-post, and clips go out as soon as they're made.</p>
+      <p class="sp-nm">YouTube, TikTok, Instagram, X, LinkedIn and Threads</p>
+      <button class="btn primary sp-go" value="zernio" autofocus>Connect Zernio ${ic("arrowr")}</button>
+      <div class="sp-more"><button class="btn ghost sm" value="ok">Maybe later</button><button class="btn ghost sm" value="see">Everything new</button></div></div></form>`;
+  d.onclose = () => { if (d.open) return; const v = d.returnValue; d.innerHTML = ""; try { localStorage.setItem("wn_seen", WN_VER); } catch {}
+    if (v === "zernio") { S.setupOpen = "zernio"; go("settings", "apps"); } else if (v === "see") go("updates"); else then(); };
+  d.returnValue = "ok"; d.showModal();
+}
 function whatsNewOnce(force, after) {   // the pop-up, once per release; `after` runs once it is closed
   const then = () => after && after();
   if (!force) { try { if (localStorage.getItem("wn_seen") === WN_VER) return then(); } catch { return then(); } }
   const d = $("#formdlg"); if (d.open) return;
+  if (S.status?.zernio) return sponsorPop(d, then);
   d.innerHTML = `<form method="dialog" class="dlg wn-dlg"><div class="wn-hero"><span class="wn-k">${ic("bulb")}${esc(WN_TITLE)}</span><h2>What's new in PeakCut</h2>
       <p>${wnList().length} big new things.</p><button class="wn-x" value="ok" aria-label="Close">${ic("x")}</button></div>
     <div class="wn-body"><div class="wn-grid">${updRows()}</div></div>
