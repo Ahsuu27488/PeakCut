@@ -327,6 +327,7 @@ CAM_Y = int(env("PEAKCUT_CAM_Y") or "500")
 # notice every account gets once, and the "new version" note an open page shows when it is older than this.
 RELEASE = "2026-12-22"
 RELEASE_NOTICE = env("PEAKCUT_RELEASE_NOTICE", "1") == "1"
+NEWS_ALWAYS = env("PEAKCUT_NEWS_ALWAYS", "0") == "1"      # for working on the pop-up: show it on every page load
 
 # https served by PeakCut itself, without a web server in front: both files set, and the site answers on https.
 # Meta only sends people back to https addresses after they connect Instagram. Leave empty for plain http.

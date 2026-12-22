@@ -776,7 +776,7 @@ def status(request: Request):
             "youtube": accounts.youtube_ready(), "connect": {p: accounts.can_connect(p) and (accounts.app_open(p) or bool(getattr(me_, "is_admin", False))) for p in accounts.PLATFORM_NAMES}, "open": {p: accounts.can_connect(p) and accounts.app_open(p) for p in accounts.PLATFORM_NAMES}, "max_upload_mb": config.MAX_UPLOAD_MB, "upload_part_mb": config.UPLOAD_PART_MB, "max_batch": config.MAX_ACTIVE_JOBS_PER_USER,
             "styles": {k: v["label"] for k, v in render.STYLES.items()}, "layouts": render.LAYOUTS, "speech": _speech_brief(),
             "cap_langs": brain.CAP_LANGS,
-            "waiting_posts": posting.waiting(), "posted_posts": posting.posted(), "release": config.RELEASE,
+            "waiting_posts": posting.waiting(), "posted_posts": posting.posted(), "release": config.RELEASE, "news_always": config.NEWS_ALWAYS,
             "zernio": config.ZERNIO_ON}
 
 

@@ -13,22 +13,19 @@ creator's live stream and clip the highlights while the stream is still running.
 
 ## Sponsors
 
-PeakCut is free and open source. Thank you to our official sponsor for helping keep it that way.
+PeakCut is free and open source. Thank you to our sponsors for helping keep it that way.
 
-<table>
-  <tr>
-    <td width="130" align="center"><a href="https://zernio.link/haziq-qasmi"><img src="web/brand/zernio.png" alt="Zernio" width="96" height="96"></a></td>
-    <td>
-      <h3><a href="https://zernio.link/haziq-qasmi">Zernio</a>: official sponsor</h3>
-      One API for posting to YouTube, Instagram, TikTok, X, LinkedIn and Threads.<br>
-      Paste one key and PeakCut can post your clips to all of them, by itself if you turn on auto-post.<br><br>
-      <b><a href="https://zernio.link/haziq-qasmi">Get Zernio</a></b> &nbsp;·&nbsp; <a href="#posting-your-clips">Set it up in PeakCut</a>
-    </td>
-  </tr>
-</table>
+<a href="https://zernio.link/haziq-qasmi"><img src="web/brand/sponsor-zernio.png" alt="Zernio, PeakCut's official sponsor: one key posts your PeakCut clips to every platform" width="880"></a>
 
-<sub>The Zernio links on this page are referral links: signing up through them supports PeakCut. You can also
-[support PeakCut](https://haziqqasmi.com/membership) directly.</sub>
+**[Zernio](https://zernio.link/haziq-qasmi), official sponsor.** One API for posting to YouTube, Instagram, TikTok, X,
+LinkedIn and Threads. It is the recommended way to post from PeakCut: [set it up](#posting-your-clips).
+
+<a href="https://haziqqasmi.com/membership"><img src="web/brand/sponsor-you.png" alt="Your logo here: become a sponsor of PeakCut" width="880"></a>
+
+**[Become a sponsor](https://haziqqasmi.com/membership)**, or [support PeakCut](https://haziqqasmi.com/membership) with
+any amount: it helps keep PeakCut free, running and updated.
+
+<sub>The Zernio links on this page are referral links: signing up through them supports PeakCut.</sub>
 
 ## This repository or peakcut.live
 
