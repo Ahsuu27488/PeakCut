@@ -2158,15 +2158,8 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .sp-art .wn-x{color:#EBD9CC}.sp-art .wn-x:hover{background:rgba(255,255,255,.1)}
 .sp-k{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 6px;border-radius:999px;background:#fff;color:#2A170E;font-size:12.5px;font-weight:700}.sp-k img{width:20px;height:20px;border-radius:6px}
 .sp-flow{display:flex;align-items:center;justify-content:center;margin-top:26px}
-.sp-clip{position:relative;width:108px;height:192px;border-radius:18px;border:3px solid #fff;overflow:hidden;flex:none;background:#E8622C}
-.sp-clip>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sp-hook{position:absolute;left:8px;right:8px;top:18px;padding:4px 2px;border-radius:5px;background:#fff;color:#1B1010;font-size:11px;font-weight:800;text-align:center;letter-spacing:-.01em}
-.sp-cap{position:absolute;left:-6px;right:-6px;white-space:nowrap;bottom:26px;text-align:center;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:3px #1B1010;paint-order:stroke fill}
-.sp-cap u{text-decoration:none;animation:spWord 2.4s infinite both}.sp-cap u:nth-child(2){animation-delay:.5s}.sp-cap u:nth-child(3){animation-delay:1s}
-@keyframes spWord{0%,2%{color:#fff}4%,24%{color:#FFD83D}28%,100%{color:#fff}}
-.sp-bar{position:absolute;left:8px;right:8px;bottom:11px;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}.sp-bar::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:spBar 4.8s linear infinite}
-@keyframes spBar{from{transform:scaleX(0)}}
-.sp-mouth{transform-box:fill-box;transform-origin:center;animation:spTalk .45s ease-in-out infinite alternate}@keyframes spTalk{to{transform:scaleY(.35)}}
+.sp-clip{width:118px;height:210px;border-radius:18px;border:3px solid #fff;overflow:hidden;flex:none;background:#1B1010}
+.sp-clip video{width:100%;height:100%;object-fit:cover;display:block}
 .sp-line{flex:0 1 46px;height:3px;background:repeating-linear-gradient(90deg,#FFA45C 0 6px,transparent 6px 12px);animation:spGo .7s linear infinite}
 @keyframes spGo{to{background-position:12px 0}}
 .sp-z{width:70px;height:70px;border-radius:18px;border:3px solid #fff;flex:none}
@@ -2174,8 +2167,8 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 .sp-nets>i{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.22)}.sp-nets>i>svg{width:22px;height:22px;fill:#fff}
 .sp-nets em{position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:50%;background:#1FA463;color:#fff;display:grid;place-items:center;animation:spTick 4.2s calc(var(--i)*.22s) infinite both}.sp-nets em svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 @keyframes spTick{0%,8%{transform:scale(0)}14%,88%{transform:scale(1)}94%,100%{transform:scale(0)}}
-@media (prefers-reduced-motion:reduce){.sp-line,.sp-nets em,.sp-cap u,.sp-bar::after,.sp-mouth{animation:none}.sp-cap u:last-child{color:#FFD83D}}
-@media (max-width:420px){.sp-clip{width:92px;height:164px}.sp-line{flex-basis:28px}.sp-z{width:58px;height:58px}.sp-nets{grid-template-columns:repeat(2,38px)}.sp-nets>i{width:38px;height:38px}.sp-hook{font-size:10px;left:5px;right:5px}.sp-cap{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.sp-line,.sp-nets em{animation:none}}
+@media (max-width:420px){.sp-clip{width:104px;height:185px}.sp-line{flex-basis:28px}.sp-z{width:58px;height:58px}.sp-nets{grid-template-columns:repeat(2,38px)}.sp-nets>i{width:38px;height:38px}}
 .sp-body{padding:24px 28px 18px;text-align:center}.sp-body h2{margin:0 0 8px;font-size:25px;letter-spacing:-.02em;text-wrap:balance}
 .sp-body p{margin:0 auto;max-width:390px;font-size:14.5px;line-height:1.55;color:var(--dim)}.sp-body .sp-nm{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink)}
 .sp-go{width:100%;height:48px;margin-top:18px;justify-content:center;font-size:15.5px}.sp-more{display:flex;justify-content:center;gap:6px;margin-top:8px}
@@ -3844,17 +3837,8 @@ function keepStarting(jobs) {        // after a refresh from the server: keep th
 }
 const updatesPage = () => `<div class="wn-page"><div class="wn-hero"><span class="wn-k">${esc(WN_TITLE)}</span><h2>What's new in PeakCut</h2><p>The biggest changes, in one place.</p></div>
   <div class="wn-grid">${updRows()}</div></div>`;
-// a drawn clip: a streamer talking, a heading, and captions lighting up word by word
-const SP_CLIP = `<span class="sp-clip"><svg viewBox="0 0 108 192" preserveAspectRatio="xMidYMid slice">
-  <defs><linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A2F12"/><stop offset=".5" stop-color="#E8622C"/><stop offset="1" stop-color="#FFBE6B"/></linearGradient>
-    <linearGradient id="spB" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".55"/></linearGradient></defs>
-  <rect width="108" height="192" fill="url(#spA)"/><circle cx="90" cy="62" r="24" fill="#FFD08A" opacity=".35"/><rect x="6" y="58" width="22" height="34" rx="4" fill="#fff" opacity=".12"/><rect x="10" y="63" width="14" height="3" rx="1.5" fill="#fff" opacity=".35"/><rect x="10" y="70" width="9" height="3" rx="1.5" fill="#fff" opacity=".35"/>
-  <path d="M8 192c0-40 18-54 46-54s46 14 46 54z" fill="#2A170E"/><path d="M42 141l12 15 12-15v-14H42z" fill="#D99A73"/><path d="M36 142l18 20 18-20 6 3-24 28-24-28z" fill="#47291A"/>
-  <rect x="34" y="78" width="40" height="55" rx="20" fill="#F0B48C"/><path d="M32 100c-3-26 8-34 22-34s26 8 22 34c-2-10-6-15-12-17-8 3-20 3-26-1-3 4-5 9-6 18z" fill="#2B1A14"/>
-  <circle cx="46" cy="104" r="2.4" fill="#2B1A14"/><circle cx="62" cy="104" r="2.4" fill="#2B1A14"/><path d="M42 97q4-3 8 0M58 97q4-3 8 0" stroke="#2B1A14" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse class="sp-mouth" cx="54" cy="118" rx="6" ry="4.5" fill="#7A2B2B"/>
-  <path d="M31 104c-3-52 49-52 46 0" fill="none" stroke="#15101F" stroke-width="5"/><rect x="26" y="98" width="10" height="20" rx="5" fill="#FF8D33"/><rect x="72" y="98" width="10" height="20" rx="5" fill="#FF8D33"/>
-  <path d="M100 192l-22-46" stroke="#15101F" stroke-width="4"/><rect x="66" y="128" width="13" height="22" rx="6.5" transform="rotate(-24 72 139)" fill="#15101F"/>
-  <rect width="108" height="192" fill="url(#spB)"/></svg><b class="sp-hook">He said WHAT?</b><b class="sp-cap"><u>THIS</u> <u>IS</u> <u>INSANE</u></b><span class="sp-bar"></span></span>`;
+// a real clip made with PeakCut, playing without sound
+const SP_CLIP = `<span class="sp-clip"><video src="/brand/clip-example.mp4" poster="/brand/clip-example.jpg" autoplay muted loop playsinline disablepictureinpicture tabindex="-1"></video></span>`;
 // this release's pop-up is about one thing: Zernio, PeakCut's official sponsor, and posting everywhere
 function sponsorPop(d, then) {
   d.innerHTML = `<form method="dialog" class="dlg sp-dlg">
@@ -9317,7 +9301,7 @@ document.addEventListener("change", async e => {
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, d = b.dataset;
-  if (b.tagName === "A") e.preventDefault();
+  if (b.tagName === "A" && a !== "star") e.preventDefault();      // (Star is a real link: it opens GitHub)
   try {
     if (a.startsWith("stu")) return stuAct(a, d, b);
     if (a === "go" && d.v !== "studio" && stuIsDirty() && !await stuLeave()) return;
