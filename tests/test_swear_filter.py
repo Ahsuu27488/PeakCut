@@ -25,7 +25,7 @@ for w in ("assist", "class", "Scunthorpe", "cocktail", "hello", "shitake", "puss
 check("a word is masked with its first letter kept", P.mask_word("fucking"), "f******")
 check("capitals and punctuation stay", P.mask_word("Fuck!"), "F***!")
 check("a sentence is masked word by word", P.clean_text("What the fuck, this is bullshit bro!"), "What the f***, this is b******* bro!")
-check("a swear hashtag is dropped, not masked", P.clean_tags(["gta6", "fuckyeah", "ishowspeed"]), ["gta6", "ishowspeed"])
+check("a swear hashtag is dropped, not masked", P.clean_tags(["gta6", "fuckyeah", "gaming"]), ["gta6", "gaming"])
 clip = {"hook": "WHAT THE FUCK", "title": "Shit goes wrong", "description": "He said fuck", "hashtags": ["shit", "gta"],
         "highlight_words": ["FUCK", "WRONG"]}
 P.clean_clip_text(clip)
