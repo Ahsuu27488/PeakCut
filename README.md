@@ -123,6 +123,9 @@ The first start downloads the speech model by itself (about 480 MB, once).
 Open http://127.0.0.1:8765. There is no sign-in: it opens straight into the dashboard. Open the **AI** page (the AI card at the bottom of the sidebar), choose
 your AI service, paste your key and press **Save and test** (see [Choose your AI](#choose-your-ai)).
 
+No computer to install it on? On GitHub, choose **Code → Codespaces → Create codespace**: it sets itself up and offers to
+open PeakCut in your browser. Keep port 8765 **Private** there: PeakCut has no sign-in of its own unless you turn it on.
+
 ## Choose your AI
 
 PeakCut needs a chat model that can return JSON. The easy way is in the dashboard: the **AI** page. Pick the
