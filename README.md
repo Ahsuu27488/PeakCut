@@ -20,9 +20,9 @@ PeakCut is free and open source. Thank you to our sponsors for helping keep it t
 **[Zernio](https://zernio.link/haziq-qasmi), official sponsor.** One API for posting to YouTube, Instagram, TikTok, X,
 LinkedIn and Threads. It is the recommended way to post from PeakCut: [set it up](#posting-your-clips).
 
-<a href="https://haziqqasmi.com/membership"><img src="web/brand/sponsor-you.png" alt="Your logo here: become a sponsor of PeakCut" width="880"></a>
+<a href="https://haziqqasmi.com/sponsor/peakcut"><img src="web/brand/sponsor-you.png" alt="Your logo here: become a sponsor of PeakCut" width="880"></a>
 
-**[Become a sponsor](https://haziqqasmi.com/membership)**, or [support PeakCut](https://haziqqasmi.com/membership) with
+**[Become a sponsor](https://haziqqasmi.com/sponsor/peakcut)**, or [support PeakCut](https://haziqqasmi.com/membership) with
 any amount: it helps keep PeakCut free, running and updated.
 
 <sub>The Zernio links on this page are referral links: signing up through them supports PeakCut.</sub>
