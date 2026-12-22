@@ -5467,6 +5467,7 @@ function drawCreatorForm() {
         <label class="f">Minutes between posts on one account<input data-k="post_gap_min" type="number" value="${c.post_gap_min}"></label>
         <label class="f">Most posts per account per day<input data-k="daily_cap" type="number" value="${c.daily_cap}"></label>
         <label class="f span">Line added to every post (tag the streamer, a link, a disclosure)<input data-k="post_footer" value="${esc(c.post_footer || "")}" placeholder="Clipped from @streamer · #ad"></label>
+        <label class="sw span"><input type="checkbox" data-k="post_credit" ${c.post_credit ? "checked" : ""}><span>Credit the streamer in every post<small>Adds "Credit: @their-channel" under the caption, taken from their channel link.</small></span></label>
         <label class="f">Who can see posts (YouTube, TikTok)<select data-k="privacy">${opts({public:"Public", unlisted:"Unlisted", private:"Private"}, c.privacy)}</select></label></div></div>
     <div class="card danger-card"><h2>Delete this streamer</h2><p class="help">Removes ${esc(c.name)}, their settings and every video and clip filed under them. This cannot be undone.</p>
       <button class="btn danger" data-act="delcreator">${ic("trash")}Delete streamer</button></div>
@@ -7238,7 +7239,7 @@ function drawClipDlg(full) {
           ${cp ? `<span class="ce3-camp cc${cp.color}"><i></i>${esc(cp.name)}</span>` : ""}</div>
           <button class="btn icon ghost sm" data-act="closedlg" aria-label="Close">${ic("x")}</button></div>
         <div class="ce3-f"><label>Title <small id="cdsaved"></small><button type="button" class="btn sm ghost ce3-ai" data-act="writetext">${ic("bolt")}Write again with AI</button></label><input data-tx="title" maxlength="100" value="${esc(c.title)}" placeholder="What the post is called"></div>
-        <div class="ce3-f"><label>Caption</label><textarea data-tx="description" rows="3" maxlength="2000" placeholder="Write a caption">${esc(c.description)}</textarea></div>
+        <div class="ce3-f"><label>Caption</label><textarea data-tx="description" rows="3" maxlength="2000" placeholder="Write a caption">${esc(c.description)}</textarea>${j.credit ? `<small class="sub">Added when it's posted: ${esc(j.credit)}</small>` : ""}</div>
         <div class="ce3-f"><label>Hashtags</label><input data-tx="hashtags" value="${esc((c.hashtags || []).map(t => "#" + t).join(" "))}" placeholder="#gaming #clips"></div>
         ${["done", "error"].includes(c.status) ? `<div class="ce3-f"><label>Style</label><div class="ce3-tpl">${tplChip("cd_tpl", tplOf(c.template) ? c.template : "", {made: !tplOf(c.template)})}
           <button class="btn sm primary" data-act="cdremake" hidden>${ic("scissors")}Make again</button></div>
@@ -9288,7 +9289,7 @@ document.addEventListener("click", async e => {
       const foot = S.creators.find(x => x.id === jobOf(d.j).creator)?.post_footer;
       // A description the person wrote is copied as written; otherwise only the tags it does not already end with are added.
       const tags = saved.fixed_description ? "" : (c.hashtags || []).filter(h => !(c.description || "").includes("#" + h)).map(h => "#" + h).join(" ");
-      await navigator.clipboard.writeText([c.title, c.description, tags, foot].filter(Boolean).join("\n\n")); return toast("Post text copied", "ok");
+      await navigator.clipboard.writeText([c.title, c.description, jobOf(d.j).credit, tags, foot].filter(Boolean).join("\n\n")); return toast("Post text copied", "ok");
     }
     if (a === "logout") { await api("/api/auth/logout", {method:"POST"}); location.href = "/"; return; }
     if (a === "pwsave") {

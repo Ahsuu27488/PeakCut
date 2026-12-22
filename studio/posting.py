@@ -1,4 +1,5 @@
 """Post queue: decides when each finished clip goes to which account, posts it, and tracks views."""
+import re
 import secrets
 import threading
 import time
@@ -149,11 +150,36 @@ def on_clip_ready(job, clip):
         creators.log(c["id"], f"Queued for {len(made)} account(s): {clip.get('title') or clip.get('hook')}")
 
 
-def _caption(clip, creator):
+# a channel's own page on each site: not a video, a clip or one of the site's own pages
+_CHANNEL = re.compile(r"(?:^|[/.])(?:(youtube)\.com/(@[\w.\-]+)|(twitch)\.tv/(?!(?:videos|directory|clip|popout|moderator)(?:[/?]|$))(\w+)(?=/?(?:$|[?#]))"
+                      r"|(kick)\.com/(?!(?:video|videos|clips|categories|browse)(?:[/?]|$))([\w\-]+)(?=/?(?:$|[?#])))", re.I)
+
+
+def _who(creator, uploader="") -> tuple:
+    """Who made the original stream, and on which site: the name in their channel link, else the channel's own name,
+    else what they are called in PeakCut."""
+    for url in [creator.get("channel", "")] + list((creator.get("channels") or {}).values()):
+        m = _CHANNEL.search(url or "")
+        if m:
+            site, name = next((s, n) for s, n in zip(m.groups()[::2], m.groups()[1::2]) if n)
+            return name, "" if site.lower() == "youtube" else f" on {site.capitalize()}"
+    return uploader or creator.get("name", ""), ""
+
+
+def credit_line(creator, uploader="") -> str:
+    """The line naming the streamer that a post will carry: empty when turned off, or when the line the person added
+    themselves already names them (as a whole word: "Kai" is not named by "Kaiser")."""
+    who, site = _who(creator, uploader) if creator.get("post_credit") else ("", "")
+    if not who or re.search(rf"(?<![\w.\-]){re.escape(who.lstrip('@'))}(?![\w\-])", creator.get("post_footer") or "", re.I):
+        return ""
+    return f"🎥 Credit: {who}{site}"
+
+
+def _caption(clip, creator, uploader=""):
     # A description the person wrote themselves is posted as it is, without the AI's hashtags added to it, and
     # one that already ends with its hashtags does not get them twice.
     tags = "" if clip.get("fixed_description") or clip.get("hashtags_in_description") else " ".join("#" + h for h in clip.get("hashtags", []))
-    return "\n\n".join(x for x in (clip.get("description", ""), tags, creator.get("post_footer", "")) if x)
+    return "\n\n".join(x for x in (clip.get("description", ""), credit_line(creator, uploader), tags, creator.get("post_footer", "")) if x)
 
 
 _yt_pause = [0.0]          # YouTube posts wait until this time (the app's daily allowance from Google is used up)
@@ -187,7 +213,7 @@ def _post(p):
             raise RuntimeError("That account was disconnected.")
         path = Path(job["dir"]) / "clips" / clip["file"]
         creator = creators.get(job["creator"]) or dict(creators.DEFAULTS, name="clips")
-        title, cap = clip.get("title") or clip.get("hook") or "Clip", _caption(clip, creator)
+        title, cap = clip.get("title") or clip.get("hook") or "Clip", _caption(clip, creator, job.get("uploader", ""))
         if accounts.is_zernio(acc):
             # Zernio posts it: the post stays "posting" until Zernio says it is up (or why not), see _check_zernio
             rid = zernio.post(acc, path, title, cap + ("\n\n#Shorts" if acc["platform"] == "youtube" else ""), creator["privacy"],
