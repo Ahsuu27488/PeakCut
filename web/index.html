@@ -2820,13 +2820,13 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
    boxes to type in are 16px, because an iPhone zooms the page in on anything smaller */
 @media (max-width:900px){
   html,body{height:100dvh}body{position:fixed;inset:0;width:100%}
-  .side{width:min(86vw,340px);padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+  .side{width:min(78vw,300px);padding:14px 12px calc(12px + env(safe-area-inset-bottom))}
   .side-head{padding-bottom:16px}
-  .nav-item{min-height:48px;padding:0 14px;gap:14px;font-size:16.5px;border-radius:12px;flex:none}
-  .nav-item svg,.nav-item.stu-nav .stu-ic{width:22px;height:22px}.nav-item .avatar{width:32px;height:32px}
-  .nav h4,.sug-hint{font-size:13.5px;padding-left:14px}.sb-tag{font-size:12.5px;padding:3px 9px}
-  .nav-item.sug .sug-add{width:34px;height:34px;border-radius:10px}.nav-item.sug .sug-add svg{width:17px;height:17px}
-  .ai-card,.app.mini .ai-card{padding:10px 12px;border-radius:12px}.ai-card .ai-ic{width:36px;height:36px}.ai-card b,.me .who b{font-size:16px}.ai-card small,.ai-card .ai-n,.me .who span{font-size:13.5px}
+  .nav-item{min-height:42px;padding:0 12px;gap:12px;font-size:15px;border-radius:10px;flex:none}
+  .nav-item svg,.nav-item.stu-nav .stu-ic{width:19px;height:19px}.nav-item .avatar{width:28px;height:28px}
+  .nav h4,.sug-hint{font-size:12.5px;padding-left:12px}.sb-tag{font-size:11.5px;padding:2px 8px}
+  .nav-item.sug .sug-add{width:30px;height:30px;border-radius:8px}.nav-item.sug .sug-add svg{width:15px;height:15px}
+  .ai-card,.app.mini .ai-card{padding:10px 12px;border-radius:12px}.ai-card b,.me .who b{font-size:14.5px}.ai-card small,.ai-card .ai-n,.me .who span{font-size:12.5px}
   .me .icon-btn{width:44px;height:44px}.me .icon-btn svg{width:22px;height:22px}
   main{overscroll-behavior:contain;scrollbar-gutter:auto}
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
@@ -2843,13 +2843,14 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
   .composer-bar>.pick,.composer-bar>.tpc{min-width:0;display:block}.composer-bar .chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .composer-bar .chip-ic::after{content:"Options"}
   .composer-bar .btn.primary,.composer-bar #goBtn{grid-column:1/-1;width:100%;height:44px;margin:0!important}
-  /* three choices in a row, then Options beside the main button; no picture behind it */
+  /* three choices in a row, then Options beside a big main button; the pattern behind it without its orange */
   .composer-bar{grid-template-columns:repeat(6,minmax(0,1fr))}.composer-bar>*{grid-column:span 2}
-  .composer-bar .btn.primary,.composer-bar #goBtn{grid-column:span 4}
+  .composer-bar .btn.primary,.composer-bar #goBtn{grid-column:span 4;height:54px;font-size:16.5px;border-radius:14px}
   .composer-bar>.chip,.composer-bar .pick>.chip,.composer-bar .tpc>.chip{padding:0 8px;gap:6px;font-size:13px;border-radius:12px}
-  .composer-bar>.chip-ic{height:44px}
+  .composer-bar>.chip-ic{height:54px;border-radius:14px}
   .composer-bar .tpc>.chip small,.composer-bar .pick>.chip>svg{display:none}
-  .hero{background:none}.hero .ga-bg{display:none}
+  .hero{background:none;padding:40px 14px 48px}.hero .ga-bg{filter:grayscale(1) opacity(.75);top:0;bottom:0}
+  .hero>p{margin-bottom:24px}.composer-bar{gap:10px;padding:6px 14px 14px}
   .composer-bar{position:relative}.composer-bar .pick{position:static}.composer-bar .pick-menu{left:12px;right:12px;top:46px;min-width:0;max-width:none}
   /* Streamers: the search over one even row of filters; streams in two columns that fit */
   .dz-bar{gap:10px;margin-bottom:20px}.dz-search{flex:1 0 100%;max-width:none;min-width:0}.dz-search input{height:46px}
