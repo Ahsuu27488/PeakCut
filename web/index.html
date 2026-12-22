@@ -284,6 +284,10 @@ label.ck input{accent-color:var(--brand);margin:0}
 
 /* ---------- home hero + composer */
 .hero{position:relative;padding:32px 28px 34px;text-align:center}
+/* a light, clear orange glow behind the box, fading to white before the section ends */
+.hero::before{content:"";position:absolute;inset:0 0 -40px;z-index:0;pointer-events:none;background:radial-gradient(58% 50% at 50% 58%,rgba(255,132,36,.30),rgba(255,150,64,.13) 55%,rgba(255,150,64,0) 100%)}
+/* the x marks stay at the sides: none behind the words */
+.hero .ga-bg canvas{-webkit-mask-image:radial-gradient(46% 62% at 50% 40%,transparent 62%,#000 100%);mask-image:radial-gradient(46% 62% at 50% 40%,transparent 62%,#000 100%)}
 .hero .ga-bg{position:absolute;top:24px;bottom:-40px;left:0;width:100%;pointer-events:none;user-select:none;z-index:0;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 70%,transparent 100%)}
 .hero>:not(.ga-bg){position:relative;z-index:2}
@@ -2849,7 +2853,9 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
   .composer-bar>.chip,.composer-bar .pick>.chip,.composer-bar .tpc>.chip{padding:0 8px;gap:6px;font-size:13px;border-radius:12px}
   .composer-bar>.chip-ic{height:54px;border-radius:14px}
   .composer-bar .tpc>.chip small,.composer-bar .pick>.chip>svg{display:none}
-  .hero{background:none;padding:40px 14px 48px}.hero .ga-bg{top:0;bottom:0}
+  .hero::before{background:radial-gradient(95% 48% at 50% 56%,rgba(255,132,36,.30),rgba(255,150,64,.13) 55%,rgba(255,150,64,0) 100%)}
+  .hero .ga-bg canvas{-webkit-mask-image:radial-gradient(62% 46% at 50% 34%,transparent 72%,#000 100%);mask-image:radial-gradient(62% 46% at 50% 34%,transparent 72%,#000 100%)}
+  .hero{padding:40px 14px 48px}.hero .ga-bg{top:0;bottom:0}
   .hero>p{margin-bottom:24px}.composer-bar{gap:10px;padding:6px 14px 14px}
   .composer-bar{position:relative}.composer-bar .pick{position:static}.composer-bar .pick-menu{left:12px;right:12px;top:46px;min-width:0;max-width:none}
   /* Streamers: the search over one even row of filters; streams in two columns that fit */
