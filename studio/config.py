@@ -325,7 +325,7 @@ CAM_Y = int(env("PEAKCUT_CAM_Y") or "500")
 
 # The release people are told about: the What's new pop-up (web/index.html WN_VER is the same string), the bell
 # notice every account gets once, and the "new version" note an open page shows when it is older than this.
-RELEASE = "2026-12-12"
+RELEASE = "2026-12-22"
 RELEASE_NOTICE = env("PEAKCUT_RELEASE_NOTICE", "1") == "1"
 
 # https served by PeakCut itself, without a web server in front: both files set, and the site answers on https.

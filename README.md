@@ -15,7 +15,7 @@ creator's live stream and clip the highlights while the stream is still running.
 
 PeakCut is free and open source. Thank you to our sponsor for helping keep it that way.
 
-If PeakCut helps you, you can [support my project](https://haziqqasmi.com/membership) too.
+If PeakCut helps you, you can [support PeakCut](https://haziqqasmi.com/membership) too: it helps keep it free, running and updated.
 
 <table>
   <tr>

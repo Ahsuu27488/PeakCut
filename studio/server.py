@@ -586,6 +586,11 @@ def update_get(request: Request):
     return {**updates.state(), "found": updates.latest()}
 
 
+@app.get("/api/stars")
+def stars_get():
+    return {"stars": updates.stars()}
+
+
 @app.get("/healthz")
 def healthz(request: Request):
     with db.engine.connect() as c:

@@ -333,3 +333,21 @@ def start(idle=None):
                 pass
             time.sleep(EVERY)
     threading.Thread(target=loop, daemon=True).start()
+
+
+_stars = {"n": None, "at": 0.0}
+
+
+def stars() -> int | None:
+    """How many people starred PeakCut on GitHub, for the Star button. Asked at most every 10 minutes, and only when
+    the page shows the button; None when GitHub can't be reached (the button then has no number)."""
+    m = re.fullmatch(r"https://github\.com/([\w.\-]+/[\w.\-]+?)/?", config.REPO_URL)
+    if m and time.time() - _stars["at"] > 600:
+        _stars["at"] = time.time()
+        try:
+            r = httpx.get(f"https://api.github.com/repos/{m.group(1)}", timeout=6, headers=UA, follow_redirects=True)
+            r.raise_for_status()
+            _stars["n"] = int(r.json()["stargazers_count"])
+        except Exception:  # noqa: BLE001 - no internet, or GitHub's hourly limit: keep the number we had
+            pass
+    return _stars["n"]

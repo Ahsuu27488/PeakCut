@@ -158,6 +158,9 @@ main{background:var(--bg);margin:8px 8px 8px 0;border-radius:var(--r-lg);height:
 .sbadge svg{width:12px;height:12px}
 .sbadge{white-space:nowrap;max-width:100%}
 .topbar .titles{overflow:hidden}
+.starbtn .st-n{display:inline-flex;align-items:center;gap:4px;padding-left:9px;margin-left:1px;border-left:1px solid var(--line-2);line-height:1;font-variant-numeric:tabular-nums}
+.starbtn .st-s{width:15px;height:15px;fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round}.starbtn.on .st-s{fill:var(--brand);animation:stPop .35s ease}
+@keyframes stPop{40%{transform:scale(1.45)}}
 @media (max-width:560px){#tpic img,#tpic .avatar{width:36px;height:36px}.topbar #actions .btn[data-act=golive]{font-size:0;gap:0;width:38px;padding:0;justify-content:center}.topbar #actions .btn[data-act=golive] .rdot{width:12px;height:12px}}
 .ttabs{display:inline-flex;gap:2px;padding:3px;background:var(--muted);border-radius:10px}
 .ttabs .tabbtn{height:32px;padding:0 12px;border-radius:8px;font-size:13px;color:var(--dim)}
@@ -2845,6 +2848,7 @@ textarea.cpg-in{height:auto;padding:8px 12px;resize:vertical}.cpg-in:focus{borde
 @media (max-width:640px){
   .topbar{gap:8px}.topbar #actions{flex-wrap:nowrap;gap:6px;flex:none}
   .topbar #actions a.btn>span,.topbar #actions .btn .long{display:none}
+  .topbar #actions a.btn.starbtn{width:auto;padding:0 0 0 9px;gap:5px}.topbar #actions a.btn.starbtn>.st-n{display:inline-flex;margin:0;padding:0 8px 0 0;border:0;background:none;gap:3px;font-size:12.5px}
   .topbar #actions a.btn{width:36px;padding:0;gap:0;justify-content:center}
   .topbar #actions .appsbtn{font-size:0;gap:0;padding:0 8px}
   .vb{padding:12px;gap:8px 10px}.vb span:not(.spin){flex:1 1 calc(100% - 40px)}.vb .btn{flex:1;justify-content:center}
@@ -3180,6 +3184,16 @@ const PLAT = {
 // the posting apps in the top bar: each one's status at a glance, one click to connect or open it
 const APPS_BAR = {youtube: ["YouTube", "#FF0000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>'], instagram: ["Instagram", "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>'],
                   tiktok: ["TikTok", "#000", '<svg viewBox="0 0 24 24"><path fill="#fff" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13v-3.5a6.37 6.37 0 0 0-.86-.05A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.3 6.3 0 0 0 1.81-4.43V8.73a8.2 8.2 0 0 0 4.77 1.52V6.8a4.85 4.85 0 0 1-1-.11z"/></svg>']};
+/* The Star button: GitHub's own count beside it. Clicking opens GitHub, where the star is given; here it fills and counts one up. */
+const STAR_SVG = `<svg class="st-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>`;
+function starBtn(url) {
+  if (S.starsAt === undefined) {
+    S.starsAt = Date.now();
+    api("/api/stars").then(r => { S.stars = r.stars; if (r.stars != null) drawShell(); }).catch(() => {});
+  }
+  const n = S.stars == null ? null : S.stars + (S.starred ? 1 : 0);
+  return `<a class="btn starbtn${S.starred ? " on" : ""}" href="${esc(url)}" target="_blank" rel="noopener" data-act="star" title="Star PeakCut on GitHub" aria-label="Star PeakCut on GitHub${n == null ? "" : `, ${n} stars`}">${ic("github")}<span class="st-t">Star</span><span class="st-n">${STAR_SVG}${n == null ? "" : phone() ? fmtK(n) : n.toLocaleString()}</span></a>`;
+}
 function appsBar() {      // one small button: three apps' icons overlapping, and how many accounts are connected (any network)
   const accs = S.accounts || [], n = accs.length;
   const icons = Object.entries(APPS_BAR).map(([k, [name, bg, svg]]) =>
@@ -3353,7 +3367,7 @@ function openAcct() {
   const u = S.status.user;
   const on = S.status.accounts !== false;
   p.innerHTML = `${on ? `<div class="who2"><b>${esc(u.name)}</b><span>${esc(u.email)}</span></div>` : ""}
-    <button data-act="go" data-v="usage">${ic("bulb")}AI</button><button data-act="tour">${ic("play")}Take the tour</button>${S.status.links?.support ? `<a class="pop-a" href="${esc(S.status.links.support)}" target="_blank" rel="noopener">${ic("heart")}Support my project</a>` : ""}${S.status.links?.follow ? `<button data-act="feedback">${ic("bulb")}Send feedback</button>` : ""}
+    <button data-act="go" data-v="usage">${ic("bulb")}AI</button><button data-act="tour">${ic("play")}Take the tour</button>${S.status.links?.support ? `<a class="pop-a" href="${esc(S.status.links.support)}" target="_blank" rel="noopener">${ic("heart")}Support PeakCut</a>` : ""}${S.status.links?.follow ? `<button data-act="feedback">${ic("bulb")}Send feedback</button>` : ""}
     ${on ? `<button class="danger" data-act="logout">${ic("signout")}Sign out</button>` : ""}`;
   openPop(p, $("[data-act=acctmenu]"));
 }
@@ -3525,8 +3539,8 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   }
   if (S.view === "overview" || S.view === "library") {
     const L = S.status.links || {};
-    act = (L.repo ? `<a class="btn" href="${esc(L.repo)}" target="_blank" rel="noopener" title="Star PeakCut on GitHub">${ic("github")}<span>Star<span class="long"> on GitHub</span></span></a>` : "")
-        + (L.support ? `<a class="btn primary" href="${esc(L.support)}" target="_blank" rel="noopener" title="Support PeakCut: it stays free and open source">${ic("heart")}<span>Support<span class="long"> my project</span></span></a>` : "");
+    act = (L.repo ? starBtn(L.repo) : "")
+        + (L.support ? `<a class="btn primary" href="${esc(L.support)}" target="_blank" rel="noopener" title="Help keep PeakCut free, running and updated">${ic("heart")}<span>Support<span class="long"> PeakCut</span></span></a>` : "");
   }
   if (tabs && !c && phone()) { if (!S.hub) { title = {discover: {find: "Find streamers", mine: "My streamers"}[S.dzv], campaigns: {find: "Find campaigns", mine: "My campaigns"}[S.cpv]}[S.view] || title; sub = ""; } tabs = ""; }
   act = `${appsBar()}${act}`;   // on every page, before the page's own buttons
@@ -3686,17 +3700,18 @@ document.addEventListener("keydown", e => {      // the suggestion rows are not 
 /* ---------------------------------------------------------------- What's new
    The updates of this release: a card above the Home heading, the Updates page with all of them, and a pop-up shown
    once per release. Plain and formal. */
-const WN_VER = "2026-12-12";                 // the same string as config.RELEASE on the server
+const WN_VER = "2026-12-22";                 // the same string as config.RELEASE on the server
 const WN_TITLE = "New in PeakCut";
 // post: only shown to people who can post from PeakCut yet
 const WN = [
   {ic: "send", art: "zernio", t: "Post everywhere with Zernio", tag: "New", d: "One Zernio key posts your clips to YouTube, TikTok, Instagram, X, LinkedIn, Threads and more. Optional: your own apps still work."},
-  {ic: "radio", art: "tl", t: "Live timeline and Pause AI", tag: "New", d: "Mark any part of a live stream and clip it. Pause AI stops its checks while the stream keeps recording."},
-  {ic: "bulb", art: "ask", t: "Tell AI what to clip", tag: "New", d: "Say which moments you want, in your own words. On videos and on live streams."},
-  {ic: "sliders", art: "kits", t: "12 new styles and moving headings", tag: "New", d: "Headings can slide, bounce, tilt and have rounded corners. Put a plain colour behind the video."},
-  {ic: "scissors", art: "trim", t: "Re-trim in seconds", d: "Small changes to a clip's start or end are ready almost at once, with more room to make it longer."},
-  {ic: "eye", art: "auto", t: "Auto style", d: "Pick Auto and the AI picks the style that suits each video."},
-  {ic: "chat", art: "lang", t: "Headings in your captions' language", d: "Translated captions get a translated heading. Bolder fonts for Urdu and Hindi."},
+  {ic: "sliders", art: "auto", t: "Choose how many clips, how long, how good", tag: "New", d: "Set the number of clips, their length and the lowest score, or leave each on Auto."},
+  {ic: "user", art: "cam", t: "Follow the speaker", tag: "New", d: "A layout that keeps the person talking in the middle of the clip. The facecam in gameplay clips now sits on the left, clear of the apps' buttons."},
+  {ic: "chat", art: "lang", t: "Russian and Vietnamese", tag: "New", d: "Clip videos spoken in Russian, with captions in Cyrillic, and caption clips in Vietnamese. English words in Hindi and Urdu captions are spelled right."},
+  {ic: "home", t: "Made for your phone", tag: "New", d: "Every page fits a small screen: menus, Settings, streamers and your clips."},
+  {ic: "palette", t: "9 more caption fonts", d: "Pick them in Styles, from bold and condensed to handwritten and pixel."},
+  {ic: "heart", t: "Credit the streamer", d: "Posts can name the streamer by themselves. Turn it on in a streamer's Setup."},
+  {ic: "scissors", t: "A smoother Studio", d: "Add another clip after yours, and save or keep editing when you leave."},
 ];
 const wnList = () => WN.filter(x => !x.post || !postSoon());
 // the networks Zernio posts to, with their own logos (drawn when the window opens: the logo tables come later in the page)
@@ -3705,7 +3720,7 @@ const WN_ART = {
   styles: `<div class="wa-phones"><i class="wa-ph"><b class="wa-cap a">THIS IS</b></i><i class="wa-ph mid"><b class="wa-hook">BIG MOMENT</b><b class="wa-cap b">INSANE</b></i><i class="wa-ph"><b class="wa-cap c">no way</b></i></div>`,
   play: `<div class="wa-phones"><i class="wa-ph play"><span class="wa-tri"></span><b class="wa-cap a">WAIT</b><span class="wa-bar"><i></i></span></i></div>`,
   cam: `<div class="wa-game"><span class="wa-hud"></span><span class="wa-cam"><i></i></span></div>`,
-  lang: `<div class="wa-langs"><span>English</span><span dir="rtl">اردو</span><span>हिंदी</span><span dir="rtl">العربية</span><span>Español</span></div>`,
+  lang: `<div class="wa-langs"><span>English</span><span dir="rtl">اردو</span><span>हिंदी</span><span>Русский</span><span>Tiếng Việt</span></div>`,
   zernio: () => `<div class="wa-zer"><img src="/brand/zernio.png" alt=""><span class="wa-zl"></span><div class="wa-nets">${wnNets().map(([n, bg, svg]) => `<i style="background:${bg}" title="${esc(n)}">${svg}</i>`).join("")}</div></div>`,
   tl: `<div class="wa-tl"><div class="wa-wave">${Array.from({length: 26}, (_, i) => `<i style="height:${18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%"></i>`).join("")}<span class="wa-sel"></span></div><b class="wa-pause">${ic("pause")}Pause AI</b></div>`,
   ask: `<div class="wa-ask"><span>${ic("bulb")}the moment he talks about his dad</span><b>${ic("bulb")}Tell AI</b></div>`,
@@ -9616,6 +9631,7 @@ document.addEventListener("click", async e => {
       await send(`/api/jobs/${D.jid}/clips/${D.cid}/render`, {template: v}); toast("Making it again in this style. Posts wait for the new version.", "ok"); await tick(); return drawClipDlg(true); }
     if (a === "settab") { e.preventDefault(); if (S.tplEdit?.dirty && !await ask("Leave without saving?", "Your changes to this style are lost.", "Leave", true)) return;
       S.tplEdit = null; S.stab = d.k; S.sdet = true; remember("settings", d.k); if (phone()) $("#main").scrollTop = 0; return drawSettings(); }
+    if (a === "star") { S.starred = true; setTimeout(drawShell, 60); return; }      // the link itself opens GitHub
     if (a === "setback") { S.sdet = false; remember("settings", ""); $("#main").scrollTop = 0; return drawSettings(); }
     if (a === "updnew") return whatsNewOnce(true);
     if (a === "updseen") { try { localStorage.setItem("peakcut_updated_seen", S.status.updated?.version || ""); } catch {} return drawShell(); }
