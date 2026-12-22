@@ -28,6 +28,7 @@ git(src, "init", "-q"); git(src, "checkout", "-q", "-b", "main")
 write(src, "app.py", "\n".join(LINES) + "\n"); write(src, "other.py", "other\n"); write(src, "requirements.txt", "a\n"); write(src, ".gitignore", ".env\n")
 git(src, "add", "-A"); git(src, "commit", "-qm", "one"); OLD = git(src, "rev-parse", "HEAD")
 write(src, "app.py", "\n".join(["line 0 NEW"] + LINES[1:]) + "\n"); write(src, "brand new.py", "official\n")
+write(src, "widget", "official\n"); write(src, "pack/one.py", "official\n")
 git(src, "add", "-A"); git(src, "commit", "-qm", "two"); NEW = git(src, "rev-parse", "HEAD")
 
 real_starts, n = u._starts_ok, 0
@@ -86,6 +87,15 @@ check("the new version itself can't start: an error, and everything as it was",
 d, did, err, own = copy(lambda d: (write(d, "brand new.py", "my own\n"), write(d, ".env", "KEY=1\n")))
 check("their new file has the name of one in the update: updated, theirs saved, .env kept",
       (did, err, read(d, "brand new.py"), read(Path(own["folder"]), "files/brand new.py"), own["kept"], read(d, ".env")), (True, None, "official\n", "my own\n", False, "KEY=1\n"))
+
+for starts in (True, False):
+    d, did, err, own = copy(lambda d: (write(d, "widget/personal.txt", "mine\n"), write(d, "pack", "mine too\n")), starts=lambda d: starts)
+    if starts:
+        check("their folder where a new file goes, their file where a new folder goes: updated, both saved",
+              (did, err, read(d, "widget"), read(d, "pack/one.py"), read(Path(own["folder"]), "files/widget/personal.txt"), read(Path(own["folder"]), "files/pack")),
+              (True, None, "official\n", "official\n", "mine\n", "mine too\n"))
+    else:
+        check("...and put back when the new version can't start", (did, at(d) == OLD, read(d, "widget/personal.txt"), read(d, "pack")), (None, True, "mine\n", "mine too\n"))
 
 d, did, err, own = copy(lambda d: None)
 check("nothing changed: a plain update", (did, err, at(d) == NEW, own, (config.DATA_DIR / "my-changes").exists()), (True, None, True, None, False))

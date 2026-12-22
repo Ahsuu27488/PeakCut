@@ -276,6 +276,15 @@ def _names(*args) -> list:
     return [x for x in _git(*args, "-z", timeout=60).split("\0") if x]
 
 
+def _in_way(base: str, target: str) -> list:
+    """Files of someone's own that the new version would write over: the same name, a folder of theirs where a new
+    file goes, or a file of theirs where a new folder goes."""
+    up = lambda x: {x[:i] for i, ch in enumerate(x) if ch == "/"}      # noqa: E731 - the folders a file is in
+    new = {x.lower() for x in _names("diff", "--name-only", "--no-renames", "--diff-filter=A", base, target)}
+    taken = new.union(*(up(x) for x in new))
+    return [x for x in _names("ls-files", "--others") if x.lower() in taken or up(x.lower()) & new]
+
+
 def _save_mine(base: str, target: str):
     """Keep a copy of everything changed by hand. (the folder it is in, the whole as one git commit, own new files that
     are in the new version's way). Nothing in the PeakCut folder is touched yet."""
@@ -287,8 +296,7 @@ def _save_mine(base: str, target: str):
         _git("update-ref", f"refs/peakcut/my-changes/{stamp}", snap)        # so git never cleans it away
         _git("diff", "--binary", "--full-index", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames",
              "--src-prefix=a/", "--dst-prefix=b/", f"--output={(keep / 'changes.patch').resolve()}", base, snap)
-        new = {x.lower() for x in _names("diff", "--name-only", "--no-renames", "--diff-filter=A", base, target)}
-        in_way = [x for x in _names("ls-files", "--others") if x.lower() in new]
+        in_way = _in_way(base, target)
         for name in in_way + _names("diff", "--name-only", "--no-renames", "--diff-filter=d", base, snap):
             src, to = config.ROOT / name, keep / "files" / name
             if src.is_file():
@@ -309,8 +317,7 @@ def _download():
     if base == target:
         return old != RUNNING                       # already downloaded earlier: only a restart is left
     dirty = _changed_by_hand()
-    new = {x.lower() for x in _names("diff", "--name-only", "--no-renames", "--diff-filter=A", base, target)}
-    if not dirty and base == old and not any(x.lower() in new for x in _names("ls-files", "--others")):
+    if not dirty and base == old and not _in_way(base, target):
         _git("merge", "--ff-only", "--quiet", target)
         try:
             _requirements(old)
